@@ -55,10 +55,10 @@ Do not rely on assumptions about the project. Read the documents.
 - Do not prematurely create tables for features not yet being implemented.
 
 ### UI / Design
-- Follow `DESIGN.md` for all UI work.
+- Follow `DESIGN.md` for all UI work. **Consistency across the entire platform is paramount.**
 - Use existing project tokens and components before creating new ones.
 - Do not introduce arbitrary colors, spacing, or font sizes.
-- Use one icon library consistently (Famicons preferred).
+- Use Tabler Icons consistently; do not mix different icon libraries.
 - Do not use default library styling without adapting it to the project's design system.
 
 ### Testing
@@ -177,7 +177,7 @@ Before installing any new dependency:
 Do not install a library to solve a problem that the existing stack already handles. Examples of what this prevents:
 
 - Installing a modal library when a simple component suffices
-- Installing Lucide or another icon library when Famicons is the established choice
+- Installing another icon library when Tabler Icons is the established choice
 - Installing date-fns for a single date formatting operation
 - Installing Zustand for state that belongs in a TanStack Query hook or URL param
 
@@ -216,6 +216,8 @@ A "feature" that only implements the UI form without a working API, or a working
 ## Guiding Principle
 
 **Do not over-engineer this project.**
+
+**Consistency is paramount.** Consistency across the entire platform matters the most. Everything must be highly consistent and unified.
 
 Prefer the simplest implementation that correctly satisfies the current approved requirement.
 

@@ -1,4 +1,4 @@
-﻿# DESIGN.md — Design System
+# DESIGN.md — Design System
 
 ## Existing Conventions (from repository inspection)
 
@@ -20,9 +20,10 @@ These conventions take priority over any conflicting suggestions below.
 
 ## Design Principles
 
+- **Consistency above all else**: Consistency across the entire platform matters the most. All layouts, spacing, colors, and components must align perfectly.
 - Visually refined, professional, and structured.
 - Expressive where appropriate — not boring minimalism, not random decoration.
-- Usability first. Consistency second. Decoration third.
+- Usability first.
 - No generic SaaS hero sections, excessive gradients, glow effects, or heavy glassmorphism.
 
 ---
@@ -80,23 +81,16 @@ Maintain consistent alignment across sections and responsive layouts. Use the la
 
 ---
 
-
----
-
 ## Border Radius
 
-Radius must be controlled and structural. Use the Tailwind scale — do not mix levels arbitrarily.
+Radius must be strictly controlled and structural.
 
-| Context                              | Tailwind class      |
-|--------------------------------------|---------------------|
-| Small controls (inputs, small buttons) | ounded-md      |
-| Cards, panels, modals               | ounded-xl        |
-| Large surface sections              | ounded-2xl       |
-| Pills (badges, status indicators)   | ounded-full      |
+- `rounded-md` (0.375rem) is the **absolute maximum** allowed roundness in the project.
+- Border radius values **smaller than `rounded-md` are allowed** where appropriate (e.g., `rounded-sm` or `rounded` / default for small elements).
+- Do not use `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, or `rounded-full` anywhere.
+- *Note:* The theme configuration in `globals.css` maps all larger variables (`--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`) to `--radius` (0.375rem) to compile-lock maximum roundness at the build level.
 
-Do not apply ounded-3xl or higher to general UI surfaces. ounded-full is reserved for pill-shaped badges and avatar circles only.
-
-Every agent working on UI must use the same level for the same type of element. Inconsistent radius is one of the primary visual drift sources.
+Every agent working on UI must follow this constraint strictly.
 ## Components
 
 - Reuse existing components before creating new ones.
@@ -108,16 +102,11 @@ Every agent working on UI must use the same level for the same type of element. 
 
 ## Icons
 
-Use **one** icon library consistently. Preferred options (in order):
+Use **Tabler Icons** consistently across the entire application.
 
-1. **Famicons** (primary preference)
-2. **Iconsax**
-
-Do not mix icon libraries. Do not use other icon libraries without explicit approval.
-
-Maintain consistent icon style, weight, size, and alignment throughout the application.
-
----
+- **Only Tabler Icons is approved** for UI elements.
+- Do not mix different icon libraries. Do not use other icon libraries (such as Famicons, Iconsax, or Lucide) without explicit approval.
+- Maintain consistent icon style (e.g. outline/filled), stroke weight, size, and alignment throughout all layouts to ensure visual consistency.
 
 ## Interaction States
 
@@ -154,20 +143,17 @@ Layouts must work across breakpoints.
 
 ---
 
-
----
-
 ## Data-Driven Component States
 
 Every component that fetches or depends on server data must handle all relevant states. Do not build only the happy path.
 
 | State       | Requirement                                                               |
 |-------------|---------------------------------------------------------------------------|
-| loading   | Skeleton or spinner — never a blank space                                |
-| empty     | Explicit empty state with context-appropriate message                     |
-| error     | User-facing error message; never expose raw error objects                 |
-| success   | The actual content                                                        |
-| disabled  | Where applicable — visually muted, non-interactive                        |
+| `loading`   | Skeleton only — never a blank space or spinner                            |
+| `empty`     | Explicit empty state with context-appropriate message                     |
+| `error`     | User-facing error message; never expose raw error objects                 |
+| `success`   | The actual content                                                        |
+| `disabled`  | Where applicable — visually muted, non-interactive                        |
 
 A feature is not complete if it only renders the success state. Loading, empty, and error states are part of the implementation requirement.
 ## Anti-Patterns (Prohibited)
@@ -177,7 +163,7 @@ A feature is not complete if it only renders the success state. Loading, empty, 
 - Heavy box shadows without structural purpose
 - Random or one-off color values
 - Arbitrary spacing values
-- Excessive border radius (use controlled, structural radius)
+- Excessive border radius (only `rounded-md` is allowed; no higher values)
 - Inconsistent component styles
 - Mixed icon libraries or styles
 - Generic SaaS hero copy-paste sections
