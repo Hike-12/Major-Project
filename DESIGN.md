@@ -102,9 +102,9 @@ Every agent working on UI must follow this constraint strictly.
 
 ## Icons
 
-Use **Tabler Icons** consistently across the entire application.
+**Tabler Icons are the project's standard icon library.** Do not introduce additional icon libraries without explicit approval.
 
-- **Only Tabler Icons is approved** for UI elements.
+- Use `@tabler/icons-react` for all UI icons.
 - Do not mix different icon libraries. Do not use other icon libraries (such as Famicons, Iconsax, or Lucide) without explicit approval.
 - Maintain consistent icon style (e.g. outline/filled), stroke weight, size, and alignment throughout all layouts to ensure visual consistency.
 
