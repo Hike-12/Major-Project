@@ -9,21 +9,21 @@ const platformLinks: FooterLink[] = [
   { label: "How It Works", href: "#how-it-works" },
   { label: "For NGOs", href: "#ngos" },
   { label: "For Volunteers", href: "#volunteers" },
-  { label: "Platform", href: "#platform" },
-  { label: "About", href: "#about" },
+  { label: "Platform Features", href: "#platform" },
+  { label: "AI & Decision Support", href: "#about" },
 ];
 
 const actionLinks: FooterLink[] = [
   { label: "Get Started", href: "/get-started" },
-  { label: "Register NGO", href: "/ngo-onboarding" },
+  { label: "Register an NGO", href: "/ngo-onboarding" },
   { label: "Join as Volunteer", href: "/volunteer-onboarding" },
-  { label: "Log In", href: "/login" },
+  { label: "Sign In", href: "/login" },
 ];
 
 export function Footer(): React.JSX.Element {
   return (
     <footer
-      className="w-full border-t border-border bg-muted"
+      className="w-full border-t border-border bg-muted/70"
       role="contentinfo"
     >
       <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
@@ -37,15 +37,13 @@ export function Footer(): React.JSX.Element {
               ResourceBridge
             </a>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              A centralized platform connecting NGOs, volunteers, donors, and
-              beneficiaries — so resources reach the right people at the right
-              time.
+              A centralized platform connecting grassroots NGOs, volunteers, local donors, and beneficiaries for transparent community relief.
             </p>
           </div>
 
           {/* Platform links */}
           <div className="flex flex-col gap-3">
-            <h3 className="font-heading text-sm font-semibold text-foreground">
+            <h3 className="font-heading text-sm font-bold text-foreground">
               Platform
             </h3>
             <ul className="flex flex-col gap-2.5">
@@ -64,7 +62,7 @@ export function Footer(): React.JSX.Element {
 
           {/* Action links */}
           <div className="flex flex-col gap-3">
-            <h3 className="font-heading text-sm font-semibold text-foreground">
+            <h3 className="font-heading text-sm font-bold text-foreground">
               Get Involved
             </h3>
             <ul className="flex flex-col gap-2.5">
@@ -83,16 +81,16 @@ export function Footer(): React.JSX.Element {
 
           {/* Contact / external */}
           <div className="flex flex-col gap-3">
-            <h3 className="font-heading text-sm font-semibold text-foreground">
+            <h3 className="font-heading text-sm font-bold text-foreground">
               Contact
             </h3>
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
-                  href="mailto:hello@resourcebridge.org"
+                  href="mailto:contact@resourcebridge.in"
                   className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  hello@resourcebridge.org
+                  contact@resourcebridge.in
                   <IconArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
@@ -103,7 +101,7 @@ export function Footer(): React.JSX.Element {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  GitHub
+                  GitHub Repository
                   <IconArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </li>
@@ -113,22 +111,21 @@ export function Footer(): React.JSX.Element {
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} ResourceBridge. All rights
-            reserved.
+          <p className="text-xs text-muted-foreground">
+            &copy; {new Date().getFullYear()} ResourceBridge. Built for community relief and NGO coordination.
           </p>
           <div className="flex items-center gap-6">
             <a
               href="/privacy"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
-              Privacy
+              Privacy Policy
             </a>
             <a
               href="/terms"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
-              Terms
+              Terms of Use
             </a>
           </div>
         </div>

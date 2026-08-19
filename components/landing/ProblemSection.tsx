@@ -2,40 +2,26 @@ export function ProblemSection(): React.JSX.Element {
   return (
     <section
       aria-label="The problem"
-      className="w-full bg-background"
+      className="w-full bg-background border-t border-border"
     >
-      <div className="mx-auto max-w-3xl px-6 py-20 lg:py-28">
+      <div className="mx-auto max-w-3xl px-6 py-20 lg:py-24">
         {/* Centered editorial layout */}
         <div className="flex flex-col items-center gap-6 text-center lg:gap-8">
           <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Resources exist. Needs are real. The connection is broken.
+            Food and resources exist. Needs are real. The connection is broken.
           </h2>
 
           <div className="flex max-w-2xl flex-col gap-5 text-left text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              Food donors — restaurants, grocers, event organizers — regularly
-              have surplus that could feed people. At the same time, NGOs on the
-              ground know exactly which families need help and where. But these
-              two groups rarely operate with the same information, and the gap
-              between them is filled by phone calls, spreadsheets, and luck.
+              Every single day across our cities, restaurants, banquet halls, and local donors have perfectly good surplus food ready to give. At the same time, grassroots NGOs are running from pillar to post trying to arrange daily meals for families in nearby settlements.
             </p>
 
             <p>
-              NGOs lack shared visibility into what is available across the
-              network. A food bank in one neighbourhood may be turning donors
-              away while a community kitchen three kilometres over is running
-              short. Without a common view, duplication and waste are the
-              default — not because anyone is careless, but because coordination
-              at scale is genuinely hard.
+              The issue is not a shortage of resources or intent. It is that everyone operates in silos using frantic phone calls, scattered WhatsApp groups, and outdated spreadsheets. One NGO centre might turn away food donors because their small fridge is full, while another community kitchen just two kilometres down the road is struggling to feed children that evening.
             </p>
 
             <p>
-              Volunteers want to help but spend too much time figuring out where
-              they are needed and what to do when they arrive. Beneficiaries
-              navigate overlapping programmes with no single place to see their
-              own history or understand what assistance is available. Everyone
-              involved is working hard. The system they are working inside just
-              was not built for them to work together.
+              Volunteers want to step up on weekends but spend hours figuring out which drive actually needs help today. Beneficiaries get caught in confusing queues without any recorded history. We built ResourceBridge to bring all these moving pieces into one clear, transparent system.
             </p>
           </div>
         </div>

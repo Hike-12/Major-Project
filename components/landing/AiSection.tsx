@@ -1,7 +1,7 @@
 import {
   IconBrain,
   IconUsers,
-  IconArrowRight,
+  IconShieldCheck,
 } from "@tabler/icons-react";
 
 interface AiTheme {
@@ -13,21 +13,21 @@ interface AiTheme {
 const themes: AiTheme[] = [
   {
     icon: IconBrain,
-    title: "Prioritization",
+    title: "Urgency-Based Ranking",
     description:
-      "The platform ranks beneficiaries by urgency, proximity, and recent assistance history so your team sees who needs help first — not a raw list of names.",
+      "Calculates urgency based on family size, days since last relief kit, and emergency flags so coordinators see who needs help first.",
   },
   {
     icon: IconUsers,
-    title: "Recommendations",
+    title: "Batch & Route Recommendations",
     description:
-      "AI surfaces suggested allocations based on available resources and beneficiary needs. Every recommendation is transparent about why it was made.",
+      "Suggests the most efficient food allocation pairings between incoming donations, active centres, and recipient clusters.",
   },
   {
-    icon: IconArrowRight,
-    title: "Decision support",
+    icon: IconShieldCheck,
+    title: "100% Human Approval",
     description:
-      "The system provides context, not commands. Your team reviews the recommendations, applies on-the-ground knowledge, and makes the final call — every time.",
+      "The system only offers recommendations with clear reasoning. Ground coordinators review, adjust, and make the final decision every time.",
   },
 ];
 
@@ -38,24 +38,19 @@ export function AiSection(): React.JSX.Element {
       aria-label="AI-assisted decision support"
       className="w-full bg-foreground text-background"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
-        {/* ================================================================ */}
-        {/* Centered layout: editorial header + visual + three-column themes  */}
-        {/* ================================================================ */}
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         <div className="flex flex-col items-center gap-12 lg:gap-16">
           {/* Header */}
           <div className="flex flex-col items-center gap-4 text-center">
             <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              AI that supports, not replaces
+              AI that assists, not replaces human judgment
             </h2>
-            <p className="max-w-xl text-base leading-relaxed text-background/70 sm:text-lg">
-              The platform uses machine intelligence to surface what matters —
-              urgency, proximity, availability — but every allocation decision
-              stays in human hands, where it belongs.
+            <p className="max-w-2xl text-base leading-relaxed text-background/70 sm:text-lg">
+              We use smart algorithms to calculate distance, sort priority queues, and flag urgent needs. But real humans make the final call on where every meal goes.
             </p>
           </div>
 
-          {/* Purposeful SVG — decision-support visual */}
+          {/* Refined Purposeful SVG: decision-support visual */}
           <div className="flex items-center justify-center" aria-hidden="true">
             <DecisionSupportVisual />
           </div>
@@ -65,27 +60,24 @@ export function AiSection(): React.JSX.Element {
             {themes.map((theme) => (
               <div
                 key={theme.title}
-                className="flex flex-col gap-4 rounded-lg border border-background/15 bg-background/5 p-6"
+                className="flex flex-col gap-3 rounded-md border border-background/15 bg-background/5 p-6 text-left"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-md bg-primary/20 text-primary">
                   <theme.icon size={22} aria-hidden />
                 </div>
-                <div className="flex flex-col gap-2">
-                  <span className="font-heading text-base font-semibold leading-tight">
-                    {theme.title}
-                  </span>
-                  <p className="text-sm leading-relaxed text-background/60">
-                    {theme.description}
-                  </p>
-                </div>
+                <h3 className="font-heading text-base font-bold leading-tight">
+                  {theme.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-background/70">
+                  {theme.description}
+                </p>
               </div>
             ))}
           </div>
 
           {/* Closing note */}
-          <p className="max-w-lg text-center text-sm leading-relaxed text-background/50">
-            AI assistance is a tool for the people doing the work — not a
-            replacement for their judgment, experience, or accountability.
+          <p className="max-w-xl text-center text-xs leading-relaxed text-background/60">
+            Technology handles the heavy data crunching so field teams can focus on real people and real community relationships.
           </p>
         </div>
       </div>
@@ -94,213 +86,169 @@ export function AiSection(): React.JSX.Element {
 }
 
 /**
- * SVG composition representing AI-assisted decision support:
- * a central human figure reviewing structured data surfaced by an
- * AI system, with a clear handoff from machine to human.
- * Respects prefers-reduced-motion.
+ * Refined SVG visual representing AI-assisted decision support:
+ * An AI data engine calculating priority signals and cleanly surfacing
+ * recommendations to an NGO coordinator who makes the verified human decision.
  */
 function DecisionSupportVisual() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 560 240"
-      width="560"
-      height="240"
-      className="h-auto w-full max-w-[560px]"
+      viewBox="0 0 580 250"
+      width="580"
+      height="250"
+      className="h-auto w-full max-w-[580px]"
       fill="none"
       role="img"
-      aria-label="AI system surfacing structured data to a human decision-maker"
+      aria-label="AI system calculating recommendations and handing them to a human decision maker"
     >
-      {/* ===== Left side: AI / data system ===== */}
+      {/* ===== Left side: AI Data Engine ===== */}
       <g>
-        {/* System box */}
+        {/* System container */}
         <rect
-          x="30"
-          y="60"
-          width="180"
-          height="120"
-          rx="8"
+          x="20"
+          y="50"
+          width="200"
+          height="130"
+          rx="6"
           fill="var(--color-primary)"
-          opacity="0.12"
+          opacity="0.15"
           stroke="var(--color-primary)"
           strokeWidth="1.5"
         />
 
-        {/* Data rows inside the box */}
-        <rect x="50" y="80" width="100" height="6" rx="3" fill="var(--color-primary)" opacity="0.4" />
-        <rect x="50" y="94" width="80" height="6" rx="3" fill="var(--color-primary)" opacity="0.3" />
-        <rect x="50" y="108" width="110" height="6" rx="3" fill="var(--color-primary)" opacity="0.4" />
-        <rect x="50" y="122" width="70" height="6" rx="3" fill="var(--color-primary)" opacity="0.25" />
-        <rect x="50" y="136" width="95" height="6" rx="3" fill="var(--color-primary)" opacity="0.35" />
-        <rect x="50" y="150" width="60" height="6" rx="3" fill="var(--color-primary)" opacity="0.2" />
-
-        {/* AI label */}
+        {/* Header bar */}
+        <rect x="20" y="50" width="200" height="28" rx="6" fill="var(--color-primary)" opacity="0.25" />
+        <circle cx="36" cy="64" r="4" fill="var(--color-primary)" />
+        <circle cx="48" cy="64" r="4" fill="var(--color-primary)" opacity="0.6" />
+        <circle cx="60" cy="64" r="4" fill="var(--color-primary)" opacity="0.4" />
         <text
-          x="120"
-          y="50"
+          x="125"
+          y="68"
           textAnchor="middle"
-          fill="var(--color-primary)"
+          fill="var(--color-background)"
           fontFamily="var(--font-sans)"
-          fontSize="12"
+          fontSize="11"
           fontWeight="600"
         >
-          AI Analysis
+          Groq AI Decision Engine
         </text>
+
+        {/* Data processing rows */}
+        <rect x="36" y="90" width="110" height="6" rx="3" fill="var(--color-primary)" opacity="0.8" />
+        <rect x="156" y="90" width="48" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+
+        <rect x="36" y="106" width="90" height="6" rx="3" fill="var(--color-primary)" opacity="0.65" />
+        <rect x="136" y="106" width="68" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+
+        <rect x="36" y="122" width="130" height="6" rx="3" fill="var(--color-primary)" opacity="0.75" />
+        <rect x="176" y="122" width="28" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+
+        <rect x="36" y="138" width="75" height="6" rx="3" fill="var(--color-primary)" opacity="0.55" />
+        <rect x="121" y="138" width="83" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+
+        <rect x="36" y="154" width="105" height="6" rx="3" fill="var(--color-primary)" opacity="0.7" />
+        <rect x="151" y="154" width="53" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
       </g>
 
-      {/* ===== Connecting arrow from AI to human ===== */}
+      {/* ===== Center: Recommendation flow arrow ===== */}
       <g>
-        {/* Arrow shaft */}
         <line
-          x1="220"
-          y1="120"
-          x2="310"
-          y2="120"
+          x1="230"
+          y1="115"
+          x2="330"
+          y2="115"
           stroke="var(--color-primary)"
           strokeWidth="2"
-          opacity="0.5"
+          strokeDasharray="5 3"
+          opacity="0.7"
         />
-        {/* Arrowhead */}
         <polygon
-          points="310,114 322,120 310,126"
+          points="330,109 342,115 330,121"
           fill="var(--color-primary)"
-          opacity="0.5"
+          opacity="0.85"
         />
 
-        {/* Data packets flowing along the arrow */}
-        <style>{`
-          @media (prefers-reduced-motion: no-preference) {
-            .ai-packet-1 { animation: ai-flow 2.5s ease-in-out infinite; }
-            .ai-packet-2 { animation: ai-flow 2.5s ease-in-out 0.8s infinite; }
-            .ai-packet-3 { animation: ai-flow 2.5s ease-in-out 1.6s infinite; }
-          }
-          @keyframes ai-flow {
-            0% { opacity: 0.1; transform: translateX(0); }
-            50% { opacity: 0.7; transform: translateX(0); }
-            100% { opacity: 0.1; transform: translateX(0); }
-          }
-        `}</style>
-        <rect
-          className="ai-packet-1"
-          x="235"
-          y="114"
-          width="8"
-          height="4"
-          rx="2"
-          fill="var(--color-primary)"
-          opacity="0.1"
-        />
-        <rect
-          className="ai-packet-2"
-          x="260"
-          y="118"
-          width="8"
-          height="4"
-          rx="2"
-          fill="var(--color-primary)"
-          opacity="0.1"
-        />
-        <rect
-          className="ai-packet-3"
-          x="285"
-          y="114"
-          width="8"
-          height="4"
-          rx="2"
-          fill="var(--color-primary)"
-          opacity="0.1"
-        />
-
-        {/* Label on the arrow */}
+        <rect x="245" y="94" width="72" height="18" rx="4" fill="var(--color-background)" opacity="0.1" />
         <text
-          x="265"
-          y="108"
+          x="281"
+          y="107"
           textAnchor="middle"
           fill="var(--color-primary)"
           fontFamily="var(--font-sans)"
           fontSize="10"
-          opacity="0.6"
+          fontWeight="600"
         >
-          surfaces
+          Priority Data
         </text>
       </g>
 
-      {/* ===== Right side: human decision-maker ===== */}
+      {/* ===== Right side: Human decision maker ===== */}
       <g>
-        {/* Human figure — simplified person at a desk/tablet */}
-        {/* Desk surface */}
         <rect
-          x="340"
-          y="150"
-          width="180"
-          height="4"
-          rx="2"
-          fill="var(--color-background)"
-          opacity="0.15"
-        />
-
-        {/* Screen / tablet the human is looking at */}
-        <rect
-          x="380"
-          y="100"
-          width="80"
-          height="50"
-          rx="4"
+          x="350"
+          y="50"
+          width="210"
+          height="130"
+          rx="6"
           fill="var(--color-background)"
           opacity="0.08"
           stroke="var(--color-background)"
-          strokeWidth="1"
-        />
-        {/* Screen content — simplified data */}
-        <rect x="390" y="110" width="40" height="4" rx="2" fill="var(--color-background)" opacity="0.15" />
-        <rect x="390" y="118" width="30" height="4" rx="2" fill="var(--color-background)" opacity="0.1" />
-        <rect x="390" y="126" width="50" height="4" rx="2" fill="var(--color-background)" opacity="0.15" />
-        <rect x="390" y="134" width="25" height="4" rx="2" fill="var(--color-background)" opacity="0.08" />
-
-        {/* Person — head and shoulders */}
-        <circle cx="420" cy="82" r="12" fill="var(--color-background)" opacity="0.2" />
-        <path
-          d="M396 110 Q396 94 420 94 Q444 94 444 110"
-          fill="var(--color-background)"
-          opacity="0.15"
+          strokeWidth="1.5"
         />
 
-        {/* Checkmark — human decision */}
-        <path
-          d="M470 108 L476 114 L486 104"
-          stroke="var(--color-primary)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          opacity="0.7"
-        />
-
-        {/* Human label */}
+        {/* Header bar */}
+        <rect x="350" y="50" width="210" height="28" rx="6" fill="var(--color-background)" opacity="0.12" />
         <text
-          x="420"
-          y="180"
+          x="455"
+          y="68"
           textAnchor="middle"
           fill="var(--color-background)"
           fontFamily="var(--font-sans)"
-          fontSize="12"
+          fontSize="11"
           fontWeight="600"
-          opacity="0.5"
         >
-          Human Decision
+          NGO Coordinator Review
+        </text>
+
+        {/* Human review card item 1 */}
+        <rect x="366" y="88" width="130" height="24" rx="4" fill="var(--color-background)" opacity="0.1" />
+        <rect x="374" y="96" width="60" height="8" rx="2" fill="var(--color-background)" opacity="0.6" />
+        <circle cx="512" cy="100" r="8" fill="var(--color-primary)" opacity="0.9" />
+        <path d="M508 100 L511 103 L516 97" stroke="var(--color-primary-foreground)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+
+        {/* Human review card item 2 */}
+        <rect x="366" y="118" width="130" height="24" rx="4" fill="var(--color-background)" opacity="0.1" />
+        <rect x="374" y="126" width="75" height="8" rx="2" fill="var(--color-background)" opacity="0.6" />
+        <circle cx="512" cy="130" r="8" fill="var(--color-primary)" opacity="0.9" />
+        <path d="M508 130 L511 133 L516 127" stroke="var(--color-primary-foreground)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+
+        {/* Verification badge */}
+        <rect x="366" y="150" width="178" height="18" rx="3" fill="var(--color-primary)" opacity="0.15" />
+        <text
+          x="455"
+          y="163"
+          textAnchor="middle"
+          fill="var(--color-primary)"
+          fontFamily="var(--font-sans)"
+          fontSize="10"
+          fontWeight="600"
+        >
+          Verified Human Confirmation
         </text>
       </g>
 
-      {/* ===== Bottom caption ===== */}
+      {/* ===== Bottom subtext ===== */}
       <text
-        x="280"
-        y="220"
+        x="290"
+        y="215"
         textAnchor="middle"
         fill="var(--color-background)"
         fontFamily="var(--font-sans)"
-        fontSize="11"
-        opacity="0.35"
+        fontSize="12"
+        opacity="0.5"
       >
-        The system recommends. You decide.
+        Algorithms calculate and recommend. Human coordinators decide.
       </text>
     </svg>
   );

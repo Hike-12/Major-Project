@@ -9,7 +9,7 @@ import {
 } from "@tabler/icons-react";
 
 interface Step {
-  icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+  icon: React.ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
   label: string;
   description: string;
 }
@@ -17,45 +17,45 @@ interface Step {
 const steps: Step[] = [
   {
     icon: IconBasket,
-    label: "Food Donor",
+    label: "Donors Post",
     description:
-      "Restaurants, grocers, and events submit surplus food donations — no account needed.",
+      "Restaurants and locals submit extra food with simple pickup details. No complex accounts needed.",
   },
   {
     icon: IconGift,
-    label: "Donation",
+    label: "Live Listing",
     description:
-      "Each donation is logged with pickup details so NGOs can act on it immediately.",
+      "Donations are instantly visible to verified NGO partners in that exact geographic area.",
   },
   {
     icon: IconBuildingWarehouse,
     label: "NGO Claims",
     description:
-      "Approved NGOs see available donations and claim responsibility for collection.",
+      "An approved NGO claims the pickup. The batch locks to prevent multiple trucks arriving.",
   },
   {
     icon: IconPackage,
-    label: "Resource Available",
+    label: "Inventory Log",
     description:
-      "Once collected, the donation becomes a managed resource inside the NGO's inventory.",
+      "Once collected, the food is logged into the NGO's internal inventory as an available resource.",
   },
   {
     icon: IconUserHeart,
-    label: "Beneficiary Need",
+    label: "Priority Match",
     description:
-      "The platform surfaces eligible beneficiaries ranked by urgency and proximity.",
+      "The platform surfaces eligible beneficiary families based on urgency and previous aid records.",
   },
   {
     icon: IconArrowsSplit,
-    label: "Allocation",
+    label: "Human Call",
     description:
-      "The NGO decides who receives what — the system recommends, humans decide.",
+      "The NGO coordinator reviews recommendations and confirms the distribution locally.",
   },
   {
     icon: IconReportSearch,
-    label: "Traceable Outcome",
+    label: "Clear Outcome",
     description:
-      "Every allocation is recorded. Donors, NGOs, and beneficiaries all see where resources went.",
+      "Every allocation is recorded securely. Donors and NGOs know exactly where resources went.",
   },
 ];
 
@@ -64,27 +64,26 @@ export function HowItWorks(): React.JSX.Element {
     <section
       id="how-it-works"
       aria-label="How it works"
-      className="w-full bg-muted"
+      className="w-full bg-muted/60 border-t border-border"
     >
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         {/* Section header */}
         <div className="flex flex-col items-center gap-4 text-center">
           <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            How it works
+            How the entire loop works
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            From donation to delivery — a single, transparent flow that connects
-            everyone involved.
+            From donor pickup to community distribution. A single clean workflow that keeps everyone on the same page.
           </p>
         </div>
 
         {/* Desktop: horizontal flow with SVG connections */}
-        <div className="mt-16 hidden lg:block">
+        <div className="mt-16 hidden xl:block">
           <HorizontalFlow />
         </div>
 
-        {/* Mobile: vertical stacked flow */}
-        <div className="mt-12 lg:hidden">
+        {/* Mobile / Tablet: vertical stacked flow */}
+        <div className="mt-12 xl:hidden max-w-2xl mx-auto">
           <VerticalFlow />
         </div>
       </div>
@@ -96,7 +95,7 @@ export function HowItWorks(): React.JSX.Element {
 function HorizontalFlow() {
   return (
     <div className="relative">
-      {/* SVG connecting layer — sits behind the icon cards */}
+      {/* SVG connecting layer */}
       <svg
         className="absolute inset-0 h-full w-full"
         viewBox="0 0 1200 200"
@@ -175,7 +174,7 @@ function HorizontalFlow() {
 
             {/* Icon circle */}
             <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-border bg-card">
-              <step.icon size={26} aria-hidden />
+              <step.icon size={26} className="text-primary" aria-hidden />
             </div>
 
             {/* Label */}
@@ -200,7 +199,7 @@ function VerticalFlow() {
     <div className="relative flex flex-col gap-0">
       {/* SVG vertical connector */}
       <svg
-        className="absolute left-8 top-0 h-full"
+        className="absolute left-[30px] top-0 h-full"
         width="4"
         viewBox="0 0 4 100"
         preserveAspectRatio="none"
@@ -224,7 +223,7 @@ function VerticalFlow() {
         <div key={step.label} className="relative flex gap-5 pb-10 last:pb-0">
           {/* Connector dot on the vertical line */}
           <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-border bg-card">
-            <step.icon size={28} aria-hidden />
+            <step.icon size={28} className="text-primary" aria-hidden />
           </div>
 
           {/* Content */}

@@ -3,14 +3,14 @@ import {
   IconUsersGroup,
   IconHeartHandshake,
   IconPackageExport,
-  IconArrowsSplit,
+  IconArrowsExchange,
   IconReportSearch,
   IconBrain,
   IconMapPin,
 } from "@tabler/icons-react";
 
 interface Capability {
-  icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+  icon: React.ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
   title: string;
   description: string;
 }
@@ -18,57 +18,57 @@ interface Capability {
 const coordinationCapabilities: Capability[] = [
   {
     icon: IconBuildingCommunity,
-    title: "NGO coordination",
+    title: "NGO Coordination Hub",
     description:
-      "A shared platform where approved NGOs operate side by side — each managing its own beneficiaries, resources, and activities while gaining visibility into what others have available.",
+      "Verified NGOs work within their own secure workspaces while seeing shared city-level needs and available food batches.",
   },
   {
     icon: IconUsersGroup,
-    title: "Volunteer management",
+    title: "Volunteer Rosters",
     description:
-      "Volunteers discover and join NGO activities. NGOs choose between auto-accept and manual approval, keeping control over who participates while volunteers find meaningful work.",
+      "Post weekend food drives, set volunteer caps, and approve signups with one click. Volunteers get exact meetup coordinates.",
   },
   {
     icon: IconHeartHandshake,
-    title: "Beneficiary management",
+    title: "Beneficiary Directory",
     description:
-      "NGO users register beneficiaries as global platform entities. Each beneficiary can receive assistance from multiple NGOs, with privacy controls that protect sensitive information.",
+      "Register recipient families with privacy safeguards. Track assistance history so help is distributed fairly without duplicate handoffs.",
   },
 ];
 
 const resourceCapabilities: Capability[] = [
   {
     icon: IconPackageExport,
-    title: "Donation & resource tracking",
+    title: "Live Donation Tracking",
     description:
-      "Every donation is logged with pickup details. Once collected, it becomes a managed resource inside the NGO's inventory — traceable from donor to delivery.",
+      "Track every food batch from initial donor submission, through NGO collection, to final packaging and delivery.",
   },
   {
-    icon: IconArrowsSplit,
-    title: "Allocation & distribution",
+    icon: IconArrowsExchange,
+    title: "Internal Resource Sharing",
     description:
-      "The platform recommends eligible beneficiaries ranked by urgency and proximity. The NGO makes the final decision — the system supports, humans decide.",
+      "When an NGO receives more food than it can distribute before expiry, it can route the excess to partner NGOs nearby.",
   },
   {
     icon: IconReportSearch,
-    title: "Auditability",
+    title: "Full Audit History",
     description:
-      "Meaningful domain events — claims, allocations, status changes — are logged automatically. Donors, NGOs, and beneficiaries all see where resources went.",
+      "Every claim, allocation, and delivery is recorded permanently. Clear records for donors, administrators, and participating NGOs.",
   },
 ];
 
-const advancedCapabilities: Capability[] = [
+const smartCapabilities: Capability[] = [
   {
     icon: IconBrain,
-    title: "AI-assisted prioritization",
+    title: "Smart Priority Scoring",
     description:
-      "Machine recommendations surface the beneficiaries who need help most urgently, factoring in location, recent assistance history, and resource availability.",
+      "Algorithmic scoring highlights families with higher urgency levels, larger households, and longer gaps since last aid.",
   },
   {
     icon: IconMapPin,
-    title: "Location-aware coordination",
+    title: "Proximity & Map Context",
     description:
-      "Geospatial awareness connects resources to needs by proximity. Donation centres, beneficiary concentrations, and volunteer activity all benefit from location context.",
+      "OpenStreetMap integration matches donations, collection centres, and distribution drives to reduce unnecessary transport time.",
   },
 ];
 
@@ -77,51 +77,49 @@ export function PlatformCapabilities(): React.JSX.Element {
     <section
       id="platform"
       aria-label="Platform capabilities"
-      className="w-full bg-background"
+      className="w-full bg-background border-t border-border"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         {/* Section header */}
         <div className="flex flex-col items-center gap-4 text-center">
           <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Built for the work that matters
+            Built for what ground teams actually need
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Every capability is designed around the real workflow of NGOs,
-            volunteers, and the people they serve.
+            Every feature is designed around real grassroots relief operations, not corporate theory.
           </p>
         </div>
 
         {/* ================================================================ */}
-        {/* Block 1 — Split layout: editorial left, icon cluster right       */}
+        {/* Block 1 — Asymmetric layout: vertical list + SVG visual         */}
         {/* ================================================================ */}
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: editorial copy */}
-          <div className="flex flex-col gap-5">
-            <h3 className="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-              One platform, every stakeholder
-            </h3>
-            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              NGOs, volunteers, and beneficiaries operate in the same system
-              with role-appropriate views. No more siloed spreadsheets or
-              phone-tree coordination — everyone sees what they need to see,
-              and nothing they should not.
-            </p>
+        <div className="mt-16 grid items-center gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-16">
+          {/* Left: list of capabilities */}
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-2">
+              <h3 className="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+                Unified Stakeholder Workspaces
+              </h3>
+              <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                NGOs, volunteers, and beneficiaries get clear, role-specific
+                views. No messy communication channels or conflicting spreadsheets.
+              </p>
+            </div>
 
-            {/* Icon cluster — three icons in a tight row */}
-            <div className="mt-3 flex flex-wrap gap-6">
+            <div className="flex flex-col gap-6 pt-2">
               {coordinationCapabilities.map((cap) => (
                 <div
                   key={cap.title}
-                  className="flex items-start gap-3"
+                  className="flex items-start gap-4"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <cap.icon size={20} aria-hidden />
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <cap.icon size={22} aria-hidden />
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="font-heading text-sm font-semibold leading-tight text-foreground">
+                  <div className="flex flex-col gap-1.5 pt-1">
+                    <span className="font-heading text-base font-semibold leading-tight text-foreground">
                       {cap.title}
                     </span>
-                    <p className="max-w-[260px] text-xs leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                       {cap.description}
                     </p>
                   </div>
@@ -142,15 +140,13 @@ export function PlatformCapabilities(): React.JSX.Element {
         {/* ================================================================ */}
         {/* Block 2 — Restrained card row (3 cards, not a grid)              */}
         {/* ================================================================ */}
-        <div className="mt-24 border-t border-border pt-20 lg:pt-28">
-          <div className="flex flex-col gap-4">
+        <div className="mt-24 border-t border-border/40 pt-20 lg:pt-28">
+          <div className="flex flex-col gap-3">
             <h3 className="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-              Resources that stay accountable
+              Resource Logistics &amp; Inventory
             </h3>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              From the moment a donation is submitted to the moment it reaches
-              a beneficiary, every step is visible and every decision is
-              recorded.
+              From single food parcels to bulk community donations, manage inventory transparently and share surplus with nearby partner groups.
             </p>
           </div>
 
@@ -159,7 +155,7 @@ export function PlatformCapabilities(): React.JSX.Element {
             {resourceCapabilities.map((cap) => (
               <div
                 key={cap.title}
-                className="flex flex-col gap-4 rounded-lg border border-border bg-card p-6"
+                className="flex flex-col gap-4 rounded-md border border-border bg-card p-6 shadow-sm"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-md bg-muted text-foreground">
                   <cap.icon size={22} aria-hidden />
@@ -180,28 +176,27 @@ export function PlatformCapabilities(): React.JSX.Element {
         {/* ================================================================ */}
         {/* Block 3 — Icon-led list with alternating background              */}
         {/* ================================================================ */}
-        <div className="mt-24 border-t border-border pt-20 lg:pt-28">
-          <div className="flex flex-col gap-4">
+        <div className="mt-24 border-t border-border/40 pt-20 lg:pt-28">
+          <div className="flex flex-col gap-3">
             <h3 className="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-              Smarter decisions, grounded in data
+              Decision Support &amp; Local Mapping
             </h3>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              AI and location awareness work together to surface what matters —
-              without ever taking control away from the people on the ground.
+              Smart suggestions calculate urgency and travel distance, while keeping coordinators firmly in the driver's seat.
             </p>
           </div>
 
           {/* Icon-led list: two items side by side on desktop */}
-          <div className="mt-10 grid gap-8 sm:grid-cols-2">
-            {advancedCapabilities.map((cap) => (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {smartCapabilities.map((cap) => (
               <div
                 key={cap.title}
-                className="flex gap-5 rounded-lg bg-muted/60 p-6"
+                className="flex gap-5 rounded-md bg-muted/50 p-6"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <cap.icon size={24} aria-hidden />
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 pt-1">
                   <span className="font-heading text-base font-semibold leading-tight text-foreground">
                     {cap.title}
                   </span>
