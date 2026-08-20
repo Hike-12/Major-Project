@@ -20,7 +20,6 @@ export function Navbar(): React.JSX.Element {
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
@@ -90,7 +89,7 @@ export function Navbar(): React.JSX.Element {
             Log in
           </a>
           <a
-            href="/get-started"
+            href="/ngo-onboarding"
             className="inline-flex h-10 items-center justify-center rounded-md bg-foreground px-5 text-[16px] font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Get started
@@ -143,7 +142,7 @@ export function Navbar(): React.JSX.Element {
               Log in
             </a>
             <a
-              href="/get-started"
+              href="/ngo-onboarding"
               className="inline-flex items-center justify-center rounded-md bg-foreground px-4 py-3 text-base font-medium text-background hover:opacity-90 transition-opacity"
               onClick={closeMobile}
             >

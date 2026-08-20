@@ -41,7 +41,7 @@ export function Hero(): React.JSX.Element {
 
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
             <a
-              href="/get-started"
+              href="/ngo-onboarding"
               className="flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-primary px-8 text-[16px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Get Started

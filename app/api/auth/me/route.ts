@@ -31,6 +31,7 @@ export async function GET() {
               id: ngo.ngo.id,
               name: ngo.ngo.name,
               verification_status: ngo.ngo.verification_status,
+              verification_rejection_reason: ngo.ngo.verification_rejection_reason,
               role: ngo.membership.role,
               is_admin: isNgoAdmin(ngo.membership),
               is_verified: isNgoVerified(ngo.ngo),

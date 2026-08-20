@@ -156,6 +156,20 @@ Every component that fetches or depends on server data must handle all relevant 
 | `disabled`  | Where applicable — visually muted, non-interactive                        |
 
 A feature is not complete if it only renders the success state. Loading, empty, and error states are part of the implementation requirement.
+
+---
+
+## Toast / Feedback System
+
+- Meaningful user actions should provide feedback.
+- Success, error, and informational states should use the project's toast system where appropriate.
+- Toast styling must follow existing design tokens (`bg-card`, `border-border`, `rounded-md`, project accents).
+- No multiple toast libraries — use the single project-standard toast system.
+- Messages should be concise and actionable.
+- Toasts should not replace necessary inline validation or critical persistent information.
+
+---
+
 ## Anti-Patterns (Prohibited)
 
 - Decorative gradients and glow effects

@@ -10,7 +10,7 @@ export function CtaSection(): React.JSX.Element {
         <div className="flex flex-col items-center gap-8 text-center">
           
           <h2 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl max-w-3xl">
-            Let's make relief work faster and more connected.
+            Let&apos;s make relief work faster and more connected.
           </h2>
           
           <p className="max-w-2xl text-[18px] leading-relaxed text-muted-foreground">
@@ -19,7 +19,7 @@ export function CtaSection(): React.JSX.Element {
           
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a
-              href="/get-started"
+              href="/ngo-onboarding"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-8 text-[16px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Get Started

@@ -182,7 +182,7 @@ export function PlatformCapabilities(): React.JSX.Element {
               Decision Support &amp; Local Mapping
             </h3>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Smart suggestions calculate urgency and travel distance, while keeping coordinators firmly in the driver's seat.
+              Smart suggestions calculate urgency and travel distance, while keeping coordinators firmly in the driver&apos;s seat.
             </p>
           </div>
 
