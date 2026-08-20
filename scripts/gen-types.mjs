@@ -41,10 +41,14 @@ if (!dbUrl) {
   process.exit(1);
 }
 
-// Pooler hosts need the project-ref-qualified user; plain DATABASE_URL is fine as-is.
-const connectionString = dbUrl.includes('.pooler.supabase.com')
-  ? dbUrl.replace(/\/\/postgres:/, `//postgres.${env.NEXT_PUBLIC_SUPABASE_URL?.match(/https:\/\/([^.]+)/)?.[1]}:`)
-  : dbUrl;
+const projectRef = env.NEXT_PUBLIC_SUPABASE_URL?.match(/https:\/\/([^.]+)/)?.[1] || '';
+let connectionString = dbUrl;
+if (dbUrl.includes('.supabase.co')) {
+  const pwd = dbUrl.match(/:([^@:]+)@/)?.[1] || '';
+  connectionString = `postgresql://postgres.${projectRef}:${encodeURIComponent(pwd)}@aws-0-ap-south-1.pooler.supabase.com:5432/postgres`;
+} else if (dbUrl.includes('.pooler.supabase.com') && !dbUrl.includes(`postgres.${projectRef}`)) {
+  connectionString = dbUrl.replace(/\/\/postgres:/, `//postgres.${projectRef}:`);
+}
 
 const pool = new pg.Pool({ connectionString, max: 2 });
 
@@ -222,11 +226,12 @@ async function main() {
     });
     const insertProps = cols.map((c) => {
       const required = c.not_null && !c.default_expr;
-      return `          ${c.column_name}${required ? '' : '?'}: ${tsType(c.pg_type, c.enum_type)};`;
+      const nullable = c.not_null ? '' : ' | null';
+      return `          ${c.column_name}${required ? '' : '?'}: ${tsType(c.pg_type, c.enum_type)}${nullable};`;
     });
     const updateProps = cols.map((c) => {
-      const required = pks.has(c.column_name);
-      return `          ${c.column_name}${required ? '' : '?'}: ${tsType(c.pg_type, c.enum_type)};`;
+      const nullable = c.not_null ? '' : ' | null';
+      return `          ${c.column_name}?: ${tsType(c.pg_type, c.enum_type)}${nullable};`;
     });
 
     const fks = fksByTable[table] ?? [];
@@ -266,15 +271,14 @@ async function main() {
       .split(',')
       .filter(Boolean)
       .map((s) => s.trim());
-    const argProps = {};
+    const argLines = [];
     for (const a of args) {
-      // arg format: "name type" or "name type DEFAULT expr" (or OUT/INOUT variants)
       const m = a.match(/^(?:IN\s+)?(\w+)\s+(.*)$/);
       if (!m) continue;
       const [name, rest] = [m[1], m[2]];
       const hasDefault = /DEFAULT/i.test(rest);
       const typeText = rest.replace(/\s+DEFAULT\s+.*$/i, '').replace(/^"|"$/g, '');
-      argProps[hasDefault ? `${name}?` : name] = pgArgType(typeText);
+      argLines.push(`${name}${hasDefault ? '?' : ''}: ${pgArgType(typeText)}`);
     }
     let returns;
     if (fn.return_typtype === 'c' && rowShapeOf(fn.return_type_name)) {
@@ -282,16 +286,12 @@ async function main() {
     } else if (fn.returns_set) {
       returns = `Array<${tsType(fn.return_type_name, enums[fn.return_type_name])}>`;
     } else {
-      // Scalar returns are emitted as quoted string-literal types (e.g. "boolean"),
-      // matching the canonical supabase type output. Enum returns use the bare
-      // enum name; everything else maps through PG_TO_TS.
-      const scalar = enums[fn.return_type_name]
-        ? fn.return_type_name
-        : tsType(fn.return_type_name, enums[fn.return_type_name]);
-      returns = fmt(scalar);
+      returns = enums[fn.return_type_name]
+        ? tsType(fn.return_type_name, enums[fn.return_type_name])
+        : tsType(fn.return_type_name);
     }
     lines.push(`      ${fn.fn_name}: {`);
-    lines.push(`        Args: ${fmt(argProps)}`);
+    lines.push(`        Args: { ${argLines.join('; ')} }`);
     lines.push(`        Returns: ${returns}`);
     lines.push(`      }`);
   }

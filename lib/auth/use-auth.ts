@@ -19,6 +19,12 @@ export interface AuthMeData {
   ngo: {
     id: string;
     name: string;
+    description?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    address?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
     verification_status: "PENDING" | "VERIFIED" | "REJECTED";
     verification_rejection_reason?: string | null;
     role: "NGO_ADMIN" | "NGO_MEMBER";

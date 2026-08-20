@@ -22,8 +22,8 @@ export type Database = {
           created_at?: string;
         }
         Update: {
-          ngo_id: string;
-          user_id: string;
+          ngo_id?: string;
+          user_id?: string;
           role?: Database["public"]["Enums"]["ngo_role"];
           created_at?: string;
         }
@@ -50,34 +50,34 @@ export type Database = {
         Insert: {
           id?: string;
           name: string;
-          description?: string;
-          email?: string;
-          phone?: string;
-          address?: string;
-          latitude?: number;
-          longitude?: number;
+          description?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          latitude?: number | null;
+          longitude?: number | null;
           verification_status?: Database["public"]["Enums"]["ngo_verification_status"];
-          verification_proof_path?: string;
-          verification_reviewed_by?: string;
-          verification_reviewed_at?: string;
-          verification_rejection_reason?: string;
+          verification_proof_path?: string | null;
+          verification_reviewed_by?: string | null;
+          verification_reviewed_at?: string | null;
+          verification_rejection_reason?: string | null;
           created_at?: string;
           updated_at?: string;
         }
         Update: {
-          id: string;
+          id?: string;
           name?: string;
-          description?: string;
-          email?: string;
-          phone?: string;
-          address?: string;
-          latitude?: number;
-          longitude?: number;
+          description?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          latitude?: number | null;
+          longitude?: number | null;
           verification_status?: Database["public"]["Enums"]["ngo_verification_status"];
-          verification_proof_path?: string;
-          verification_reviewed_by?: string;
-          verification_reviewed_at?: string;
-          verification_rejection_reason?: string;
+          verification_proof_path?: string | null;
+          verification_reviewed_by?: string | null;
+          verification_reviewed_at?: string | null;
+          verification_rejection_reason?: string | null;
           created_at?: string;
           updated_at?: string;
         }
@@ -99,7 +99,7 @@ export type Database = {
           updated_at?: string;
         }
         Update: {
-          id: string;
+          id?: string;
           full_name?: string;
           role?: Database["public"]["Enums"]["user_platform_role"];
           created_at?: string;
@@ -111,24 +111,28 @@ export type Database = {
     Views: {}
     Functions: {
       create_ngo: {
-        Args: {"p_name":"string","p_description?":"string","p_email?":"string","p_phone?":"string","p_address?":"string","p_latitude?":"number","p_longitude?":"number","p_proof_path?":"string"}
+        Args: { p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
       }
       is_ngo_admin: {
-        Args: {"p_ngo_id":"string"}
-        Returns: "boolean"
+        Args: { p_ngo_id: string }
+        Returns: boolean
       }
       is_ngo_member: {
-        Args: {"p_ngo_id":"string"}
-        Returns: "boolean"
+        Args: { p_ngo_id: string }
+        Returns: boolean
       }
       is_platform_admin: {
-        Args: {}
-        Returns: "boolean"
+        Args: {  }
+        Returns: boolean
+      }
+      resubmit_ngo_verification: {
+        Args: { p_ngo_id: string; p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
+        Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
       }
       user_ngo_id: {
-        Args: {}
-        Returns: "string"
+        Args: {  }
+        Returns: string
       }
     }
     Enums: {

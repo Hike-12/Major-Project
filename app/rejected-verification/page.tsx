@@ -1,14 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   IconAlertCircle,
   IconLogout,
   IconBuildingCommunity,
   IconMail,
+  IconRefresh,
 } from "@tabler/icons-react";
 import { useAuth } from "@/lib/auth/use-auth";
+import { NgoResubmitModal } from "@/components/onboarding/NgoResubmitModal";
 
 export default function RejectedVerificationPage(): React.JSX.Element {
   const router = useRouter();
@@ -21,6 +23,8 @@ export default function RejectedVerificationPage(): React.JSX.Element {
     isIncompleteNgo,
     logout,
   } = useAuth();
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   React.useEffect(() => {
     if (!isLoading) {
@@ -97,46 +101,68 @@ export default function RejectedVerificationPage(): React.JSX.Element {
               </p>
             </div>
 
-            {/* Rejection Reason if available */}
+            {/* Rejection Reason */}
             {ngo?.verification_rejection_reason ? (
               <div className="mt-6 rounded-md border border-destructive/20 bg-destructive/5 p-4 text-xs leading-relaxed text-foreground">
                 <span className="font-heading font-semibold text-destructive block mb-1">
-                  Reason provided:
+                  Reason provided by Platform Admin:
                 </span>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground leading-relaxed">
                   {ngo.verification_rejection_reason}
                 </p>
               </div>
             ) : (
               <div className="mt-6 rounded-md border border-border/80 bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
                 <p>
-                  Access to the NGO coordination workspace is restricted to verified organizations. If you believe this decision was made in error or would like to submit updated verification documentation, please reach out to our team.
+                  Access to the NGO coordination workspace is restricted to verified organizations. If you would like to update your organization info and submit updated verification documentation, you can resubmit below.
                 </p>
               </div>
             )}
 
             {/* Actions */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <a
-                href="mailto:support@resourcebridge.org"
-                className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                <IconMail size={16} aria-hidden />
-                Contact support
-              </a>
+            <div className="mt-8 flex flex-col gap-3">
+              {ngo?.is_admin ? (
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <IconRefresh size={16} aria-hidden />
+                  Edit &amp; Resubmit Verification
+                </button>
+              ) : null}
 
-              <button
-                type="button"
-                onClick={() => logout()}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                Log out
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="mailto:support@resourcebridge.org"
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <IconMail size={16} aria-hidden />
+                  Contact support
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => logout()}
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-card px-6 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  Log out
+                </button>
+              </div>
             </div>
 
           </div>
         </div>
       </div>
+
+      {ngo ? (
+        <NgoResubmitModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          isRejected={true}
+          ngo={ngo}
+        />
+      ) : null}
     </main>
   );
 }

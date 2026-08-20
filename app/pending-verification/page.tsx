@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   IconClock,
@@ -8,9 +8,11 @@ import {
   IconLogout,
   IconAlertCircle,
   IconBuildingCommunity,
+  IconEdit,
 } from "@tabler/icons-react";
 import { useAuth } from "@/lib/auth/use-auth";
 import { toast } from "@/lib/toast";
+import { NgoResubmitModal } from "@/components/onboarding/NgoResubmitModal";
 
 export default function PendingVerificationPage(): React.JSX.Element {
   const router = useRouter();
@@ -24,6 +26,8 @@ export default function PendingVerificationPage(): React.JSX.Element {
     refetch,
     logout,
   } = useAuth();
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // If user state has changed (e.g. approved), route them appropriately
   React.useEffect(() => {
@@ -126,28 +130,50 @@ export default function PendingVerificationPage(): React.JSX.Element {
             </div>
 
             {/* Actions */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={handleRefreshStatus}
-                className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring"
-              >
-                <IconRefresh size={16} aria-hidden />
-                Check status
-              </button>
+            <div className="mt-8 flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={handleRefreshStatus}
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring"
+                >
+                  <IconRefresh size={16} aria-hidden />
+                  Check status
+                </button>
+
+                {ngo?.is_admin ? (
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(true)}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <IconEdit size={16} aria-hidden />
+                    Edit Details
+                  </button>
+                ) : null}
+              </div>
 
               <button
                 type="button"
                 onClick={() => logout()}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                Log out
+                Log out of account
               </button>
             </div>
 
           </div>
         </div>
       </div>
+
+      {ngo ? (
+        <NgoResubmitModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          isRejected={false}
+          ngo={ngo}
+        />
+      ) : null}
     </main>
   );
 }

@@ -30,6 +30,12 @@ export async function GET() {
           ? {
               id: ngo.ngo.id,
               name: ngo.ngo.name,
+              description: ngo.ngo.description,
+              email: ngo.ngo.email,
+              phone: ngo.ngo.phone,
+              address: ngo.ngo.address,
+              latitude: ngo.ngo.latitude,
+              longitude: ngo.ngo.longitude,
               verification_status: ngo.ngo.verification_status,
               verification_rejection_reason: ngo.ngo.verification_rejection_reason,
               role: ngo.membership.role,
