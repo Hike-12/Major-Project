@@ -77,7 +77,7 @@ export function PlatformCapabilities(): React.JSX.Element {
     <section
       id="platform"
       aria-label="Platform capabilities"
-      className="w-full bg-background border-t border-border"
+      className="w-full bg-card border-t border-border/40"
     >
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
         {/* Section header */}
@@ -110,12 +110,12 @@ export function PlatformCapabilities(): React.JSX.Element {
               {coordinationCapabilities.map((cap) => (
                 <div
                   key={cap.title}
-                  className="flex items-start gap-4"
+                  className="flex items-start gap-5"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary">
                     <cap.icon size={22} aria-hidden />
                   </div>
-                  <div className="flex flex-col gap-1.5 pt-1">
+                  <div className="flex flex-col gap-1.5 pt-0.5">
                     <span className="font-heading text-base font-semibold leading-tight text-foreground">
                       {cap.title}
                     </span>
@@ -220,69 +220,45 @@ export function PlatformCapabilities(): React.JSX.Element {
  */
 function StakeholderNodes() {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 400 280"
-      width="400"
-      height="280"
-      className="h-auto w-full max-w-[400px]"
-      fill="none"
-      role="img"
-      aria-label="Three interconnected stakeholder nodes representing NGOs, volunteers, and beneficiaries"
-    >
+    <div className="relative flex h-[320px] w-full max-w-[400px] items-center justify-center">
       {/* Connecting lines */}
-      <g stroke="var(--color-border)" strokeWidth="1.5" strokeDasharray="5 4" opacity="0.6">
-        <line x1="200" y1="60" x2="80" y2="200" />
-        <line x1="200" y1="60" x2="320" y2="200" />
-        <line x1="80" y1="220" x2="320" y2="220" />
-      </g>
+      <svg
+        className="absolute inset-0 h-full w-full pointer-events-none"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 400 320"
+        fill="none"
+        aria-hidden="true"
+      >
+        <g stroke="var(--color-border)" strokeWidth="1.5" strokeDasharray="6 6" className="opacity-60">
+          <line x1="200" y1="80" x2="80" y2="240" />
+          <line x1="200" y1="80" x2="320" y2="240" />
+          <line x1="80" y1="240" x2="320" y2="240" />
+        </g>
+      </svg>
 
-      {/* NGO node (top center) */}
-      <g>
-        <circle cx="200" cy="40" r="28" fill="var(--color-primary)" opacity="0.12" stroke="var(--color-primary)" strokeWidth="2" />
-        <rect x="186" y="30" width="28" height="20" rx="2" fill="var(--color-primary)" opacity="0.8" />
-        <rect x="191" y="35" width="7" height="7" rx="1" fill="var(--color-primary-foreground)" opacity="0.5" />
-        <rect x="202" y="35" width="7" height="7" rx="1" fill="var(--color-primary-foreground)" opacity="0.5" />
-        <text x="200" y="86" textAnchor="middle" fill="var(--color-primary)" fontFamily="var(--font-sans)" fontSize="12" fontWeight="600">
-          NGO
-        </text>
-      </g>
+      {/* NGO Node */}
+      <div className="absolute top-[40px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary transition-transform hover:scale-105">
+          <IconBuildingCommunity size={28} />
+        </div>
+        <span className="font-heading text-sm font-bold text-foreground">NGO</span>
+      </div>
 
-      {/* Volunteer node (bottom left) */}
-      <g>
-        <circle cx="60" cy="210" r="28" fill="var(--color-muted)" stroke="var(--color-border)" strokeWidth="1.5" />
-        <circle cx="60" cy="202" r="7" fill="var(--color-foreground)" opacity="0.6" />
-        <path d="M46 220 Q46 212 60 212 Q74 212 74 220" fill="var(--color-foreground)" opacity="0.6" />
-        <text x="60" y="256" textAnchor="middle" fill="var(--color-muted-foreground)" fontFamily="var(--font-sans)" fontSize="12">
-          Volunteer
-        </text>
-      </g>
+      {/* Volunteer Node */}
+      <div className="absolute bottom-[40px] left-[40px] flex flex-col items-center gap-3">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-muted-foreground transition-transform hover:scale-105">
+          <IconUsersGroup size={28} />
+        </div>
+        <span className="font-heading text-sm font-bold text-muted-foreground">Volunteer</span>
+      </div>
 
-      {/* Beneficiary node (bottom right) */}
-      <g>
-        <circle cx="340" cy="210" r="28" fill="var(--color-muted)" stroke="var(--color-border)" strokeWidth="1.5" />
-        <circle cx="340" cy="202" r="7" fill="var(--color-foreground)" opacity="0.6" />
-        <path d="M326 220 Q326 212 340 212 Q354 212 354 220" fill="var(--color-foreground)" opacity="0.6" />
-        <text x="340" y="256" textAnchor="middle" fill="var(--color-muted-foreground)" fontFamily="var(--font-sans)" fontSize="12">
-          Beneficiary
-        </text>
-      </g>
-
-      {/* Animated pulse dots */}
-      <style>{`
-        @media (prefers-reduced-motion: no-preference) {
-          .pc-pulse-1 { animation: pc-pulse 3s ease-in-out infinite; }
-          .pc-pulse-2 { animation: pc-pulse 3s ease-in-out 0.5s infinite; }
-          .pc-pulse-3 { animation: pc-pulse 3s ease-in-out 1.0s infinite; }
-        }
-        @keyframes pc-pulse {
-          0%, 100% { opacity: 0.2; r: 2.5; }
-          50% { opacity: 0.8; r: 4; }
-        }
-      `}</style>
-      <circle className="pc-pulse-1" cx="200" cy="100" r="2.5" fill="var(--color-primary)" opacity="0.2" />
-      <circle className="pc-pulse-2" cx="130" cy="170" r="2.5" fill="var(--color-primary)" opacity="0.2" />
-      <circle className="pc-pulse-3" cx="270" cy="170" r="2.5" fill="var(--color-primary)" opacity="0.2" />
-    </svg>
+      {/* Beneficiary Node */}
+      <div className="absolute bottom-[40px] right-[40px] flex flex-col items-center gap-3">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-muted-foreground transition-transform hover:scale-105">
+          <IconHeartHandshake size={28} />
+        </div>
+        <span className="font-heading text-sm font-bold text-muted-foreground">Beneficiary</span>
+      </div>
+    </div>
   );
 }

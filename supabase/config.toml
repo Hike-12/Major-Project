@@ -1,0 +1,4 @@
+# Supabase project configuration for ResourceBridge.
+# Migrations live in supabase/migrations/ and are the source of truth for the schema.
+
+project_id = "resourcebridge"

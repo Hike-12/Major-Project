@@ -1,10 +1,8 @@
 import {
   IconBasket,
-  IconGift,
   IconBuildingWarehouse,
   IconPackage,
   IconUserHeart,
-  IconArrowsSplit,
   IconReportSearch,
 } from "@tabler/icons-react";
 
@@ -17,21 +15,15 @@ interface Step {
 const steps: Step[] = [
   {
     icon: IconBasket,
-    label: "Donors Post",
+    label: "Donation Posted",
     description:
-      "Restaurants and locals submit extra food with simple pickup details. No complex accounts needed.",
-  },
-  {
-    icon: IconGift,
-    label: "Live Listing",
-    description:
-      "Donations are instantly visible to verified NGO partners in that exact geographic area.",
+      "Donors submit extra food with simple pickup details. Instantly visible to verified local NGOs.",
   },
   {
     icon: IconBuildingWarehouse,
     label: "NGO Claims",
     description:
-      "An approved NGO claims the pickup. The batch locks to prevent multiple trucks arriving.",
+      "An approved NGO claims the pickup. The batch locks to prevent multiple trucks from arriving.",
   },
   {
     icon: IconPackage,
@@ -43,13 +35,7 @@ const steps: Step[] = [
     icon: IconUserHeart,
     label: "Priority Match",
     description:
-      "The platform surfaces eligible beneficiary families based on urgency and previous aid records.",
-  },
-  {
-    icon: IconArrowsSplit,
-    label: "Human Call",
-    description:
-      "The NGO coordinator reviews recommendations and confirms the distribution locally.",
+      "Platform surfaces eligible families based on urgency. The coordinator reviews and confirms.",
   },
   {
     icon: IconReportSearch,
@@ -64,7 +50,7 @@ export function HowItWorks(): React.JSX.Element {
     <section
       id="how-it-works"
       aria-label="How it works"
-      className="w-full bg-muted/60 border-t border-border"
+      className="w-full bg-background border-t border-border/40"
     >
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         {/* Section header */}
@@ -78,12 +64,12 @@ export function HowItWorks(): React.JSX.Element {
         </div>
 
         {/* Desktop: horizontal flow with SVG connections */}
-        <div className="mt-16 hidden xl:block">
+        <div className="mt-20 hidden lg:block">
           <HorizontalFlow />
         </div>
 
         {/* Mobile / Tablet: vertical stacked flow */}
-        <div className="mt-12 xl:hidden max-w-2xl mx-auto">
+        <div className="mt-12 lg:hidden max-w-xl mx-auto">
           <VerticalFlow />
         </div>
       </div>
@@ -91,101 +77,51 @@ export function HowItWorks(): React.JSX.Element {
   );
 }
 
-/** Desktop horizontal flow: icons in a row connected by SVG lines and arrows. */
+/** Desktop horizontal flow: clean timeline layout without noise. */
 function HorizontalFlow() {
   return (
     <div className="relative">
-      {/* SVG connecting layer */}
+      {/* Clean SVG connecting line (no arrows or pulses, just a solid elegant track) */}
       <svg
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 h-full w-full pointer-events-none"
         viewBox="0 0 1200 200"
         preserveAspectRatio="none"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Horizontal backbone line */}
         <line
-          x1="85"
-          y1="100"
-          x2="1115"
-          y2="100"
+          x1="120"
+          y1="32"
+          x2="1080"
+          y2="32"
           stroke="var(--color-border)"
           strokeWidth="2"
-          strokeDasharray="8 5"
-          opacity="0.6"
+          strokeDasharray="6 6"
+          className="opacity-60"
         />
-
-        {/* Arrowheads between each pair of nodes */}
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const cx = 85 + i * 171.67 + 85.83;
-          return (
-            <polygon
-              key={i}
-              points={`${cx + 60},95 ${cx + 72},100 ${cx + 60},105`}
-              fill="var(--color-primary)"
-              opacity="0.5"
-            />
-          );
-        })}
-
-        {/* Subtle pulse dots along the backbone */}
-        <style>{`
-          @media (prefers-reduced-motion: no-preference) {
-            .hw-pulse-0 { animation: hw-pulse 3s ease-in-out infinite; }
-            .hw-pulse-1 { animation: hw-pulse 3s ease-in-out 0.4s infinite; }
-            .hw-pulse-2 { animation: hw-pulse 3s ease-in-out 0.8s infinite; }
-            .hw-pulse-3 { animation: hw-pulse 3s ease-in-out 1.2s infinite; }
-            .hw-pulse-4 { animation: hw-pulse 3s ease-in-out 1.6s infinite; }
-            .hw-pulse-5 { animation: hw-pulse 3s ease-in-out 2.0s infinite; }
-          }
-          @keyframes hw-pulse {
-            0%, 100% { opacity: 0.2; r: 3; }
-            50% { opacity: 0.7; r: 5; }
-          }
-        `}</style>
-        {[0, 1, 2, 3, 4, 5].map((i) => {
-          const cx = 85 + i * 171.67 + 85.83 + 30;
-          return (
-            <circle
-              key={i}
-              className={`hw-pulse-${i}`}
-              cx={cx}
-              cy="100"
-              r="3"
-              fill="var(--color-primary)"
-              opacity="0.2"
-            />
-          );
-        })}
       </svg>
 
-      {/* Icon cards row */}
-      <div className="relative grid grid-cols-7 gap-0">
+      {/* 5-step grid layout allows much better text wrapping and spacing */}
+      <div className="relative grid grid-cols-5 gap-6">
         {steps.map((step, i) => (
           <div
             key={step.label}
-            className="flex flex-col items-center gap-3 px-1 text-center"
+            className="flex flex-col items-center gap-5 text-center"
           >
-            {/* Step number badge */}
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-              {i + 1}
-            </span>
-
-            {/* Icon circle */}
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-border bg-card">
-              <step.icon size={26} className="text-primary" aria-hidden />
+            {/* Clean Icon circle sitting on the line */}
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary transition-transform hover:scale-105">
+              <step.icon size={28} aria-hidden />
             </div>
 
-            {/* Label */}
-            <span className="font-heading text-sm font-semibold leading-tight text-foreground">
-              {step.label}
-            </span>
-
-            {/* Description */}
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {step.description}
-            </p>
+            <div className="flex flex-col gap-2 pt-2 px-2">
+              <span className="font-heading text-[16px] font-bold leading-tight text-foreground">
+                {i + 1}. {step.label}
+              </span>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">
+                {step.description}
+              </p>
+            </div>
           </div>
         ))}
       </div>
@@ -193,50 +129,45 @@ function HorizontalFlow() {
   );
 }
 
-/** Mobile vertical flow: stacked cards with connecting vertical SVG lines. */
+/** Mobile vertical flow: clean stacked cards */
 function VerticalFlow() {
   return (
     <div className="relative flex flex-col gap-0">
       {/* SVG vertical connector */}
       <svg
-        className="absolute left-[30px] top-0 h-full"
-        width="4"
-        viewBox="0 0 4 100"
+        className="absolute left-[31px] top-0 h-full pointer-events-none"
+        width="2"
+        viewBox="0 0 2 100"
         preserveAspectRatio="none"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
         <line
-          x1="2"
+          x1="1"
           y1="0"
-          x2="2"
+          x2="1"
           y2="100"
           stroke="var(--color-border)"
           strokeWidth="2"
-          strokeDasharray="6 4"
-          opacity="0.6"
+          strokeDasharray="6 6"
+          className="opacity-60"
         />
       </svg>
 
       {steps.map((step, i) => (
-        <div key={step.label} className="relative flex gap-5 pb-10 last:pb-0">
+        <div key={step.label} className="relative flex gap-6 pb-12 last:pb-0">
           {/* Connector dot on the vertical line */}
-          <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-border bg-card">
-            <step.icon size={28} className="text-primary" aria-hidden />
+          <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary">
+            <step.icon size={28} aria-hidden />
           </div>
 
           {/* Content */}
           <div className="flex flex-col gap-1.5 pt-2">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">
-                {i + 1}
-              </span>
-              <span className="font-heading text-base font-semibold leading-tight text-foreground">
-                {step.label}
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <span className="font-heading text-base font-bold leading-tight text-foreground">
+              {i + 1}. {step.label}
+            </span>
+            <p className="text-sm leading-relaxed text-muted-foreground mt-1">
               {step.description}
             </p>
           </div>

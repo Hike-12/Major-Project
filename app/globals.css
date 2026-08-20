@@ -3,7 +3,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.9901 0.0161 95.2193); /* #FAF9F6 */
+  --background: oklch(0.98 0.005 270); /* #F8F8FF */
   --foreground: oklch(0.2138 0.0019 286.2347);
   --card: oklch(1 0 0); /* #FFFFFF */
   --card-foreground: oklch(0.2138 0.0019 286.2347);

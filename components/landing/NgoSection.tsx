@@ -1,133 +1,84 @@
 import Image from "next/image";
 import {
-  IconUsersGroup,
   IconClipboardList,
-  IconHeartHandshake,
-  IconPackageExport,
-  IconArrowsExchange,
-  IconReportSearch,
+  IconUsersGroup,
   IconArrowRight,
-  IconShieldCheck,
 } from "@tabler/icons-react";
-
-interface NgoFocus {
-  icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
-  title: string;
-  description: string;
-}
-
-const focusAreas: NgoFocus[] = [
-  {
-    icon: IconClipboardList,
-    title: "Live Inventory & Supplies",
-    description:
-      "Keep track of incoming meals, dry rations, and storage capacity without manual spreadsheet juggling.",
-  },
-  {
-    icon: IconUsersGroup,
-    title: "Beneficiary History & Duplicate Warnings",
-    description:
-      "Register families securely and get instant alerts if someone received similar relief recently from a partner NGO.",
-  },
-  {
-    icon: IconHeartHandshake,
-    title: "Volunteer Coordination",
-    description:
-      "Post volunteer drives, set attendance limits, and review registrations so you always have the right team on site.",
-  },
-  {
-    icon: IconPackageExport,
-    title: "Fast Donation Claiming",
-    description:
-      "Browse available food donations submitted by restaurants and caterers, claim batches instantly, and dispatch pickups.",
-  },
-  {
-    icon: IconArrowsExchange,
-    title: "Network Resource Sharing",
-    description:
-      "Got excess meals expiring tonight? Route them to another verified NGO in the network before food goes to waste.",
-  },
-  {
-    icon: IconReportSearch,
-    title: "Transparent Audit Logs",
-    description:
-      "Every batch claimed and every family assisted is logged automatically for clean documentation and donor reporting.",
-  },
-];
 
 export function NgoSection(): React.JSX.Element {
   return (
     <section
       id="ngos"
       aria-label="For NGOs"
-      className="w-full bg-muted/60 border-t border-border"
+      className="w-full bg-background border-t border-border/40"
     >
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Left: editorial copy + focus list */}
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-3">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
+        <div className="grid items-center gap-16 lg:grid-cols-2">
+          {/* Left: Text and Features */}
+          <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-4">
               <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                Built for how ground teams actually get work done
+                Built for how ground teams actually operate.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
                 NGO work is intense and fast-paced. Our platform gives your team simple, rock-solid tools to coordinate volunteers, manage supplies, and share surplus.
               </p>
             </div>
 
-            {/* Focus areas */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {focusAreas.map((focus) => (
-                <div
-                  key={focus.title}
-                  className="flex flex-col gap-2 rounded-md border border-border bg-card p-4 text-left transition-all hover:border-primary/40 hover:shadow-xs"
-                >
-                  <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary/10 text-primary">
-                    <focus.icon size={18} aria-hidden />
-                  </div>
-                  <h3 className="font-heading text-sm font-bold leading-tight text-foreground">
-                    {focus.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {focus.description}
-                  </p>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <IconClipboardList size={20} aria-hidden />
                 </div>
-              ))}
+                <h3 className="font-heading text-base font-bold text-foreground">
+                  Live Inventory
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Track incoming meals and storage capacity without manual spreadsheets.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <IconUsersGroup size={20} aria-hidden />
+                </div>
+                <h3 className="font-heading text-base font-bold text-foreground">
+                  Beneficiary History
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Get instant alerts if someone received similar relief recently.
+                </p>
+              </div>
             </div>
 
-            {/* CTA */}
-            <div className="pt-2">
+            <div className="pt-4">
               <a
                 href="/ngo-onboarding"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-base font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-8 text-[16px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                Register Your NGO
-                <IconArrowRight size={18} aria-hidden="true" />
+                Register your NGO
+                <IconArrowRight size={20} aria-hidden="true" />
               </a>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Free onboarding. Every NGO is verified by our admin team before going live on the platform.
-              </p>
             </div>
           </div>
 
-          {/* Right: Authentic documentary photo */}
-          <div className="relative flex items-center justify-center lg:justify-end">
-            <div className="relative w-full max-w-[500px] overflow-hidden rounded-md border border-border bg-card shadow-sm">
-              <div className="relative aspect-[4/3] w-full">
+          {/* Right: Clean Photographic Composition */}
+          <div className="relative flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[500px]">
+              
+              {/* Background accent layer */}
+              <div className="absolute -inset-4 rounded-md bg-muted/40 sm:-inset-6 -z-10" />
+
+              {/* Main Photograph */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md shadow-sm border border-border/40">
                 <Image
                   src="/images/ngo-hub.jpg"
-                  alt="NGO coordinators and volunteers organizing food relief supplies in a distribution center"
+                  alt="NGO coordinators organizing food relief supplies"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 500px"
                 />
               </div>
-              <div className="flex items-center justify-between border-t border-border bg-card px-4 py-3 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1.5 font-medium text-foreground">
-                  <IconShieldCheck size={16} className="text-primary" /> Verified NGO Inventory
-                </span>
-                <span>Active Distribution</span>
-              </div>
+
             </div>
           </div>
         </div>

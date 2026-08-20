@@ -23,7 +23,7 @@ const actionLinks: FooterLink[] = [
 export function Footer(): React.JSX.Element {
   return (
     <footer
-      className="w-full border-t border-border bg-muted/70"
+      className="w-full border-t border-border/40 bg-card"
       role="contentinfo"
     >
       <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">

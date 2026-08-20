@@ -2,7 +2,7 @@ export function ProblemSection(): React.JSX.Element {
   return (
     <section
       aria-label="The problem"
-      className="w-full bg-background border-t border-border"
+      className="w-full bg-card border-t border-border"
     >
       <div className="mx-auto max-w-3xl px-6 py-20 lg:py-24">
         {/* Centered editorial layout */}
