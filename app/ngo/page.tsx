@@ -1,17 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   IconBuildingCommunity,
   IconLogout,
   IconShieldCheck,
   IconUser,
+  IconUserHeart,
+  IconUsers,
 } from "@tabler/icons-react";
 import { useAuth } from "@/lib/auth/use-auth";
 import { NgoMembersView } from "@/components/ngo/NgoMembersView";
+import { BeneficiaryListView } from "@/components/ngo/BeneficiaryListView";
 
 export default function NgoDashboardShell(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
+  const [activeTab, setActiveTab] = useState<"beneficiaries" | "members">("beneficiaries");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -56,10 +60,44 @@ export default function NgoDashboardShell(): React.JSX.Element {
         </div>
       </header>
 
-      {/* Main NGO Content */}
+      {/* Main NGO Workspace Container */}
       <main className="mx-auto flex max-w-7xl flex-1 flex-col px-4 sm:px-6 lg:px-8 py-8 w-full">
+        {/* Navigation Tabs */}
+        <div className="flex items-center gap-2 mb-6 border-b border-border">
+          <button
+            type="button"
+            onClick={() => setActiveTab("beneficiaries")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+              activeTab === "beneficiaries"
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <IconUserHeart size={18} />
+            <span>Beneficiaries</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("members")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+              activeTab === "members"
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <IconUsers size={18} />
+            <span>Team &amp; Members</span>
+          </button>
+        </div>
+
+        {/* Tab Views */}
         <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
-          <NgoMembersView />
+          {activeTab === "beneficiaries" ? (
+            <BeneficiaryListView />
+          ) : (
+            <NgoMembersView />
+          )}
         </div>
       </main>
     </div>

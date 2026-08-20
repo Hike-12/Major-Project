@@ -8,6 +8,72 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      beneficiaries: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          full_name: string;
+          date_of_birth: string | null;
+          gender: string | null;
+          phone: string | null;
+          address: string | null;
+          city: string | null;
+          state: string | null;
+          country: string | null;
+          latitude: number | null;
+          longitude: number | null;
+          household_size: number;
+          notes: string | null;
+          status: Database["public"]["Enums"]["beneficiary_status"];
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+          archived_at: string | null;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          full_name: string;
+          date_of_birth?: string | null;
+          gender?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          city?: string | null;
+          state?: string | null;
+          country?: string | null;
+          latitude?: number | null;
+          longitude?: number | null;
+          household_size?: number;
+          notes?: string | null;
+          status?: Database["public"]["Enums"]["beneficiary_status"];
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          archived_at?: string | null;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          full_name?: string;
+          date_of_birth?: string | null;
+          gender?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          city?: string | null;
+          state?: string | null;
+          country?: string | null;
+          latitude?: number | null;
+          longitude?: number | null;
+          household_size?: number;
+          notes?: string | null;
+          status?: Database["public"]["Enums"]["beneficiary_status"];
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          archived_at?: string | null;
+        }
+        Relationships: [{"foreignKeyName":"beneficiaries_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"beneficiaries_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
+      }
       ngo_invitations: {
         Row: {
           id: string;
@@ -182,6 +248,7 @@ export type Database = {
       }
     }
     Enums: {
+      beneficiary_status: "ACTIVE" | "INACTIVE"
       ngo_invitation_status: "PENDING" | "ACCEPTED" | "EXPIRED" | "CANCELLED"
       ngo_role: "NGO_ADMIN" | "NGO_MEMBER"
       ngo_verification_status: "PENDING" | "VERIFIED" | "REJECTED"
