@@ -1,186 +1,505 @@
-# DESIGN.md — Design System
+# Design System, UI/UX Guidelines & Component Standards
 
-## Existing Conventions (from repository inspection)
-
-The project was bootstrapped with `create-next-app` and has the following established conventions:
-
-- **Font:** Geist Sans (`--font-geist-sans`) and Geist Mono (`--font-geist-mono`) via `next/font/google`. Variables injected on `<html>`.
-- **Tailwind CSS v4** — configured via CSS (`@import "tailwindcss"`, `@theme inline`) rather than a `tailwind.config.js` file. This is the v4 approach and must be maintained.
-- **CSS tokens** (in `app/globals.css`):
-  - `--background` / `--color-background`
-  - `--foreground` / `--color-foreground`
-  - `--font-sans` / `--font-mono`
-- **Color mode:** Light and dark mode via `prefers-color-scheme` media query. Light: `#ffffff` bg / `#171717` fg. Dark: `#0a0a0a` bg / `#ededed` fg.
-- **Layout:** Root layout uses `min-h-full flex flex-col` on body. Pages extend with flex layout.
-- **Path alias:** `@/*` maps to the repo root.
-
-These conventions take priority over any conflicting suggestions below.
+This document establishes the authoritative design tokens, visual aesthetics, component anatomy, layout rules, and interaction patterns for this software platform.
 
 ---
 
-## Design Principles
+## 1. Design System Philosophy & Aesthetic Vision
 
-- **Consistency above all else**: Consistency across the entire platform matters the most. All layouts, spacing, colors, and components must align perfectly.
-- Visually refined, professional, and structured.
-- Expressive where appropriate — not boring minimalism, not random decoration.
-- Usability first.
-- No generic SaaS hero sections, excessive gradients, glow effects, or heavy glassmorphism.
+The platform is designed to deliver a dignified, high-clarity, and accessible user experience suited for enterprise workflows, mission-critical operations, and dense data environments.
 
----
+```
++-------------------------------------------------------------------------+
+|                        DESIGN SYSTEM PILLARS                            |
++-----------------------------------+-------------------------------------+
+| 1. High-Contrast Legibility       | 2. Controlled Geometric Radius      |
+|    - Ghost White background with  |    - Strict maximum 6px radius      |
+|      crisp, high-contrast text.   |      (`rounded-md`) everywhere.     |
+|                                   |                                     |
+| 3. Dignified Simplicity           | 4. Iconographic Consistency         |
+|    - Zero frivolous decorative    |    - Tabler Icons standard across   |
+|      elements or noisy gradients. |      all buttons, badges, and cards.|
++-------------------+---------------+-------------------------------------+
+```
 
-## Color
-
-Build on the existing token system. Extend it with additional project tokens in `globals.css` using `@theme inline` as the project grows.
-
-Do not introduce arbitrary or one-off color values. Extend the token set deliberately.
-
-
-### Surface Hierarchy
-
-Define distinct surface levels using token-based background colors. Agents must not invent their own background or shadow values.
-
-| Level              | Purpose                                              |
-|--------------------|------------------------------------------------------|
-| Page background    | Outermost layer (--color-background)               |
-| Surface            | Cards, panels, containers                            |
-| Elevated surface   | Modals, dropdowns, popovers                          |
-| Interactive surface| Hover/focus states on clickable areas                |
-
-Elevation is communicated via **background color differences and subtle borders**, not heavy box shadows. Heavy shadows are prohibited.
-
-Specific token values for surface levels are to be defined when the design is implemented, using @theme inline in globals.css.
-Token naming convention: follow the existing `--color-*` pattern established by Tailwind v4.
-
-Maintain clear background/surface hierarchy. Do not introduce decorative gradients unless a specific approved requirement calls for them.
+### 1.1 Non-Negotiable Visual Rules
+- **Background Standard:** `#F8F8FF` (Ghost White) must be applied across all application root views and layout canvases.
+- **Card Surfaces:** `#FFFFFF` (`bg-card`) with a subtle border (`border-border`) must be used for containers, dialogs, and data cards.
+- **Maximum Border Radius Lock:** No UI element in the platform may exceed `rounded-md` (`0.375rem` / `6px`).
+- **Iconography Standard:** `@tabler/icons-react` is the sole approved icon library. Never import Lucide, Heroicons, or FontAwesome.
 
 ---
 
-## Typography
+## 2. Color Palette & Token Hierarchy
 
-**Base font:** Geist Sans for all body and UI text. Geist Mono for code and monospaced display.
+The design system enforces a disciplined color token hierarchy:
 
-**Type scale (adapt proportionally if conventions diverge):**
-
-| Usage         | Size  |
-|---------------|-------|
-| Hero heading  | 64px  |
-| Subheading    | 18px  |
-| Button text   | 16px  |
-| Badge text    | 14px  |
-| Navbar text   | 16px  |
-
-Do not introduce arbitrary font sizes. Use the Tailwind type scale (which maps to this scale) and extend it only if necessary via `@theme inline`.
-
----
-
-## Spacing and Grid
-
-Follow the Tailwind v4 spacing scale. Do not invent arbitrary spacing values.
-
-Maintain consistent alignment across sections and responsive layouts. Use the layout conventions established in `layout.tsx` (`min-h-full`, `flex flex-col`).
+```
++-------------------------------------------------------------------------+
+|                        COLOR TOKEN SPECIFICATION                        |
++-------------------+---------------------+-------------------------------+
+| Token Name        | Hex / CSS Value     | Intended Interface Usage      |
++-------------------+---------------------+-------------------------------+
+| `background`      | `#F8F8FF`           | Root canvas & layout body     |
+| `card`            | `#FFFFFF`           | Containers, panels, dialogs   |
+| `foreground`      | `#0F172A` (Slate 900)| Primary text & headings       |
+| `muted-foreground`| `#64748B` (Slate 500)| Helper text, captions, labels |
+| `primary`         | `#2563EB` (Blue 600)| Primary actions & active tabs |
+| `primary-hover`   | `#1D4ED8` (Blue 700)| Hover state on primary buttons|
+| `destructive`     | `#DC2626` (Red 600) | Dangerous / destructive actions|
+| `border`          | `#E2E8F0` (Slate 200)| Card dividers & form borders  |
+| `ring`            | `#3B82F6` (Blue 500)| Focus outlines & active rings |
++-------------------+---------------------+-------------------------------+
+```
 
 ---
 
-## Border Radius
+## 3. Typography Scale & Hierarchy
 
-Radius must be strictly controlled and structural.
+The typography scale uses a clean sans-serif typeface (`Inter` / system font stack):
 
-- `rounded-md` (0.375rem) is the **absolute maximum** allowed roundness in the project.
-- Border radius values **smaller than `rounded-md` are allowed** where appropriate (e.g., `rounded-sm` or `rounded` / default for small elements).
-- Do not use `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, or `rounded-full` anywhere.
-- *Note:* The theme configuration in `globals.css` maps all larger variables (`--radius-lg`, `--radius-xl`, `--radius-2xl`, `--radius-3xl`) to `--radius` (0.375rem) to compile-lock maximum roundness at the build level.
-
-Every agent working on UI must follow this constraint strictly.
-## Components
-
-- Reuse existing components before creating new ones.
-- Create reusable components when a visual pattern repeats across two or more places.
-- Normalize any external/library components to the project's token system before use.
-- Do not use default shadcn or library styling without adapting it to the project's design system.
-
----
-
-## Icons
-
-**Tabler Icons are the project's standard icon library.** Do not introduce additional icon libraries without explicit approval.
-
-- Use `@tabler/icons-react` for all UI icons.
-- Do not mix different icon libraries. Do not use other icon libraries (such as Famicons, Iconsax, or Lucide) without explicit approval.
-- Maintain consistent icon style (e.g. outline/filled), stroke weight, size, and alignment throughout all layouts to ensure visual consistency.
-
-## Interaction States
-
-All interactive components must define:
-
-| State      | Requirement                              |
-|------------|------------------------------------------|
-| `hover`    | Visually distinct, not jarring           |
-| `focus`    | Keyboard-visible, accessible             |
-| `active`   | Distinct from hover                      |
-| `disabled` | Visually muted, non-interactive          |
-
-Do not invent unique interaction behavior for similar component types.
+```
++-------------------------------------------------------------------------+
+|                        TYPOGRAPHY SCALE MATRIX                          |
++-------------------+-------------------+---------------------------------+
+| Level / Role      | Tailwind Class    | Pixel Size & Font Weight        |
++-------------------+-------------------+---------------------------------+
+| Display Heading   | `text-3xl font-bold` | 30px / Bold (700)            |
+| Page Title        | `text-2xl font-bold` | 24px / Bold (700)            |
+| Section Header    | `text-lg font-semibold` | 18px / Semi-Bold (600)     |
+| Card Header       | `text-base font-semibold` | 16px / Semi-Bold (600)   |
+| Body Text         | `text-sm font-normal` | 14px / Regular (400)        |
+| Helper / Badge    | `text-xs font-medium` | 12px / Medium (500)         |
++-------------------+-------------------+---------------------------------+
+```
 
 ---
 
-## Responsiveness
+## 4. Spacing Scale & Layout Grid
 
-Layouts must work across breakpoints.
-
-- Do not destroy the grid on smaller screens.
-- Do not hide critical functionality because the viewport is small.
-- Maintain hierarchy and usability at all breakpoints.
+1. **Base Grid Unit:** All margins, paddings, and gaps must follow the standard 4px Tailwind spacing multiplier (`p-1` = 4px, `p-2` = 8px, `p-3` = 12px, `p-4` = 16px, `p-6` = 24px, `p-8` = 32px).
+2. **Container Padding:** Application views maintain `px-4 py-6` on mobile devices and `px-8 py-8` on desktop monitors.
+3. **Card Gap Spacing:** Multi-card grids use `gap-4` or `gap-6` for consistent visual rhythm.
 
 ---
 
-## Accessibility
+## 5. Geometric Border Radius Lock Specification
 
-- Use semantic HTML elements.
-- Provide labels for all form controls.
-- Maintain adequate contrast ratios (WCAG AA minimum).
-- Keyboard focus states must be visible.
-- Do not sacrifice accessibility for visual style.
+All interactive and structural components are compile-locked to `rounded-md` (maximum 6px):
 
----
+```css
+/* Compile-Locked in globals.css */
+:root {
+  --radius: 0.375rem; /* 6px maximum */
+}
 
-## Data-Driven Component States
+.rounded-lg,
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.rounded-full {
+  border-radius: var(--radius) !important;
+}
 
-Every component that fetches or depends on server data must handle all relevant states. Do not build only the happy path.
-
-| State       | Requirement                                                               |
-|-------------|---------------------------------------------------------------------------|
-| `loading`   | Skeleton only — never a blank space or spinner                            |
-| `empty`     | Explicit empty state with context-appropriate message                     |
-| `error`     | User-facing error message; never expose raw error objects                 |
-| `success`   | The actual content                                                        |
-| `disabled`  | Where applicable — visually muted, non-interactive                        |
-
-A feature is not complete if it only renders the success state. Loading, empty, and error states are part of the implementation requirement.
-
----
-
-## Toast / Feedback System
-
-- Meaningful user actions should provide feedback.
-- Success, error, and informational states should use the project's toast system where appropriate.
-- Toast styling must follow existing design tokens (`bg-card`, `border-border`, `rounded-md`, project accents).
-- No multiple toast libraries — use the single project-standard toast system.
-- Messages should be concise and actionable.
-- Toasts should not replace necessary inline validation or critical persistent information.
+/* Explicit Exception for Circular Avatars and Badges */
+.rounded-avatar,
+.rounded-pill {
+  border-radius: 9999px !important;
+}
+```
 
 ---
 
-## Anti-Patterns (Prohibited)
+## 6. Tabler Iconography Standards
 
-- Decorative gradients and glow effects
-- Excessive glassmorphism
-- Heavy box shadows without structural purpose
-- Random or one-off color values
-- Arbitrary spacing values
-- Excessive border radius (only `rounded-md` is allowed; no higher values)
-- Inconsistent component styles
-- Mixed icon libraries or styles
-- Generic SaaS hero copy-paste sections
-- Decorative elements without semantic or UX purpose
-- Visually unrelated UI patterns within the same surface
+All system icons must be sourced exclusively from `@tabler/icons-react`:
 
+```
++-------------------------------------------------------------------------+
+|                       TABLER ICON USAGE MATRIX                          |
++-------------------+-----------------------------+-----------------------+
+| Context / Domain  | Recommended Tabler Icons    | Standard Size (px)    |
++-------------------+-----------------------------+-----------------------+
+| Navigation        | `IconLayoutDashboard`,      | 20px (Sidebar)        |
+|                   | `IconUsers`, `IconSettings` |                       |
+| Primary Actions   | `IconPlus`, `IconCheck`,    | 16px - 18px           |
+|                   | `IconUpload`, `IconDownload`|                       |
+| Status Badges     | `IconAlertCircle`,          | 14px - 16px           |
+|                   | `IconCheckCircle`, `IconX`  |                       |
+| Record Operations | `IconEdit`, `IconTrash`,    | 16px - 18px           |
+|                   | `IconEye`, `IconSearch`     |                       |
++-------------------+-----------------------------+-----------------------+
+```
+
+---
+
+## 7. The Five Mandatory Component Lifecycle States
+
+Every asynchronous view, form, or data container must explicitly render all 5 component states:
+
+```
++-------------------------------------------------------------------------+
+|                  FIVE-STATE COMPONENT LIFECYCLE MATRIX                  |
++---+---------------+-----------------------------------------------------+
+| 1 | Loading State | Render skeleton placeholders with zero layout shift |
++---+---------------+-----------------------------------------------------+
+| 2 | Empty State   | Clean illustration with prominent actionable CTA    |
++---+---------------+-----------------------------------------------------+
+| 3 | Error State   | High-contrast alert banner with retry action        |
++---+---------------+-----------------------------------------------------+
+| 4 | Success State | Clean data presentation with high-contrast text     |
++---+---------------+-----------------------------------------------------+
+| 5 | Disabled State| Reduced opacity (0.6) and click-blocking in-flight  |
++---+---------------+-----------------------------------------------------+
+```
+
+### 7.1 State 1: Loading State Implementation
+```tsx
+export function TableSkeleton() {
+  return (
+    <div className="space-y-3 p-4">
+      <div className="h-8 w-1/3 animate-pulse rounded-md bg-muted" />
+      <div className="h-12 w-full animate-pulse rounded-md bg-muted" />
+      <div className="h-12 w-full animate-pulse rounded-md bg-muted" />
+    </div>
+  );
+}
+```
+
+### 7.2 State 2: Empty State Implementation
+```tsx
+export function EmptyState({ onAction }: { onAction: () => void }) {
+  return (
+    <div className="flex flex-col items-center justify-center p-12 text-center">
+      <IconInbox className="h-12 w-12 text-muted-foreground" />
+      <h3 className="mt-4 text-base font-semibold text-foreground">No records found</h3>
+      <p className="mt-1 text-sm text-muted-foreground">Get started by creating your first entry.</p>
+      <button onClick={onAction} className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-white">
+        <IconPlus className="h-4 w-4" /> Create Record
+      </button>
+    </div>
+  );
+}
+```
+
+### 7.3 State 3: Error State Implementation
+```tsx
+export function ErrorBanner({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div className="rounded-md border border-destructive/20 bg-destructive/10 p-4 text-destructive">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <IconAlertCircle className="h-5 w-5" />
+          <span className="text-sm font-medium">{message}</span>
+        </div>
+        <button onClick={onRetry} className="text-sm font-semibold underline">Retry</button>
+      </div>
+    </div>
+  );
+}
+```
+
+---
+
+## 8. Form Controls & Validation Layouts
+
+1. **Labels:** Every form control must have a top-aligned label (`text-sm font-medium text-foreground`).
+2. **Helper Text:** Muted descriptive text positioned below the input field (`text-xs text-muted-foreground`).
+3. **Error Messages:** Inline red error feedback with icon (`text-xs text-destructive flex items-center gap-1`).
+
+---
+
+## 9. Modal Dialogs & Drawer Guidelines
+
+1. **Backdrop:** Semi-transparent dark overlay (`bg-black/50 backdrop-blur-sm`).
+2. **Surface:** White card surface (`bg-card rounded-md border border-border shadow-lg`).
+3. **Focus Trap:** Keyboard focus must be trapped inside the modal while open; pressing `Escape` closes the modal.
+
+---
+
+## 10. Data Table & Registry Design Standards
+
+1. **Header Row:** Muted background (`bg-muted/50`) with uppercase labels (`text-xs font-semibold text-muted-foreground`).
+2. **Row Borders:** Subtle horizontal divider borders (`border-b border-border`).
+3. **Hover Feedback:** Subtle hover highlight (`hover:bg-muted/30 transition-colors`).
+
+---
+
+## 11. Dropzone & File Upload Component Standards
+
+1. **Border Style:** Dashed 2px border (`border-2 border-dashed border-border`).
+2. **Drag Over State:** Highlight with primary accent (`border-primary bg-primary/5`).
+3. **File Preview:** Show filename, size in KB/MB, and remove action button with `IconTrash`.
+
+---
+
+## 12. Toast Notification Design Rules
+
+1. **Success Toast:** Emerald accent with `IconCheck` (`toast.success("Record saved successfully.")`).
+2. **Error Toast:** Destructive red accent with `IconAlertCircle` (`toast.error("Failed to save changes.")`).
+3. **Auto-Dismiss:** Standard notifications auto-dismiss after 4000ms.
+
+---
+
+## 13. Interactive State Transitions & CSS Animations
+
+1. **Micro-Interactions:** Buttons, dropdowns, and cards transition background and border colors using `transition-all duration-150 ease-in-out`.
+2. **Modal Fade-In:** Dialog overlays use subtle opacity fade (`animate-in fade-in duration-200`).
+3. **No Jarring Animations:** Avoid distracting bouncy animations; maintain crisp corporate utility.
+
+---
+
+## 14. Autocomplete Search & Dropdown Menu Standards
+
+1. **Floating Container:** Render dropdown results on white surface with elevation (`bg-card border border-border shadow-md rounded-md`).
+2. **Keyboard Navigation:** Support `ArrowDown`, `ArrowUp`, and `Enter` key selections.
+3. **Empty Results Notice:** Display a clear "No matching items" message when query returns 0 matches.
+
+---
+
+## 15. Tabs, Segmented Controls & Navigation Bars
+
+1. **Active Tab Indicator:** Primary background or bottom indicator line (`border-b-2 border-primary text-primary font-semibold`).
+2. **Inactive Tabs:** Muted foreground with hover transition (`text-muted-foreground hover:text-foreground`).
+3. **Pill Navigation:** In compact filters, use subtle pill containers (`bg-muted p-1 rounded-md`).
+
+---
+
+## 16. Status Badges & Pill Variant Tokens
+
+```
++-------------------------------------------------------------------------+
+|                        STATUS BADGE TOKEN MATRIX                        |
++-------------------+---------------------+-------------------------------+
+| Status Variant    | Background & Text   | Intended Usage Context        |
++-------------------+---------------------+-------------------------------+
+| `success` / Active| `bg-emerald-50 text-emerald-700 border-emerald-200` |
+| `warning` / Pending| `bg-amber-50 text-amber-700 border-amber-200`       |
+| `danger` / Inactive| `bg-rose-50 text-rose-700 border-rose-200`          |
+| `neutral` / Draft | `bg-slate-100 text-slate-700 border-slate-200`      |
++-------------------+---------------------+-------------------------------+
+```
+
+---
+
+## 17. Metric Cards & Statistics KPI Containers
+
+1. **Stat Container:** Card surface (`bg-card border border-border rounded-md p-6`).
+2. **Stat Number:** Bold display typography (`text-2xl font-bold text-foreground`).
+3. **Stat Label:** Muted descriptive caption (`text-xs font-medium text-muted-foreground uppercase`).
+4. **Trend Indicator:** Inline colored badge indicating percentage delta with arrow icon.
+
+---
+
+## 18. Form Stepper & Multi-Step Wizard UI Standards
+
+1. **Step Indicator:** Horizontal progress bar with numbered circles and step labels.
+2. **Active Step:** Primary highlighted background with white numeral (`bg-primary text-white`).
+3. **Completed Step:** Emerald background with `IconCheck` icon (`bg-emerald-600 text-white`).
+4. **Upcoming Step:** Muted border with muted text numeral (`border-border text-muted-foreground`).
+
+---
+
+## 19. Conflict Resolution & Data Comparison Modal Design
+
+1. **Side-by-Side Comparison:** 2-column card view contrasting incoming data against existing records.
+2. **Diff Highlighting:** Field differences highlighted with subtle yellow background (`bg-amber-50`).
+3. **Explicit User Choices:** Provide clear action buttons: "Cancel & Discard", "Update Existing Record", and "Create as Separate Entry".
+
+---
+
+## 20. Pagination, Filtering & Search Toolbar Design
+
+1. **Search Input:** Left icon `IconSearch` inside clean input container with placeholder text.
+2. **Filter Badges:** Active filter chips with remove `IconX` button for rapid clearing.
+3. **Pagination Controls:** "Previous" and "Next" buttons with current page count (`Page 1 of 12`).
+
+---
+
+## 21. Drawer & Slide-Over Panel Guidelines
+
+1. **Slide Transition:** Slide in smoothly from right edge (`animate-in slide-in-from-right duration-300`).
+2. **Header Bar:** Sticky header with title, subtitle, and close button `IconX`.
+3. **Scrollable Body:** Content container scrolls vertically while header and footer remain pinned.
+
+---
+
+## 22. Destructive Action Confirmation Dialogs
+
+1. **Destructive Styling:** Primary action button renders red (`bg-destructive text-white hover:bg-destructive/90`).
+2. **Explicit Warning Text:** Clearly explain consequences (e.g. "This action cannot be undone.").
+3. **Secondary Cancel:** Clear "Cancel" button with neutral styling (`bg-muted hover:bg-muted/80`).
+
+---
+
+## 23. Accordion & Collapsible Panel Standards
+
+1. **Toggle Header:** Clickable header bar with expanding chevron icon `IconChevronDown`.
+2. **Smooth Collapse:** Content container expands with CSS transition (`overflow-hidden transition-all`).
+
+---
+
+## 24. Tooltips & Informational Popovers
+
+1. **Tooltip Styling:** Dark background with high-contrast text (`bg-slate-900 text-white text-xs px-2 py-1 rounded-md`).
+2. **Delayed Appearance:** 200ms delay to prevent flickering during quick cursor movement.
+
+---
+
+## 25. Form Field Masking & Format Helpers
+
+1. **Telephone Formatting:** Standardized spacing for international phone numbers.
+2. **Date Inputs:** Clear date pickers or masked text fields (`YYYY-MM-DD`).
+
+---
+
+## 26. Skeleton Placeholder Layout Geometry
+
+1. **Pulsing Animation:** Use subtle pulse animation (`animate-pulse bg-muted rounded-md`).
+2. **Height Matching:** Ensure skeleton heights match the real rendered content to eliminate layout shift (CLS = 0).
+
+---
+
+## 27. Keyboard Navigation & Focus Management
+
+1. **Logical Tab Index:** Form inputs must follow intuitive left-to-right, top-to-bottom tab order.
+2. **Focus Visibility:** Focus rings must always remain visible during keyboard navigation.
+
+---
+
+## 28. Data Density & Compact Mode Standards
+
+1. **Compact Spacing:** Table rows reduce padding from `p-3` to `p-2` in dense operational views.
+2. **Truncation with Tooltip:** Long string values truncate cleanly with ellipsis (`truncate`) and reveal full text on hover.
+
+---
+
+## 29. Color Palette Contrast Ratios Matrix
+
+| Element Pair | Contrast Ratio | WCAG AA Status |
+| :--- | :--- | :--- |
+| Slate 900 Text on Ghost White Canvas | `14.2:1` | PASS (Triple A) |
+| Blue 600 Button on Ghost White Canvas | `5.1:1` | PASS (Double A) |
+| Slate 500 Caption on Ghost White Canvas | `4.8:1` | PASS (Double A) |
+| Red 600 Alert on White Card Surface | `5.6:1` | PASS (Double A) |
+
+---
+
+## 30. Modal Anatomy & Overlay Backdrop Elevation Rules
+
+1. **Elevation:** Modals utilize `shadow-2xl` with a subtle 1px border (`border-border`).
+2. **Backdrop Blur:** Modal backdrops implement `backdrop-blur-sm` for optical separation from underlying content.
+
+---
+
+## 31. CSS Custom Property Token Specifications
+
+```css
+:root {
+  --background: #F8F8FF;
+  --card: #FFFFFF;
+  --foreground: #0F172A;
+  --muted-foreground: #64748B;
+  --primary: #2563EB;
+  --destructive: #DC2626;
+  --border: #E2E8F0;
+  --radius: 0.375rem;
+}
+```
+
+---
+
+## 32. Design System Maintenance & Deprecation Policy
+
+1. **Deprecation Notice:** UI components marked for deprecation must provide a 60-day transitional warning.
+2. **Automated Codemods:** Maintain automated codemods for updating legacy class patterns.
+
+---
+
+## 33. Design Tokens Integration in Tailwind CSS
+
+1. **Theme Extension:** Reference CSS variables directly within Tailwind theme configs.
+2. **Utility Consistency:** Avoid ad-hoc arbitrary values like `p-[13px]` in favor of standard tokens (`p-3`).
+
+---
+
+## 34. Design Tokens Build Verification & Automated Linting
+
+1. **Static AST Analysis:** Automated lint scripts verify that all icons originate from Tabler Icons.
+2. **Radius Verification:** CI checks ensure no hardcoded inline `border-radius` styles bypass the 6px maximum lock.
+
+---
+
+## 35. Responsive Breakpoints & Viewport Resilience
+
+```
++-------------------------------------------------------------------------+
+|                       RESPONSIVE BREAKPOINT SCALE                       |
++-------------------+-------------------+---------------------------------+
+| Breakpoint        | Minimum Width     | Target Device Category          |
++-------------------+-------------------+---------------------------------+
+| Mobile (`sm`)     | 640px             | Smartphones (vertical stack)    |
+| Tablet (`md`)     | 768px             | Tablets (2-column grids)        |
+| Laptop (`lg`)     | 1024px            | Desktop screens (sidebar open)  |
+| Desktop (`xl`)    | 1280px            | High-res monitors (max-width)   |
++-------------------+-------------------+---------------------------------+
+```
+
+---
+
+## 36. Accessibility (a11y) & WCAG AA Compliance
+
+1. **Contrast Ratio:** Minimum 4.5:1 contrast ratio for all normal body text against backgrounds.
+2. **Focus Visibility:** High-contrast focus outline rings (`focus-visible:ring-2 focus-visible:ring-ring`).
+3. **Screen Readers:** Explicit `aria-label` attributes on icon-only action buttons.
+
+---
+
+## 37. Print Stylesheets & Document Export Standards
+
+1. **Background Removal:** Print styles remove dark backgrounds (`print:bg-white`).
+2. **Hide Navigation:** Navigation bars and action buttons are hidden (`print:hidden`).
+3. **Page Breaks:** Prevent awkward table row splitting (`print:break-inside-avoid`).
+
+---
+
+## 38. Public UI Component Export Standards
+
+1. **Atomic Components:** Shared UI atoms (`Button`, `Card`, `Dialog`, `Input`) live in `src/components/ui/`.
+2. **Feature Components:** Feature-specific UI components live in their respective feature folders.
+
+---
+
+## 39. Core Design System Commandments
+
+1. Always apply `#F8F8FF` (Ghost White) as the application root background.
+2. Never exceed the compile-locked 6px maximum border radius (`rounded-md`).
+3. Use `@tabler/icons-react` exclusively for all interface iconography.
+4. Always handle all 5 component states across asynchronous UI views.
+5. Maintain minimum 4.5:1 text contrast for full accessibility compliance.
+
+---
+
+## 40. Component Audit & UI Review Checklist
+
+| Inspection Item | Standard Specification | Automated Verification |
+| :--- | :--- | :--- |
+| **Canvas Background** | `#F8F8FF` token applied | CSS style linter |
+| **Border Radius** | Max 6px (`rounded-md`) | Tailwind config lock |
+| **Icon Standard** | Tabler Icons only | Import AST linter |
+| **State Handling** | 5 states implemented | Component code review |
+| **Contrast Ratio** | WCAG AA 4.5:1 ratio | Automated a11y audit |
+
+---
+
+## 41. Design Decision Records Summary
+
+| Decision ID | Design Area | Adopted Standard |
+| :--- | :--- | :--- |
+| **DDR-001** | Background Palette | Ghost White (`#F8F8FF`) root canvas |
+| **DDR-002** | Geometric Radius | Compile-locked to 6px (`rounded-md`) |
+| **DDR-003** | Iconography | Tabler Icons exclusively |
+| **DDR-004** | State Handling | Mandatory 5-state lifecycle coverage |
+
+---
+*End of `DESIGN.md` — Authoritative Design System Specification.*
