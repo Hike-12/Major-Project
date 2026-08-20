@@ -8,6 +8,48 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      ngo_invitations: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          email: string;
+          role: Database["public"]["Enums"]["ngo_role"];
+          token: string;
+          status: Database["public"]["Enums"]["ngo_invitation_status"];
+          invited_by: string;
+          expires_at: string;
+          created_at: string;
+          accepted_at: string | null;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          email: string;
+          role?: Database["public"]["Enums"]["ngo_role"];
+          token: string;
+          status?: Database["public"]["Enums"]["ngo_invitation_status"];
+          invited_by: string;
+          expires_at?: string;
+          created_at?: string;
+          accepted_at?: string | null;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          email?: string;
+          role?: Database["public"]["Enums"]["ngo_role"];
+          token?: string;
+          status?: Database["public"]["Enums"]["ngo_invitation_status"];
+          invited_by?: string;
+          expires_at?: string;
+          created_at?: string;
+          accepted_at?: string | null;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"ngo_invitations_invited_by_fkey","columns":["invited_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"ngo_invitations_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
+      }
       ngo_members: {
         Row: {
           ngo_id: string;
@@ -110,6 +152,10 @@ export type Database = {
     }
     Views: {}
     Functions: {
+      accept_ngo_invitation: {
+        Args: { p_token: string; p_user_id: string }
+        Returns: Json
+      }
       create_ngo: {
         Args: { p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
@@ -136,6 +182,7 @@ export type Database = {
       }
     }
     Enums: {
+      ngo_invitation_status: "PENDING" | "ACCEPTED" | "EXPIRED" | "CANCELLED"
       ngo_role: "NGO_ADMIN" | "NGO_MEMBER"
       ngo_verification_status: "PENDING" | "VERIFIED" | "REJECTED"
       user_platform_role: "NGO" | "PLATFORM_ADMIN"

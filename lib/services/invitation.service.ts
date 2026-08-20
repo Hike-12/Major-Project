@@ -1,0 +1,475 @@
+import crypto from "crypto";
+import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  AppError,
+  ForbiddenError,
+  NotFoundError,
+  ValidationError,
+} from "@/lib/services/errors";
+import { sendNgoInvitationEmail } from "@/lib/services/email.service";
+
+export interface InviteMemberInput {
+  email: string;
+}
+
+export interface AcceptNewUserInviteInput {
+  fullName: string;
+  password: string;
+}
+
+/**
+ * List active members for an NGO.
+ */
+export async function listNgoMembers(ngoId: string) {
+  const admin = createAdminClient();
+
+  const { data: members, error } = await admin
+    .from("ngo_members")
+    .select(`
+      user_id,
+      role,
+      created_at,
+      profiles:user_id (
+        id,
+        full_name,
+        role
+      )
+    `)
+    .eq("ngo_id", ngoId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    throw new AppError("DATABASE_ERROR", error.message, 500);
+  }
+
+  // Get user emails safely via admin auth client
+  const { data: usersData } = await admin.auth.admin.listUsers();
+  const emailMap = new Map((usersData?.users || []).map((u) => [u.id, u.email]));
+
+  return (members || []).map((m) => {
+    const profile = Array.isArray(m.profiles) ? m.profiles[0] : m.profiles;
+    return {
+      userId: m.user_id,
+      fullName: profile?.full_name || "Team Member",
+      email: emailMap.get(m.user_id) || "—",
+      role: m.role,
+      createdAt: m.created_at,
+    };
+  });
+}
+
+/**
+ * List pending and historical invitations for an NGO.
+ * Note: Raw invitation tokens are intentionally omitted to prevent leakage.
+ */
+export async function listNgoInvitations(ngoId: string) {
+  const admin = createAdminClient();
+
+  const { data: invitations, error } = await admin
+    .from("ngo_invitations")
+    .select(`
+      id,
+      email,
+      role,
+      status,
+      expires_at,
+      created_at,
+      accepted_at,
+      invited_by,
+      profiles:invited_by (
+        full_name
+      )
+    `)
+    .eq("ngo_id", ngoId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new AppError("DATABASE_ERROR", error.message, 500);
+  }
+
+  return (invitations || []).map((inv) => {
+    const inviter = Array.isArray(inv.profiles) ? inv.profiles[0] : inv.profiles;
+    return {
+      id: inv.id,
+      email: inv.email,
+      role: inv.role,
+      status: inv.status,
+      expiresAt: inv.expires_at,
+      createdAt: inv.created_at,
+      acceptedAt: inv.accepted_at,
+      invitedBy: inviter?.full_name || "NGO Admin",
+    };
+  });
+}
+
+/**
+ * Create a new member invitation for the specified NGO.
+ */
+export async function createNgoInvitation(
+  inviterUserId: string,
+  inviterNgoId: string,
+  inputEmail: string,
+) {
+  const email = inputEmail.trim().toLowerCase();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new ValidationError("A valid email address is required.");
+  }
+
+  const admin = createAdminClient();
+
+  // 1. Check if user with this email is already a member of this NGO
+  const { data: existingUsers } = await admin.auth.admin.listUsers();
+  const existingUser = existingUsers?.users?.find((u) => u.email?.toLowerCase() === email);
+
+  if (existingUser) {
+    const { data: existingMember } = await admin
+      .from("ngo_members")
+      .select("id")
+      .eq("ngo_id", inviterNgoId)
+      .eq("user_id", existingUser.id)
+      .maybeSingle();
+
+    if (existingMember) {
+      throw new ValidationError("This user is already an active member of your organization.");
+    }
+  }
+
+  // 2. Check for active PENDING invitation for this NGO + email
+  const { data: pendingInvite } = await admin
+    .from("ngo_invitations")
+    .select("id, expires_at")
+    .eq("ngo_id", inviterNgoId)
+    .eq("email", email)
+    .eq("status", "PENDING")
+    .maybeSingle();
+
+  if (pendingInvite) {
+    // If expired, update status to EXPIRED
+    if (new Date(pendingInvite.expires_at) <= new Date()) {
+      await admin
+        .from("ngo_invitations")
+        .update({ status: "EXPIRED" })
+        .eq("id", pendingInvite.id);
+    } else {
+      throw new ValidationError(
+        "An active pending invitation already exists for this email address.",
+      );
+    }
+  }
+
+  // 3. Generate secure cryptographic token
+  const token = crypto.randomBytes(32).toString("hex");
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+
+  const { data: invite, error: insertError } = await admin
+    .from("ngo_invitations")
+    .insert({
+      ngo_id: inviterNgoId,
+      email,
+      role: "NGO_MEMBER",
+      token,
+      status: "PENDING",
+      invited_by: inviterUserId,
+      expires_at: expiresAt,
+    })
+    .select()
+    .single();
+
+  if (insertError || !invite) {
+    throw new AppError("DATABASE_ERROR", insertError?.message || "Failed to create invitation record.", 500);
+  }
+
+  // 4. Resolve NGO details & inviter profile for the email
+  const { data: ngo } = await admin.from("ngos").select("name").eq("id", inviterNgoId).single();
+  const { data: inviterProfile } = await admin.from("profiles").select("full_name").eq("id", inviterUserId).single();
+
+  const inviterName = inviterProfile?.full_name || "An NGO Administrator";
+  const ngoName = ngo?.name || "the NGO";
+
+  // 5. Send invitation email
+  await sendNgoInvitationEmail({
+    to: email,
+    inviterName,
+    ngoName,
+    inviteToken: token,
+    expiresAt,
+  });
+
+  return {
+    id: invite.id,
+    email: invite.email,
+    role: invite.role,
+    status: invite.status,
+    expiresAt: invite.expires_at,
+    createdAt: invite.created_at,
+  };
+}
+
+/**
+ * Cancel a pending invitation.
+ */
+export async function cancelNgoInvitation(
+  inviterNgoId: string,
+  invitationId: string,
+) {
+  const admin = createAdminClient();
+
+  const { data: invite } = await admin
+    .from("ngo_invitations")
+    .select("id, ngo_id, status")
+    .eq("id", invitationId)
+    .maybeSingle();
+
+  if (!invite || invite.ngo_id !== inviterNgoId) {
+    throw new NotFoundError("Invitation not found.");
+  }
+
+  if (invite.status !== "PENDING") {
+    throw new ValidationError(`Cannot cancel invitation with status "${invite.status}".`);
+  }
+
+  const { error } = await admin
+    .from("ngo_invitations")
+    .update({ status: "CANCELLED" })
+    .eq("id", invitationId);
+
+  if (error) {
+    throw new AppError("DATABASE_ERROR", error.message, 500);
+  }
+
+  return { success: true };
+}
+
+/**
+ * Resend an invitation: refreshes the expiration to +7 days, generates a fresh token, and sends an updated email.
+ */
+export async function resendNgoInvitation(
+  inviterUserId: string,
+  inviterNgoId: string,
+  invitationId: string,
+) {
+  const admin = createAdminClient();
+
+  const { data: invite } = await admin
+    .from("ngo_invitations")
+    .select("id, ngo_id, email, status")
+    .eq("id", invitationId)
+    .maybeSingle();
+
+  if (!invite || invite.ngo_id !== inviterNgoId) {
+    throw new NotFoundError("Invitation not found.");
+  }
+
+  const newToken = crypto.randomBytes(32).toString("hex");
+  const newExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+
+  const { error: updateError } = await admin
+    .from("ngo_invitations")
+    .update({
+      token: newToken,
+      status: "PENDING",
+      expires_at: newExpiresAt,
+      invited_by: inviterUserId,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", invitationId);
+
+  if (updateError) {
+    throw new AppError("DATABASE_ERROR", updateError.message, 500);
+  }
+
+  // Resolve details and send email
+  const { data: ngo } = await admin.from("ngos").select("name").eq("id", inviterNgoId).single();
+  const { data: inviterProfile } = await admin.from("profiles").select("full_name").eq("id", inviterUserId).single();
+
+  await sendNgoInvitationEmail({
+    to: invite.email,
+    inviterName: inviterProfile?.full_name || "An NGO Administrator",
+    ngoName: ngo?.name || "the NGO",
+    inviteToken: newToken,
+    expiresAt: newExpiresAt,
+  });
+
+  return { success: true, expiresAt: newExpiresAt };
+}
+
+/**
+ * Publicly resolve an invitation by token for the acceptance screen.
+ */
+export async function getInvitationByToken(token: string) {
+  const admin = createAdminClient();
+
+  const { data: invite, error } = await admin
+    .from("ngo_invitations")
+    .select(`
+      id,
+      email,
+      role,
+      status,
+      expires_at,
+      ngos:ngo_id (
+        id,
+        name,
+        description
+      )
+    `)
+    .eq("token", token)
+    .maybeSingle();
+
+  if (error || !invite) {
+    throw new NotFoundError("Invitation token is invalid or does not exist.");
+  }
+
+  const ngo = Array.isArray(invite.ngos) ? invite.ngos[0] : invite.ngos;
+  const isExpired = new Date(invite.expires_at) <= new Date() || invite.status === "EXPIRED";
+
+  // Check if an account exists for this invited email
+  const { data: usersData } = await admin.auth.admin.listUsers();
+  const userExists = Boolean(
+    usersData?.users?.some((u) => u.email?.toLowerCase() === invite.email.toLowerCase()),
+  );
+
+  return {
+    id: invite.id,
+    email: invite.email,
+    role: invite.role,
+    status: isExpired && invite.status === "PENDING" ? "EXPIRED" : invite.status,
+    expiresAt: invite.expires_at,
+    isExpired,
+    isAccepted: invite.status === "ACCEPTED",
+    isCancelled: invite.status === "CANCELLED",
+    isExistingUser: userExists,
+    ngo: {
+      id: ngo?.id || "",
+      name: ngo?.name || "NGO",
+      description: ngo?.description || null,
+    },
+  };
+}
+
+/**
+ * Accept invitation for an existing authenticated user.
+ */
+export async function acceptInvitationForExistingUser(
+  token: string,
+  userId: string,
+  authEmail: string,
+) {
+  const admin = createAdminClient();
+
+  const { data: invite } = await admin
+    .from("ngo_invitations")
+    .select("email, status, expires_at")
+    .eq("token", token)
+    .maybeSingle();
+
+  if (!invite) {
+    throw new NotFoundError("Invitation token not found.");
+  }
+
+  if (invite.email.toLowerCase() !== authEmail.toLowerCase()) {
+    throw new ForbiddenError(
+      `You are signed in as ${authEmail}, but this invitation was sent to ${invite.email}. Please sign in with the invited email address.`,
+    );
+  }
+
+  // Call atomic RPC
+  const { data: result, error } = await admin.rpc("accept_ngo_invitation", {
+    p_token: token,
+    p_user_id: userId,
+  });
+
+  if (error) {
+    throw new AppError("ACCEPTANCE_FAILED", error.message, 400);
+  }
+
+  return result;
+}
+
+/**
+ * Create a new user account and accept invitation atomically.
+ */
+export async function registerAndAcceptInvitation(
+  token: string,
+  input: AcceptNewUserInviteInput,
+) {
+  if (!input.fullName?.trim()) {
+    throw new ValidationError("Full name is required.");
+  }
+  if (!input.password || input.password.length < 8) {
+    throw new ValidationError("Password must be at least 8 characters long.");
+  }
+
+  const admin = createAdminClient();
+
+  // 1. Resolve invitation to get email
+  const { data: invite } = await admin
+    .from("ngo_invitations")
+    .select("id, email, status, expires_at, ngo_id")
+    .eq("token", token)
+    .maybeSingle();
+
+  if (!invite) {
+    throw new NotFoundError("Invitation not found.");
+  }
+
+  if (invite.status !== "PENDING") {
+    throw new ValidationError(`This invitation is no longer active (status: ${invite.status}).`);
+  }
+
+  if (new Date(invite.expires_at) <= new Date()) {
+    await admin.from("ngo_invitations").update({ status: "EXPIRED" }).eq("id", invite.id);
+    throw new ValidationError("This invitation has expired.");
+  }
+
+  let createdUserId: string | null = null;
+
+  try {
+    // 2. Create the auth user with the locked invited email
+    const { data: userData, error: userError } = await admin.auth.admin.createUser({
+      email: invite.email,
+      password: input.password,
+      email_confirm: true,
+      user_metadata: { full_name: input.fullName.trim() },
+    });
+
+    if (userError || !userData.user) {
+      if (userError?.message?.toLowerCase().includes("already registered")) {
+        throw new ValidationError("An account with this email already exists. Please log in to accept.");
+      }
+      throw new AppError("AUTH_ERROR", userError?.message || "Failed to create account.", 500);
+    }
+
+    createdUserId = userData.user.id;
+
+    // 3. Ensure profile is provisioned as NGO role
+    await admin.from("profiles").upsert({
+      id: createdUserId,
+      full_name: input.fullName.trim(),
+      role: "NGO",
+    });
+
+    // 4. Call atomic acceptance RPC
+    const { data: result, error: acceptError } = await admin.rpc("accept_ngo_invitation", {
+      p_token: token,
+      p_user_id: createdUserId,
+    });
+
+    if (acceptError) {
+      throw new AppError("DATABASE_ERROR", acceptError.message, 500);
+    }
+
+    return {
+      success: true,
+      userId: createdUserId,
+      email: invite.email,
+      result,
+    };
+  } catch (error) {
+    // Rollback user if creation failed during acceptance
+    if (createdUserId) {
+      await admin.auth.admin.deleteUser(createdUserId).catch(() => {});
+    }
+    throw error;
+  }
+}
