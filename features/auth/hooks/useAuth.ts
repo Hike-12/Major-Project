@@ -25,7 +25,7 @@ export interface AuthMeData {
     address?: string | null;
     latitude?: number | null;
     longitude?: number | null;
-    verification_status: "PENDING" | "VERIFIED" | "REJECTED";
+    verification_status: "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED";
     verification_rejection_reason?: string | null;
     role: "NGO_ADMIN" | "NGO_MEMBER";
     is_admin: boolean;
@@ -41,7 +41,9 @@ export function resolveDestination(data: AuthMeData | null | undefined): string 
     if (!data.ngo) return "/ngo-onboarding";
     if (data.ngo.verification_status === "VERIFIED") return "/ngo";
     if (data.ngo.verification_status === "PENDING") return "/pending-verification";
-    if (data.ngo.verification_status === "REJECTED") return "/rejected-verification";
+    if (data.ngo.verification_status === "REJECTED" || data.ngo.verification_status === "SUSPENDED") {
+      return "/rejected-verification";
+    }
   }
 
   return "/login";
@@ -102,6 +104,7 @@ export function useAuth() {
   const isVerifiedNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "VERIFIED");
   const isPendingNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "PENDING");
   const isRejectedNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "REJECTED");
+  const isSuspendedNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "SUSPENDED");
   const isIncompleteNgo = Boolean(isNgoUser && !data?.ngo);
   const destination = resolveDestination(data);
 
@@ -138,6 +141,7 @@ export function useAuth() {
     isVerifiedNgo,
     isPendingNgo,
     isRejectedNgo,
+    isSuspendedNgo,
     isIncompleteNgo,
     destination,
     error,

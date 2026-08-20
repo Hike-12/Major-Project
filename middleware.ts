@@ -6,11 +6,14 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const isProtectedPath =
-    pathname.startsWith("/admin") ||
-    pathname.startsWith("/ngo") ||
-    pathname.startsWith("/pending-verification") ||
-    pathname.startsWith("/rejected-verification") ||
-    pathname.startsWith("/ngo-onboarding");
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/ngo" ||
+    pathname.startsWith("/ngo/") ||
+    pathname === "/pending-verification" ||
+    pathname.startsWith("/pending-verification/") ||
+    pathname === "/rejected-verification" ||
+    pathname.startsWith("/rejected-verification/");
 
   // Unauthenticated users attempting to access protected routes
   if (isProtectedPath && !user) {

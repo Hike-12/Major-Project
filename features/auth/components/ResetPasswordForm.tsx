@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { z } from "zod";
@@ -48,6 +49,7 @@ export function ResetPasswordForm(): React.JSX.Element {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<ResetPasswordFormData>({
+    resolver: zodResolver(resetPasswordSchema),
     defaultValues: {
       password: "",
       confirmPassword: "",
@@ -83,14 +85,6 @@ export function ResetPasswordForm(): React.JSX.Element {
 
   const onSubmit = async (values: ResetPasswordFormData) => {
     setServerError(null);
-
-    const parsed = resetPasswordSchema.safeParse(values);
-    if (!parsed.success) {
-      const issue = parsed.error.issues[0]?.message ?? "Invalid input.";
-      setServerError(issue);
-      toast.error(issue);
-      return;
-    }
 
     try {
       const supabase = createClient();

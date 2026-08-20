@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { z } from "zod";
 import {
@@ -41,6 +42,7 @@ export function LoginForm(): React.JSX.Element {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
@@ -49,14 +51,6 @@ export function LoginForm(): React.JSX.Element {
 
   const onSubmit = async (values: LoginFormData) => {
     setServerError(null);
-
-    const parsed = loginSchema.safeParse(values);
-    if (!parsed.success) {
-      const issue = parsed.error.issues[0]?.message ?? "Invalid input.";
-      setServerError(issue);
-      toast.error(issue);
-      return;
-    }
 
     try {
       const supabase = createClient();
@@ -96,7 +90,16 @@ export function LoginForm(): React.JSX.Element {
         if (
           authData.profile.role === "NGO" &&
           authData.ngo?.verification_status === "VERIFIED" &&
-          redirectTo.startsWith("/ngo")
+          (redirectTo === "/ngo" || redirectTo.startsWith("/ngo/"))
+        ) {
+          router.push(redirectTo);
+          router.refresh();
+          return;
+        }
+        if (
+          authData.profile.role === "NGO" &&
+          !authData.ngo &&
+          redirectTo.startsWith("/ngo-onboarding")
         ) {
           router.push(redirectTo);
           router.refresh();

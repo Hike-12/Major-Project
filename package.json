@@ -8,9 +8,13 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "verify": "node scripts/verify-foundation.mjs && node scripts/verify-auth-flow.mjs && node scripts/verify-onboarding-flow.mjs && node scripts/verify-member-invitations.mjs && node scripts/verify-beneficiary-flow.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:types": "node scripts/gen-types.mjs"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.9.1",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
     "@tabler/icons-react": "^3.46.0",

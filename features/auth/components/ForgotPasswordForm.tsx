@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { z } from "zod";
 import {
@@ -35,6 +36,7 @@ export function ForgotPasswordForm(): React.JSX.Element {
     getValues,
     formState: { errors, isSubmitting },
   } = useForm<ForgotPasswordFormData>({
+    resolver: zodResolver(forgotPasswordSchema),
     defaultValues: {
       email: "",
     },
@@ -42,14 +44,6 @@ export function ForgotPasswordForm(): React.JSX.Element {
 
   const onSubmit = async (values: ForgotPasswordFormData) => {
     setServerError(null);
-
-    const parsed = forgotPasswordSchema.safeParse(values);
-    if (!parsed.success) {
-      const issue = parsed.error.issues[0]?.message ?? "Invalid email.";
-      setServerError(issue);
-      toast.error(issue);
-      return;
-    }
 
     try {
       const supabase = createClient();

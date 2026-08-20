@@ -1,9 +1,11 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   AppError,
   ForbiddenError,
   ValidationError,
 } from "@/lib/services/errors";
+import type { Database } from "@/lib/database.types";
 
 export interface RegisterNgoInput {
   fullName?: string;
@@ -198,15 +200,21 @@ export async function registerNgo(
 
 /**
  * Resubmit an NGO registration for review (e.g. after a rejection).
+ *
+ * @param userClient - The authenticated Supabase client for the calling user.
+ *   Required because `resubmit_ngo_verification()` uses `auth.uid()` internally
+ *   to enforce admin access. Passing the service-role admin client would cause
+ *   `auth.uid()` to return null, making every resubmission fail.
+ * @param userId - The authenticated user's ID (used for storage path scoping).
  */
 export async function resubmitNgo(
+  userClient: SupabaseClient<Database>,
   userId: string,
   input: ResubmitNgoInput,
   proofFile?: FileUploadPayload | null,
 ) {
-  const admin = createAdminClient();
-
-  const { data: member } = await admin
+  // Authorization check via authenticated client (RLS + auth.uid() in scope)
+  const { data: member } = await userClient
     .from("ngo_members")
     .select("role")
     .eq("ngo_id", input.ngoId)
@@ -217,6 +225,8 @@ export async function resubmitNgo(
     throw new ForbiddenError("Only an NGO Admin can resubmit verification.");
   }
 
+  // Storage upload still uses admin client (no user-level insert policy on storage)
+  const admin = createAdminClient();
   let uploadedFilePath: string | null = null;
   if (proofFile) {
     validateProofFile(proofFile);
@@ -235,7 +245,8 @@ export async function resubmitNgo(
     }
   }
 
-  const { data: updatedNgo, error } = await admin.rpc("resubmit_ngo_verification", {
+  // RPC call uses authenticated user client so auth.uid() resolves correctly inside the function
+  const { data: updatedNgo, error } = await userClient.rpc("resubmit_ngo_verification", {
     p_ngo_id: input.ngoId,
     p_name: input.name.trim(),
     p_description: input.description?.trim() || undefined,

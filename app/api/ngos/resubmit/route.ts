@@ -1,14 +1,17 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
 import { resubmitNgo, type FileUploadPayload, type ResubmitNgoInput } from "@/lib/services/ngo.service";
-import { getAuthContext } from "@/lib/services/auth.service";
+import { requireNgoAdmin } from "@/lib/services/auth.service";
 import { ValidationError } from "@/lib/services/errors";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
   try {
-    const { user } = await getAuthContext();
+    // Use requireNgoAdmin to get the authenticated user context including the
+    // supabase client — this is critical because resubmit_ngo_verification()
+    // depends on auth.uid() inside the RPC.
+    const { user, supabase } = await requireNgoAdmin();
 
     const formData = await request.formData();
     const ngoId = formData.get("ngoId") as string | null;
@@ -54,7 +57,8 @@ export async function POST(request: NextRequest) {
       longitude: isNaN(longitude as number) ? null : longitude,
     };
 
-    const updated = await resubmitNgo(user.id, input, proofFile);
+    // Pass the authenticated user's supabase client so auth.uid() is set in the RPC
+    const updated = await resubmitNgo(supabase, user.id, input, proofFile);
 
     return ok(updated);
   } catch (error) {
