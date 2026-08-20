@@ -86,7 +86,10 @@ export function BeneficiaryDetailModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 id="beneficiary-details-title" className="font-heading text-xl font-bold text-foreground">
+                <h2
+                  id="beneficiary-details-title"
+                  className="font-heading text-xl font-bold text-foreground"
+                >
                   {beneficiary.full_name}
                 </h2>
                 <span
@@ -100,7 +103,8 @@ export function BeneficiaryDetailModal({
                 </span>
               </div>
               <p className="text-xs text-muted-foreground mt-0.5">
-                ID: {beneficiary.id.slice(0, 8)}... • Registered {new Date(beneficiary.created_at).toLocaleDateString()}
+                ID: {beneficiary.id.slice(0, 8)}... • Registered{" "}
+                {new Date(beneficiary.created_at).toLocaleDateString()}
               </p>
             </div>
           </div>
@@ -132,7 +136,8 @@ export function BeneficiaryDetailModal({
             <div>
               <span className="text-muted-foreground block">Household Size</span>
               <strong className="text-foreground text-sm font-semibold">
-                {beneficiary.household_size} {beneficiary.household_size === 1 ? "Person" : "Members"}
+                {beneficiary.household_size}{" "}
+                {beneficiary.household_size === 1 ? "Person" : "Members"}
               </strong>
             </div>
           </div>
@@ -142,7 +147,8 @@ export function BeneficiaryDetailModal({
             <div>
               <span className="text-muted-foreground block">Date of Birth / Gender</span>
               <strong className="text-foreground text-sm font-semibold">
-                {beneficiary.date_of_birth || "Unknown DOB"} • {beneficiary.gender || "Unspecified"}
+                {beneficiary.date_of_birth || "Unknown DOB"} •{" "}
+                {beneficiary.gender || "Unspecified"}
               </strong>
             </div>
           </div>
@@ -196,9 +202,12 @@ export function BeneficiaryDetailModal({
           </h3>
           <div className="rounded-md border border-dashed border-border bg-card p-6 text-center text-xs text-muted-foreground flex flex-col items-center gap-1.5">
             <IconPackageOff size={24} className="text-muted-foreground/60" />
-            <p className="font-medium text-foreground">No resource distribution records yet.</p>
+            <p className="font-medium text-foreground">
+              No resource distribution records yet.
+            </p>
             <p className="text-[11px] text-muted-foreground/80 max-w-sm">
-              When food relief packages and supplies are allocated to this beneficiary, verified distribution logs will appear here.
+              When food relief packages and supplies are allocated to this beneficiary,
+              verified distribution logs will appear here.
             </p>
           </div>
         </div>

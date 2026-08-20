@@ -12,21 +12,22 @@ import {
 import { useAdminNgos } from "@/features/admin/hooks/useAdminNgos";
 import { NgoVerificationTable } from "./NgoVerificationTable";
 import { NgoReviewModal } from "./NgoReviewModal";
-import type { AdminNgoItem, NgoVerificationStatus } from "@/features/admin/services/admin-ngo.service";
+import type {
+  AdminNgoItem,
+  NgoVerificationStatus,
+} from "@/features/admin/services/admin-ngo.service";
 
 export function AdminDashboard(): React.JSX.Element {
-  const [selectedStatus, setSelectedStatus] = useState<NgoVerificationStatus | "ALL">("PENDING");
+  const [selectedStatus, setSelectedStatus] = useState<NgoVerificationStatus | "ALL">(
+    "PENDING",
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [activeReviewNgo, setActiveReviewNgo] = useState<AdminNgoItem | null>(null);
 
-  const {
-    ngos,
-    counts,
-    isLoading,
-    isFetching,
-    refetch,
-    verifyMutation,
-  } = useAdminNgos(selectedStatus, searchQuery);
+  const { ngos, counts, isLoading, isFetching, refetch, verifyMutation } = useAdminNgos(
+    selectedStatus,
+    searchQuery,
+  );
 
   const handleQuickApprove = (ngo: AdminNgoItem) => {
     verifyMutation.mutate({
@@ -56,7 +57,8 @@ export function AdminDashboard(): React.JSX.Element {
             NGO Verification &amp; Governance
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
-            Review registration submissions, inspect official proof documents, and manage organization authorizations.
+            Review registration submissions, inspect official proof documents, and manage
+            organization authorizations.
           </p>
         </div>
 
@@ -84,7 +86,9 @@ export function AdminDashboard(): React.JSX.Element {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Pending Review</span>
+            <span className="text-xs font-medium text-muted-foreground">
+              Pending Review
+            </span>
             <IconClock size={18} className="text-amber-600 dark:text-amber-400" />
           </div>
           <p className="font-heading text-2xl font-bold text-foreground mt-2">
@@ -106,8 +110,13 @@ export function AdminDashboard(): React.JSX.Element {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground">Verified Active</span>
-            <IconShieldCheck size={18} className="text-emerald-600 dark:text-emerald-400" />
+            <span className="text-xs font-medium text-muted-foreground">
+              Verified Active
+            </span>
+            <IconShieldCheck
+              size={18}
+              className="text-emerald-600 dark:text-emerald-400"
+            />
           </div>
           <p className="font-heading text-2xl font-bold text-foreground mt-2">
             {counts.verified}

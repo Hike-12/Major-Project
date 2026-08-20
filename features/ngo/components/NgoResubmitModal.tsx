@@ -127,7 +127,10 @@ export function NgoResubmitModal({
       <div className="relative w-full max-w-lg rounded-md border border-border bg-card p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-border pb-4 mb-5">
           <div>
-            <h2 id="modal-title" className="font-heading text-lg font-bold text-foreground">
+            <h2
+              id="modal-title"
+              className="font-heading text-lg font-bold text-foreground"
+            >
               {isRejected ? "Resubmit NGO Verification" : "Edit Organization Details"}
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
@@ -158,7 +161,10 @@ export function NgoResubmitModal({
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <label htmlFor="editNgoName" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editNgoName"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               NGO Name <span className="text-destructive">*</span>
             </label>
             <input
@@ -171,7 +177,10 @@ export function NgoResubmitModal({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="editDescription" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editDescription"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Description
             </label>
             <textarea
@@ -185,7 +194,10 @@ export function NgoResubmitModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="flex flex-col gap-1">
-              <label htmlFor="editEmail" className="font-heading text-xs font-medium text-foreground">
+              <label
+                htmlFor="editEmail"
+                className="font-heading text-xs font-medium text-foreground"
+              >
                 Contact Email
               </label>
               <input
@@ -198,7 +210,10 @@ export function NgoResubmitModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="editPhone" className="font-heading text-xs font-medium text-foreground">
+              <label
+                htmlFor="editPhone"
+                className="font-heading text-xs font-medium text-foreground"
+              >
                 Contact Phone
               </label>
               <input
@@ -212,7 +227,10 @@ export function NgoResubmitModal({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="editAddress" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editAddress"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Address
             </label>
             <input
@@ -227,7 +245,9 @@ export function NgoResubmitModal({
           {/* Proof Document Upload */}
           <div className="flex flex-col gap-1.5 pt-2 border-t border-border/60">
             <label className="font-heading text-xs font-medium text-foreground">
-              {isRejected ? "Upload Updated Proof Document (PDF, JPG, PNG)" : "Replace Proof Document (Optional)"}
+              {isRejected
+                ? "Upload Updated Proof Document (PDF, JPG, PNG)"
+                : "Replace Proof Document (Optional)"}
             </label>
             <input
               ref={fileInputRef}

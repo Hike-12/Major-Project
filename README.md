@@ -27,6 +27,7 @@ This software platform is built as a high-performance, strictly typed, multi-ten
 ```
 
 ### 1.1 Non-Negotiable System Invariants
+
 1. **Strict Multi-Tenant Isolation:** Every multi-tenant database table and service query enforces tenant boundaries via PostgreSQL Row-Level Security (`RLS`).
 2. **Strict TypeScript Safety:** Zero `any`, zero `@ts-ignore`, and 100% strict type safety across all frontend and backend layers.
 3. **Small File Rule (~100–300 lines):** Keep files modular, focused, and maintainable. Hard prohibition on files exceeding 400 lines.
@@ -54,7 +55,7 @@ The repository maintains an authoritative suite of living documentation specific
 +-------------------+-----------------------------------------------------+
 ```
 
-*Note: Database schema migrations located in `supabase/migrations/` serve as the single executable source of truth for the data model.*
+_Note: Database schema migrations located in `supabase/migrations/` serve as the single executable source of truth for the data model._
 
 ---
 
@@ -83,7 +84,9 @@ The repository maintains an authoritative suite of living documentation specific
 ## 4. Local Developer Environment Setup
 
 ### 4.1 Prerequisites
+
 Ensure your local workstation has the following tools installed:
+
 - **Node.js:** Version 20.x or higher
 - **npm:** Version 10.x or higher
 - **Git:** Version 2.40+
@@ -161,16 +164,19 @@ project-root/
 ## 6. Coding & Architectural Standards Quick Reference
 
 ### 6.1 Strict TypeScript Requirements
+
 - All code must pass `npm run typecheck` with **0 errors**.
 - Explicitly declare parameter and return types on all exported functions.
 - Never use `any`, implicit `any`, or `@ts-ignore`.
 
 ### 6.2 The Small File Rule (~100–300 Lines)
+
 - Target file size is between 100 and 250 lines.
 - Deconstruct large components into focused leaf sub-components.
 - Extract complex business logic into domain services and custom hooks.
 
 ### 6.3 Separation of Concerns
+
 - **UI Components:** Responsible solely for layout, accessibility, and user interactions.
 - **Custom Hooks:** Responsible for query caching, mutation triggers, and optimistic UI.
 - **Domain Services:** Responsible for business rules, validation, and database operations.
@@ -310,12 +316,12 @@ All API route handlers emit a consistent JSON response envelope:
 
 ## 20. Defect Severity Classification & SLA Resolution Matrix
 
-| Severity Level | Definition | Maximum Resolution Window |
-| :--- | :--- | :--- |
-| **Critical (P0)** | Cross-tenant data breach or authentication bypass | Immediate hotfix (< 2 hours) |
-| **High (P1)** | Primary feature workflow blocked with no workaround | Same-day fix (< 8 hours) |
-| **Medium (P2)** | Feature degraded but functional workaround exists | Normal sprint cycle (< 3 days) |
-| **Low (P3)** | Minor cosmetic or alignment defect | Next release batch |
+| Severity Level    | Definition                                          | Maximum Resolution Window      |
+| :---------------- | :-------------------------------------------------- | :----------------------------- |
+| **Critical (P0)** | Cross-tenant data breach or authentication bypass   | Immediate hotfix (< 2 hours)   |
+| **High (P1)**     | Primary feature workflow blocked with no workaround | Same-day fix (< 8 hours)       |
+| **Medium (P2)**   | Feature degraded but functional workaround exists   | Normal sprint cycle (< 3 days) |
+| **Low (P3)**      | Minor cosmetic or alignment defect                  | Next release batch             |
 
 ---
 
@@ -355,14 +361,14 @@ npm run verify
 
 ## 24. Developer Commands Summary Matrix
 
-| NPM Script Command | Purpose & Description | CI Quality Gate |
-| :--- | :--- | :--- |
-| `npm run dev` | Starts local Next.js development server | Local only |
-| `npm run build` | Compiles production application bundle | Mandatory CI gate |
-| `npm run start` | Starts compiled production server | Deployment |
-| `npm run lint` | Runs ESLint analysis across codebase | Mandatory CI gate |
-| `npm run typecheck`| Runs TypeScript compiler type analysis | Mandatory CI gate |
-| `npm run verify` | Runs automated functional test suites | Mandatory CI gate |
+| NPM Script Command  | Purpose & Description                   | CI Quality Gate   |
+| :------------------ | :-------------------------------------- | :---------------- |
+| `npm run dev`       | Starts local Next.js development server | Local only        |
+| `npm run build`     | Compiles production application bundle  | Mandatory CI gate |
+| `npm run start`     | Starts compiled production server       | Deployment        |
+| `npm run lint`      | Runs ESLint analysis across codebase    | Mandatory CI gate |
+| `npm run typecheck` | Runs TypeScript compiler type analysis  | Mandatory CI gate |
+| `npm run verify`    | Runs automated functional test suites   | Mandatory CI gate |
 
 ---
 
@@ -399,14 +405,18 @@ NODE_ENV=development
 ## 28. Troubleshooting & Common Developer Issues
 
 ### 28.1 TypeScript Compilation Errors
+
 If type errors occur after updating schema migrations:
+
 ```bash
 # Verify database types and re-run typecheck
 npm run typecheck
 ```
 
 ### 28.2 Port Conflicts
+
 If port `3000` is in use:
+
 ```bash
 npx kill-port 3000
 npm run dev
@@ -502,4 +512,5 @@ This multi-tenant platform is maintained under strict engineering standards, con
 The platform guarantees strict tenant isolation, zero TypeScript errors, and deterministic automated testing throughout the development lifecycle.
 
 ---
-*End of `README.md` — Authoritative Developer Runbook & Onboarding Guide.*
+
+_End of `README.md` — Authoritative Developer Runbook & Onboarding Guide._

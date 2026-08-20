@@ -1,9 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
-import {
-  AppError,
-  NotFoundError,
-  ValidationError,
-} from "@/lib/services/errors";
+import { AppError, NotFoundError, ValidationError } from "@/lib/services/errors";
 import type { Database } from "@/lib/database.types";
 
 export type BeneficiaryRow = Database["public"]["Tables"]["beneficiaries"]["Row"];
@@ -300,7 +296,11 @@ export async function createBeneficiary(
     .single();
 
   if (error || !beneficiary) {
-    throw new AppError("DATABASE_ERROR", error?.message || "Failed to create beneficiary record.", 500);
+    throw new AppError(
+      "DATABASE_ERROR",
+      error?.message || "Failed to create beneficiary record.",
+      500,
+    );
   }
 
   return {
@@ -361,7 +361,11 @@ export async function updateBeneficiary(
     .single();
 
   if (error || !updated) {
-    throw new AppError("DATABASE_ERROR", error?.message || "Failed to update beneficiary record.", 500);
+    throw new AppError(
+      "DATABASE_ERROR",
+      error?.message || "Failed to update beneficiary record.",
+      500,
+    );
   }
 
   return updated;
@@ -403,7 +407,11 @@ export async function setBeneficiaryStatus(
     .single();
 
   if (error || !updated) {
-    throw new AppError("DATABASE_ERROR", error?.message || "Failed to update beneficiary status.", 500);
+    throw new AppError(
+      "DATABASE_ERROR",
+      error?.message || "Failed to update beneficiary status.",
+      500,
+    );
   }
 
   return updated;

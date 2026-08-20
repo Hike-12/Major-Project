@@ -21,6 +21,7 @@ This document establishes the authoritative coding conventions, TypeScript stand
 ```
 
 ### 1.1 Non-Negotiable TypeScript Rules
+
 1. **Zero `any` Policy:** Never write `any`, `Record<string, any>`, or implicit `any`. Use `unknown` with type narrowing, generics, or Discriminated Unions.
 2. **Zero `@ts-ignore` / `@ts-nocheck`:** Never suppress the TypeScript compiler. If a third-party type is broken, write an explicit module declaration or wrapper function.
 3. **Strict Null Checks:** Always handle `null` and `undefined` states explicitly. Never use non-null assertions (`!`) unless guaranteed by preceding invariant assertions.
@@ -46,6 +47,7 @@ Files must remain focused, highly cohesive, and easily auditable by both humans 
 ```
 
 ### 2.1 Refactoring Strategies for Large Files
+
 - **Extract UI Sub-Components:** Move dialog bodies, form sections, and table rows into dedicated leaf sub-components.
 - **Extract Custom Hooks:** Move complex state, query orchestration, and event handlers into `hooks/use<Feature>.ts`.
 - **Extract Pure Helpers:** Move calculations, string formatters, and transforms into pure utility functions in `lib/utils/`.
@@ -96,6 +98,7 @@ src/features/<feature-name>/
 ```
 
 ### 4.1 Explicit Barrel Export Rule
+
 Each feature folder must maintain a single `index.ts` file that explicitly re-exports only its public interface. Internal helper components and intermediate utilities must remain private to the feature module.
 
 ---
@@ -125,8 +128,7 @@ export async function createItem(
   }
 
   // 2. Perform database mutation
-  const { data, error } = await DatabaseClient
-    .from("items")
+  const { data, error } = await DatabaseClient.from("items")
     .insert({
       tenant_id: tenantId,
       created_by: actorId,
@@ -211,7 +213,10 @@ export async function POST(req: NextRequest) {
   try {
     const auth = await getAuthContext();
     if (!auth?.user) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { success: false, error: "Unauthorized" },
+        { status: 401 },
+      );
     }
 
     const body = await req.json();
@@ -476,24 +481,24 @@ export function assertExists<T>(
 
 ## 26. TypeScript Coding Invariants Matrix
 
-| Area | Strict Requirement | Violation Consequence |
-| :--- | :--- | :--- |
-| **Type Safety** | Zero `any` or `@ts-ignore` | CI compiler rejection |
-| **File Sizes** | Max 400 lines per file | Architecture review reject |
-| **Validation** | Runtime Zod schemas | Security audit failure |
-| **State Mutations** | Pure immutable state patterns | Review rejection |
+| Area                | Strict Requirement            | Violation Consequence      |
+| :------------------ | :---------------------------- | :------------------------- |
+| **Type Safety**     | Zero `any` or `@ts-ignore`    | CI compiler rejection      |
+| **File Sizes**      | Max 400 lines per file        | Architecture review reject |
+| **Validation**      | Runtime Zod schemas           | Security audit failure     |
+| **State Mutations** | Pure immutable state patterns | Review rejection           |
 
 ---
 
 ## 27. Code Review & Quality Gate Checklist
 
-| Inspection Item | Standard Specification | Verification Command |
-| :--- | :--- | :--- |
-| **Type Checking** | Zero TypeScript compiler errors | `npm run typecheck` |
-| **Linting** | Zero ESLint warnings or errors | `npm run lint` |
-| **Build Stability** | Next.js production build passes | `npm run build` |
-| **File Sizes** | No files exceeding 400 lines | Static AST analyzer |
-| **Icon Standard** | Tabler Icons exclusively | AST import linter |
+| Inspection Item     | Standard Specification          | Verification Command |
+| :------------------ | :------------------------------ | :------------------- |
+| **Type Checking**   | Zero TypeScript compiler errors | `npm run typecheck`  |
+| **Linting**         | Zero ESLint warnings or errors  | `npm run lint`       |
+| **Build Stability** | Next.js production build passes | `npm run build`      |
+| **File Sizes**      | No files exceeding 400 lines    | Static AST analyzer  |
+| **Icon Standard**   | Tabler Icons exclusively        | AST import linter    |
 
 ---
 
@@ -503,4 +508,5 @@ export function assertExists<T>(
 2. **Discriminated Union:** A TypeScript union pattern where each member possesses a shared literal tag field.
 
 ---
-*End of `CODE_STYLE.md` — Authoritative TypeScript & Code Style Specification.*
+
+_End of `CODE_STYLE.md` — Authoritative TypeScript & Code Style Specification._

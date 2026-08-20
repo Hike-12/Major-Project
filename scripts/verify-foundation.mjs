@@ -17,21 +17,21 @@
 // verified separately against a live project.
 //
 // Usage: node scripts/verify-foundation.mjs
-import { createClient } from '@supabase/supabase-js';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { createClient } from "@supabase/supabase-js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = resolve(__dirname, '..');
+const root = resolve(__dirname, "..");
 
 function loadEnv() {
   try {
-    const raw = readFileSync(resolve(root, '.env'), 'utf8');
+    const raw = readFileSync(resolve(root, ".env"), "utf8");
     const env = {};
     for (const line of raw.split(/\r?\n/)) {
       const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
     }
     return env;
   } catch {
@@ -44,7 +44,9 @@ const url = env.NEXT_PUBLIC_SUPABASE_URL;
 const publishableKey = env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 const secretKey = env.SUPABASE_SECRET_KEY;
 if (!url || !publishableKey || !secretKey) {
-  console.error('Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY in .env');
+  console.error(
+    "Set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY in .env",
+  );
   process.exit(1);
 }
 
@@ -58,14 +60,14 @@ const anon = createClient(url, publishableKey, {
 const suffix = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 const EMAIL_A = `resourcebridge.verify.a.${suffix}@gmail.com`;
 const EMAIL_B = `resourcebridge.verify.b.${suffix}@gmail.com`;
-const PASSWORD = 'Verify!Passw0rd';
+const PASSWORD = "Verify!Passw0rd";
 const createdUserIds = [];
 const createdNgoIds = [];
 
 let failures = 0;
-function check(name, ok, detail = '') {
-  const mark = ok ? 'PASS' : 'FAIL';
-  console.log(`[${mark}] ${name}${detail ? ` — ${detail}` : ''}`);
+function check(name, ok, detail = "") {
+  const mark = ok ? "PASS" : "FAIL";
+  console.log(`[${mark}] ${name}${detail ? ` — ${detail}` : ""}`);
   if (!ok) failures += 1;
 }
 
@@ -83,7 +85,10 @@ async function provisionUser(email) {
 }
 
 async function signIn(email) {
-  const { data, error } = await anon.auth.signInWithPassword({ email, password: PASSWORD });
+  const { data, error } = await anon.auth.signInWithPassword({
+    email,
+    password: PASSWORD,
+  });
   if (error) throw new Error(`signIn(${email}) failed: ${error.message}`);
   return data.session;
 }
@@ -94,85 +99,131 @@ async function main() {
   const userB = await provisionUser(EMAIL_B);
 
   const { data: profileA, error: profileAErr } = await admin
-    .from('profiles')
-    .select('*')
-    .eq('id', userA.id)
+    .from("profiles")
+    .select("*")
+    .eq("id", userA.id)
     .single();
-  check('signup auto-creates profile (role NGO)', !profileAErr && profileA?.role === 'NGO', profileAErr?.message);
+  check(
+    "signup auto-creates profile (role NGO)",
+    !profileAErr && profileA?.role === "NGO",
+    profileAErr?.message,
+  );
 
   const sessionA = await signIn(EMAIL_A);
   const sessionB = await signIn(EMAIL_B);
-  check('sign in returns a session', Boolean(sessionA && sessionB));
+  check("sign in returns a session", Boolean(sessionA && sessionB));
 
-  const clientA = createClient(url, publishableKey, { global: { headers: { Authorization: `Bearer ${sessionA.access_token}` } } });
-  const clientB = createClient(url, publishableKey, { global: { headers: { Authorization: `Bearer ${sessionB.access_token}` } } });
+  const clientA = createClient(url, publishableKey, {
+    global: { headers: { Authorization: `Bearer ${sessionA.access_token}` } },
+  });
+  const clientB = createClient(url, publishableKey, {
+    global: { headers: { Authorization: `Bearer ${sessionB.access_token}` } },
+  });
 
   // --- NGO creation via RPC ----------------------------------------------
-  const { data: ngoA, error: ngoAErr } = await clientA.rpc('create_ngo', {
-    p_name: 'Verify Foundation NGO A',
-    p_description: 'Created by the foundation verification script.',
+  const { data: ngoA, error: ngoAErr } = await clientA.rpc("create_ngo", {
+    p_name: "Verify Foundation NGO A",
+    p_description: "Created by the foundation verification script.",
   });
-  check('create_ngo() creates NGO', !ngoAErr && Boolean(ngoA?.id), ngoAErr?.message);
-  check('created NGO starts PENDING', ngoA?.verification_status === 'PENDING', ngoA?.verification_status);
+  check("create_ngo() creates NGO", !ngoAErr && Boolean(ngoA?.id), ngoAErr?.message);
+  check(
+    "created NGO starts PENDING",
+    ngoA?.verification_status === "PENDING",
+    ngoA?.verification_status,
+  );
   if (ngoA?.id) createdNgoIds.push(ngoA.id);
 
   const { data: membershipA } = await clientA
-    .from('ngo_members')
-    .select('*')
-    .eq('user_id', userA.id)
+    .from("ngo_members")
+    .select("*")
+    .eq("user_id", userA.id)
     .maybeSingle();
-  check('creator becomes NGO_ADMIN', membershipA?.role === 'NGO_ADMIN', membershipA?.role);
+  check(
+    "creator becomes NGO_ADMIN",
+    membershipA?.role === "NGO_ADMIN",
+    membershipA?.role,
+  );
 
   // One NGO per user
-  const { error: dupErr } = await clientA.rpc('create_ngo', { p_name: 'Second NGO' });
-  check('second NGO creation is rejected (one NGO per user)', Boolean(dupErr), dupErr?.message);
+  const { error: dupErr } = await clientA.rpc("create_ngo", { p_name: "Second NGO" });
+  check(
+    "second NGO creation is rejected (one NGO per user)",
+    Boolean(dupErr),
+    dupErr?.message,
+  );
 
   // --- Cross-NGO RLS ------------------------------------------------------
-  const { data: crossNgos } = await clientB.from('ngos').select('*').eq('id', ngoA.id);
-  check('RLS blocks cross-NGO ngos read', Array.isArray(crossNgos) && crossNgos.length === 0);
+  const { data: crossNgos } = await clientB.from("ngos").select("*").eq("id", ngoA.id);
+  check(
+    "RLS blocks cross-NGO ngos read",
+    Array.isArray(crossNgos) && crossNgos.length === 0,
+  );
 
-  const { data: crossProfiles } = await clientB.from('profiles').select('*').eq('id', userA.id);
-  check('RLS blocks cross-NGO profiles read', Array.isArray(crossProfiles) && crossProfiles.length === 0);
+  const { data: crossProfiles } = await clientB
+    .from("profiles")
+    .select("*")
+    .eq("id", userA.id);
+  check(
+    "RLS blocks cross-NGO profiles read",
+    Array.isArray(crossProfiles) && crossProfiles.length === 0,
+  );
 
-  const { data: crossMembers } = await clientB.from('ngo_members').select('*').eq('user_id', userA.id);
-  check('RLS blocks cross-NGO membership read', Array.isArray(crossMembers) && crossMembers.length === 0);
+  const { data: crossMembers } = await clientB
+    .from("ngo_members")
+    .select("*")
+    .eq("user_id", userA.id);
+  check(
+    "RLS blocks cross-NGO membership read",
+    Array.isArray(crossMembers) && crossMembers.length === 0,
+  );
 
-  const { data: ownProfile } = await clientA.from('profiles').select('*').eq('id', userA.id);
-  check('user can read own profile', Array.isArray(ownProfile) && ownProfile.length === 1);
+  const { data: ownProfile } = await clientA
+    .from("profiles")
+    .select("*")
+    .eq("id", userA.id);
+  check(
+    "user can read own profile",
+    Array.isArray(ownProfile) && ownProfile.length === 1,
+  );
 
   // --- Cross-NGO write ----------------------------------------------------
   const { data: crossUpdate, error: crossUpdateErr } = await clientB
-    .from('ngos')
-    .update({ name: 'Hacked' })
-    .eq('id', ngoA.id);
+    .from("ngos")
+    .update({ name: "Hacked" })
+    .eq("id", ngoA.id);
   const { data: ngoAAfter } = await admin
-    .from('ngos')
-    .select('name')
-    .eq('id', ngoA.id)
+    .from("ngos")
+    .select("name")
+    .eq("id", ngoA.id)
     .single();
   check(
-    'RLS blocks cross-NGO ngos update',
-    !crossUpdateErr && (crossUpdate?.length ?? 0) === 0 && ngoAAfter?.name === 'Verify Foundation NGO A',
+    "RLS blocks cross-NGO ngos update",
+    !crossUpdateErr &&
+      (crossUpdate?.length ?? 0) === 0 &&
+      ngoAAfter?.name === "Verify Foundation NGO A",
     crossUpdateErr?.message,
   );
 
   // --- Role escalation ----------------------------------------------------
   const { error: escalateErr } = await clientB
-    .from('profiles')
-    .update({ role: 'PLATFORM_ADMIN' })
-    .eq('id', userB.id);
-  check('role escalation is blocked', Boolean(escalateErr), escalateErr?.message);
+    .from("profiles")
+    .update({ role: "PLATFORM_ADMIN" })
+    .eq("id", userB.id);
+  check("role escalation is blocked", Boolean(escalateErr), escalateErr?.message);
 
   // --- Verification self-service ------------------------------------------
   const { error: verifyErr } = await clientA
-    .from('ngos')
-    .update({ verification_status: 'VERIFIED' })
-    .eq('id', ngoA.id);
-  check('verification self-service is blocked', Boolean(verifyErr), verifyErr?.message);
+    .from("ngos")
+    .update({ verification_status: "VERIFIED" })
+    .eq("id", ngoA.id);
+  check("verification self-service is blocked", Boolean(verifyErr), verifyErr?.message);
 
   // --- Cleanup ------------------------------------------------------------
   if (createdNgoIds.length) {
-    const { error: ngoDelErr } = await admin.from('ngos').delete().in('id', createdNgoIds);
+    const { error: ngoDelErr } = await admin
+      .from("ngos")
+      .delete()
+      .in("id", createdNgoIds);
     if (ngoDelErr) console.error(`Cleanup (ngos) failed: ${ngoDelErr.message}`);
   }
   for (const id of createdUserIds) {
@@ -180,7 +231,7 @@ async function main() {
     if (userDelErr) console.error(`Cleanup (user ${id}) failed: ${userDelErr.message}`);
   }
 
-  console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`);
+  console.log(failures === 0 ? "\nAll checks passed." : `\n${failures} check(s) failed.`);
   process.exit(failures === 0 ? 0 : 1);
 }
 

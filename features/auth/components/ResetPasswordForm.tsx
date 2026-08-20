@@ -20,9 +20,7 @@ import { toast } from "@/lib/toast";
 
 const resetPasswordSchema = z
   .object({
-    password: z
-      .string()
-      .min(8, "Password must be at least 8 characters long."),
+    password: z.string().min(8, "Password must be at least 8 characters long."),
     confirmPassword: z.string().min(1, "Please confirm your password."),
   })
   .refine((data) => data.password === data.confirmPassword, {
@@ -134,7 +132,8 @@ export function ResetPasswordForm(): React.JSX.Element {
           Invalid or Expired Link
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          This password reset link has expired or is invalid. Please request a new link to reset your password.
+          This password reset link has expired or is invalid. Please request a new link to
+          reset your password.
         </p>
 
         <div className="mt-8 w-full">
@@ -161,7 +160,8 @@ export function ResetPasswordForm(): React.JSX.Element {
           Password updated!
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Your password has been successfully updated. Redirecting you to the login page...
+          Your password has been successfully updated. Redirecting you to the login
+          page...
         </p>
 
         <div className="mt-8 w-full">
@@ -286,9 +286,7 @@ export function ResetPasswordForm(): React.JSX.Element {
             type="button"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
             className="absolute right-3.5 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
-            aria-label={
-              showConfirmPassword ? "Hide password" : "Show password"
-            }
+            aria-label={showConfirmPassword ? "Hide password" : "Show password"}
           >
             {showConfirmPassword ? (
               <IconEyeOff size={18} aria-hidden />

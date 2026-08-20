@@ -34,7 +34,9 @@ function EditBeneficiaryForm({
   const [gender, setGender] = useState(beneficiary.gender || "");
   const [phone, setPhone] = useState(beneficiary.phone || "");
   const [address, setAddress] = useState(beneficiary.address || "");
-  const [householdSize, setHouseholdSize] = useState<number>(beneficiary.household_size || 1);
+  const [householdSize, setHouseholdSize] = useState<number>(
+    beneficiary.household_size || 1,
+  );
   const [notes, setNotes] = useState(beneficiary.notes || "");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -97,7 +99,10 @@ function EditBeneficiaryForm({
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
         <div className="flex flex-col gap-1">
-          <label htmlFor="editBeneName" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="editBeneName"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Full Name <span className="text-destructive">*</span>
           </label>
           <input
@@ -111,7 +116,10 @@ function EditBeneficiaryForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
-            <label htmlFor="editBeneDob" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editBeneDob"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Date of Birth
             </label>
             <input
@@ -124,7 +132,10 @@ function EditBeneficiaryForm({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="editBeneGender" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editBeneGender"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Gender
             </label>
             <select
@@ -144,7 +155,10 @@ function EditBeneficiaryForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1">
-            <label htmlFor="editBenePhone" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editBenePhone"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Phone Number
             </label>
             <input
@@ -157,7 +171,10 @@ function EditBeneficiaryForm({
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="editBeneHousehold" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="editBeneHousehold"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Household Size
             </label>
             <input
@@ -173,7 +190,10 @@ function EditBeneficiaryForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="editBeneAddress" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="editBeneAddress"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Address
           </label>
           <input
@@ -186,7 +206,10 @@ function EditBeneficiaryForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="editBeneNotes" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="editBeneNotes"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Notes
           </label>
           <textarea
@@ -252,7 +275,10 @@ export function EditBeneficiaryModal({
               <IconEdit size={18} aria-hidden />
             </div>
             <div>
-              <h2 id="edit-beneficiary-title" className="font-heading text-lg font-bold text-foreground">
+              <h2
+                id="edit-beneficiary-title"
+                className="font-heading text-lg font-bold text-foreground"
+              >
                 Edit Beneficiary Details
               </h2>
               <p className="text-xs text-muted-foreground">

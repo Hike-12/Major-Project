@@ -23,20 +23,20 @@ export function Hero(): React.JSX.Element {
 
       {/* Content Container (The Overlapping Card) */}
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        
         {/* Solid white card overlapping the photograph, matching the classic NGO layout */}
         <div className="mx-auto w-full max-w-6xl bg-card border border-border shadow-xl rounded-md p-8 sm:p-10 lg:p-16">
-          
           <span className="font-heading text-sm font-bold tracking-wider text-muted-foreground uppercase mb-4 block">
             Give Help. Get Help.
           </span>
-          
+
           <h1 className="font-heading text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground md:text-5xl lg:text-[64px] max-w-4xl">
             Connect food resources with the people who need them.
           </h1>
-          
+
           <p className="mt-6 text-[18px] leading-relaxed text-muted-foreground max-w-3xl">
-            ResourceBridge gives NGOs and volunteers one place to coordinate donations, manage beneficiaries, and keep every resource visible from donation to distribution.
+            ResourceBridge gives NGOs and volunteers one place to coordinate donations,
+            manage beneficiaries, and keep every resource visible from donation to
+            distribution.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">

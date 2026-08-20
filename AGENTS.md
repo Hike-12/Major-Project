@@ -35,6 +35,7 @@ Autonomous agents must operate as disciplined senior software engineers. The fun
 ```
 
 ### 1.1 First Invariant: Understand Before Modifying
+
 Before executing any file write, code refactor, or dependency update, the agent must thoroughly inspect the existing directory structure, established idioms, module boundaries, and type definitions. Never assume an architecture matches default framework templates; always verify against the real filesystem.
 
 ---
@@ -114,7 +115,9 @@ All files created or modified in this codebase must adhere strictly to the **Sma
 ```
 
 ### 4.1 Component Decomposition Strategy
+
 When a component grows large due to form wizards, complex layouts, or multi-step flows:
+
 1. Extract step-specific UI into dedicated child components under a subfolder.
 2. Maintain a thin orchestrator component that coordinates state transitions and API communication.
 3. Encapsulate business validation in modular schemas rather than inline JSX functions.
@@ -133,22 +136,26 @@ flowchart TD
 ```
 
 ### 5.1 Phase 1: Research & Inspection
+
 - Read relevant documentation files before touching any code.
 - Locate all existing components, hooks, services, and types that relate to the task.
 - Run typecheck and tests to confirm a clean baseline before making changes.
 
 ### 5.2 Phase 2: Planning & Design
+
 - Formulate a clear, step-by-step strategy.
 - Identify all affected files and dependency chains.
 - Ensure the planned architecture strictly adheres to established project conventions.
 
 ### 5.3 Phase 3: Surgical Execution
+
 - Write modular, highly cohesive, single-responsibility code.
 - Ensure strict TypeScript typing with zero compiler bypasses.
 - Preserve all existing comments, docstrings, and license headers.
 - Maintain consistent file naming, exports, and import path aliases (`@/*`).
 
 ### 5.4 Phase 4: Automated Verification
+
 - Run static type checking (`npm run typecheck`).
 - Run linter suites (`npm run lint`).
 - Execute production build verification (`npm run build`).
@@ -188,6 +195,7 @@ try {
 ## 7. UI & Styling Guidelines for Agents
 
 When implementing frontend components, agents must enforce:
+
 1. **Background Standard:** Maintain the designated application background token across all root views.
 2. **Card Surfaces:** Render containers, dialogs, and data cards on clean white surfaces with subtle border dividers.
 3. **Geometric Radius Lock:** Never exceed the project maximum border radius lock (`rounded-md` / 6px).
@@ -204,6 +212,7 @@ When implementing frontend components, agents must enforce:
 ## 8. Security & Data Isolation Protocols
 
 Agents must maintain strict security boundaries in every code path:
+
 1. **Server-Side Enforcement:** Never rely on client-side checks for security or authorization. All validation and tenant isolation rules must execute on the server and database levels.
 2. **Secret Separation:** Never import server configuration, service-role keys, or private environment variables into client components.
 3. **Input Sanitization:** Validate and sanitize all external inputs using strict runtime schema parsers before database mutations.
@@ -229,7 +238,9 @@ Robust error handling is mandatory across all layers:
 ```
 
 ### 9.1 API Error Response Format
+
 All API routes must return standardized error envelopes:
+
 ```json
 {
   "success": false,
@@ -246,6 +257,7 @@ All API routes must return standardized error envelopes:
 ## 10. Subagent Delegation & Tool Execution Guidelines
 
 When working in complex multi-step environments:
+
 1. **Autonomous Tool Usage:** Execute necessary analysis and validation commands proactively without asking permission for trivial steps.
 2. **Context Efficiency:** Keep messages focused and concise. Use search tools (`grep_search`, `find_by_name`) to target relevant files rather than reading entire directory trees.
 3. **Verification Before Concluding:** Always run automated verification tools before notifying the user that a task is finished.
@@ -390,25 +402,25 @@ When working in complex multi-step environments:
 
 ## 29. Code Review Matrix & Pull Request Acceptance Criteria
 
-| Review Dimension | Mandatory Standards | Automated Verification |
-| :--- | :--- | :--- |
-| **Type Safety** | Zero `any`, strict types | `npm run typecheck` |
-| **Code Style** | Clean formatting, 0 lint warnings | `npm run lint` |
-| **File Size** | All files within ~100–300 lines | Pre-commit inspection |
-| **Security** | Server-side auth, RLS verified | Automated test suites |
-| **UI Polish** | 5 states, max 6px radius | Visual component audit |
+| Review Dimension | Mandatory Standards               | Automated Verification |
+| :--------------- | :-------------------------------- | :--------------------- |
+| **Type Safety**  | Zero `any`, strict types          | `npm run typecheck`    |
+| **Code Style**   | Clean formatting, 0 lint warnings | `npm run lint`         |
+| **File Size**    | All files within ~100–300 lines   | Pre-commit inspection  |
+| **Security**     | Server-side auth, RLS verified    | Automated test suites  |
+| **UI Polish**    | 5 states, max 6px radius          | Visual component audit |
 
 ---
 
 ## 30. Standard Tool Mapping Matrix for Autonomous Agents
 
-| Engineering Task | Recommended Primary Tool | Secondary Validation |
-| :--- | :--- | :--- |
-| Codebase Symbol Search | `grep_search` | `find_by_name` |
-| File Inspection | `view_file` | Line slice view |
-| Incremental Modification | `replace_file_content` | `write_to_file` |
-| Quality Verification | `run_command` | `npm run typecheck` |
-| Browser Flow Validation | DevTools / Playwright | Manual inspection |
+| Engineering Task         | Recommended Primary Tool | Secondary Validation |
+| :----------------------- | :----------------------- | :------------------- |
+| Codebase Symbol Search   | `grep_search`            | `find_by_name`       |
+| File Inspection          | `view_file`              | Line slice view      |
+| Incremental Modification | `replace_file_content`   | `write_to_file`      |
+| Quality Verification     | `run_command`            | `npm run typecheck`  |
+| Browser Flow Validation  | DevTools / Playwright    | Manual inspection    |
 
 ---
 
@@ -446,6 +458,7 @@ When working in complex multi-step environments:
 ## 35. Git Hygiene & Commit Standards
 
 When generating commit messages or proposing version control actions:
+
 1. Use semantic commit prefixes: `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`.
 2. Write concise, imperative subjects: `feat: add modular authentication hook`.
 3. Avoid giant monolithic commits; group related changes logically.
@@ -456,6 +469,7 @@ When generating commit messages or proposing version control actions:
 ## 36. Self-Correction & Autonomous Debugging Workflows
 
 When an agent encounters unexpected test or build errors:
+
 1. **Analyze Full Error Stacks:** Read the complete error traceback to pinpoint the root cause line.
 2. **Isolate the Failure:** Determine whether the issue is a type mismatch, runtime exception, or missing environment variable.
 3. **Apply Targeted Fix:** Apply the minimal correct fix and re-run the exact failing test suite immediately.
@@ -488,6 +502,7 @@ A task is considered complete **only** when all of the following verification cr
 ## 38. Troubleshooting & Recovery Guide for Agents
 
 When encountered with common development roadblocks:
+
 1. **Typecheck Failures After Refactor:** Check for outdated type definitions or missing interface properties. Ensure generated types match the latest schema.
 2. **Linter Warning on Unused Variables:** Remove unused imports and variables immediately; do not disable lint rules.
 3. **Build Failure on Server/Client Boundary:** Verify that any component using React hooks or browser APIs has `"use client"` at the very top of the file.
@@ -498,9 +513,11 @@ When encountered with common development roadblocks:
 ## 39. Documentation Maintenance Rule
 
 Whenever a core architectural pattern, design token, or testing standard changes:
+
 - Update the corresponding canonical documentation file immediately.
 - Ensure all documentation files maintain comprehensive coverage, structured formatting, and accurate cross-references.
 - Never let documentation fall out of sync with the underlying codebase implementation.
 
 ---
-*End of `AGENTS.md` — Authoritative Operating Standards for Autonomous Agents.*
+
+_End of `AGENTS.md` — Authoritative Operating Standards for Autonomous Agents._

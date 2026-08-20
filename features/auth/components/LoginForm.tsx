@@ -82,7 +82,10 @@ export function LoginForm(): React.JSX.Element {
       const defaultDest = resolveDestination(authData);
 
       if (redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")) {
-        if (authData.profile.role === "PLATFORM_ADMIN" && redirectTo.startsWith("/admin")) {
+        if (
+          authData.profile.role === "PLATFORM_ADMIN" &&
+          redirectTo.startsWith("/admin")
+        ) {
           router.push(redirectTo);
           router.refresh();
           return;
@@ -154,7 +157,9 @@ export function LoginForm(): React.JSX.Element {
             disabled={isSubmitting}
             placeholder="you@organization.org"
             className={`h-11 w-full rounded-md border bg-card pl-10 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:opacity-50 ${
-              errors.email ? "border-destructive focus-visible:outline-destructive" : "border-border"
+              errors.email
+                ? "border-destructive focus-visible:outline-destructive"
+                : "border-border"
             }`}
             {...register("email", {
               required: "Email is required.",

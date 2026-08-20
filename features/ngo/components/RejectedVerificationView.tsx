@@ -94,7 +94,9 @@ export function RejectedVerificationView(): React.JSX.Element {
               </span>
 
               <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                {isSuspendedNgo ? "NGO Access Suspended" : "NGO Verification Not Approved"}
+                {isSuspendedNgo
+                  ? "NGO Access Suspended"
+                  : "NGO Verification Not Approved"}
               </h1>
 
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -131,7 +133,9 @@ export function RejectedVerificationView(): React.JSX.Element {
             ) : (
               <div className="mt-6 rounded-md border border-border/80 bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
                 <p>
-                  Access to the NGO coordination workspace is restricted to verified organizations. If you would like to update your organization info and submit updated verification documentation, you can resubmit below.
+                  Access to the NGO coordination workspace is restricted to verified
+                  organizations. If you would like to update your organization info and
+                  submit updated verification documentation, you can resubmit below.
                 </p>
               </div>
             )}

@@ -16,7 +16,10 @@ import {
   IconUser,
   IconCalendar,
 } from "@tabler/icons-react";
-import type { AdminNgoItem, NgoVerificationStatus } from "@/features/admin/services/admin-ngo.service";
+import type {
+  AdminNgoItem,
+  NgoVerificationStatus,
+} from "@/features/admin/services/admin-ngo.service";
 
 interface NgoReviewModalProps {
   ngo: AdminNgoItem | null;
@@ -37,7 +40,9 @@ export function NgoReviewModal({
   onUpdateStatus,
   isSubmitting,
 }: NgoReviewModalProps): React.JSX.Element | null {
-  const [activeAction, setActiveAction] = useState<"APPROVE" | "REJECT" | "SUSPEND" | null>(null);
+  const [activeAction, setActiveAction] = useState<
+    "APPROVE" | "REJECT" | "SUSPEND" | null
+  >(null);
   const [reason, setReason] = useState("");
   const [reasonError, setReasonError] = useState<string | null>(null);
 
@@ -47,7 +52,9 @@ export function NgoReviewModal({
     setReasonError(null);
 
     if ((action === "REJECT" || action === "SUSPEND") && !reason.trim()) {
-      setReasonError("Please provide a reason explaining this decision to the organization.");
+      setReasonError(
+        "Please provide a reason explaining this decision to the organization.",
+      );
       return;
     }
 
@@ -83,12 +90,17 @@ export function NgoReviewModal({
               <IconBuildingCommunity size={20} aria-hidden />
             </div>
             <div>
-              <h2 id="review-ngo-title" className="font-heading text-lg font-bold text-foreground">
+              <h2
+                id="review-ngo-title"
+                className="font-heading text-lg font-bold text-foreground"
+              >
                 {ngo.name}
               </h2>
               <p className="text-xs text-muted-foreground">
                 Submitted on {new Date(ngo.created_at).toLocaleDateString()} • Status:{" "}
-                <span className="font-semibold text-foreground">{ngo.verification_status}</span>
+                <span className="font-semibold text-foreground">
+                  {ngo.verification_status}
+                </span>
               </p>
             </div>
           </div>
@@ -126,12 +138,17 @@ export function NgoReviewModal({
 
             {activeAction === "APPROVE" ? (
               <p className="text-sm text-foreground">
-                Approving <strong>{ngo.name}</strong> will grant them full access to manage beneficiaries, food inventory, and volunteer coordination tools.
+                Approving <strong>{ngo.name}</strong> will grant them full access to
+                manage beneficiaries, food inventory, and volunteer coordination tools.
               </p>
             ) : (
               <div className="space-y-2">
-                <label htmlFor="actionReason" className="font-heading text-xs font-medium text-foreground">
-                  Reason for {activeAction.toLowerCase()}: <span className="text-destructive">*</span>
+                <label
+                  htmlFor="actionReason"
+                  className="font-heading text-xs font-medium text-foreground"
+                >
+                  Reason for {activeAction.toLowerCase()}:{" "}
+                  <span className="text-destructive">*</span>
                 </label>
                 <textarea
                   id="actionReason"
@@ -173,8 +190,8 @@ export function NgoReviewModal({
                   activeAction === "APPROVE"
                     ? "bg-emerald-600 hover:bg-emerald-700"
                     : activeAction === "REJECT"
-                    ? "bg-destructive hover:bg-destructive/90"
-                    : "bg-amber-600 hover:bg-amber-700"
+                      ? "bg-destructive hover:bg-destructive/90"
+                      : "bg-amber-600 hover:bg-amber-700"
                 }`}
               >
                 {isSubmitting ? (
@@ -205,21 +222,27 @@ export function NgoReviewModal({
                 <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1.5">
                   <IconMail size={13} /> Contact Email
                 </span>
-                <p className="text-sm font-medium text-foreground">{ngo.email || "Not provided"}</p>
+                <p className="text-sm font-medium text-foreground">
+                  {ngo.email || "Not provided"}
+                </p>
               </div>
 
               <div className="space-y-1">
                 <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1.5">
                   <IconPhone size={13} /> Contact Phone
                 </span>
-                <p className="text-sm font-medium text-foreground">{ngo.phone || "Not provided"}</p>
+                <p className="text-sm font-medium text-foreground">
+                  {ngo.phone || "Not provided"}
+                </p>
               </div>
 
               <div className="space-y-1 sm:col-span-2">
                 <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1.5">
                   <IconMapPin size={13} /> Registered Address
                 </span>
-                <p className="text-sm font-medium text-foreground">{ngo.address || "Not provided"}</p>
+                <p className="text-sm font-medium text-foreground">
+                  {ngo.address || "Not provided"}
+                </p>
                 {ngo.latitude && ngo.longitude ? (
                   <p className="text-xs text-muted-foreground">
                     Coordinates: {ngo.latitude.toFixed(5)}, {ngo.longitude.toFixed(5)}
@@ -229,8 +252,12 @@ export function NgoReviewModal({
 
               {ngo.description ? (
                 <div className="space-y-1 sm:col-span-2 pt-2 border-t border-border/60">
-                  <span className="text-[11px] font-medium text-muted-foreground">Description / Mission</span>
-                  <p className="text-xs text-foreground leading-relaxed">{ngo.description}</p>
+                  <span className="text-[11px] font-medium text-muted-foreground">
+                    Description / Mission
+                  </span>
+                  <p className="text-xs text-foreground leading-relaxed">
+                    {ngo.description}
+                  </p>
                 </div>
               ) : null}
             </div>
@@ -277,7 +304,9 @@ export function NgoReviewModal({
                     <IconExternalLink size={14} className="ml-1" />
                   </a>
                 ) : (
-                  <p className="text-xs text-muted-foreground italic">No verification document uploaded.</p>
+                  <p className="text-xs text-muted-foreground italic">
+                    No verification document uploaded.
+                  </p>
                 )}
               </div>
 

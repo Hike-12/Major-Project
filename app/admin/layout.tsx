@@ -11,11 +11,7 @@ export const metadata = {
   description: "Platform Administration Portal",
 };
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   let auth;
   try {
     auth = await getAuthContext();

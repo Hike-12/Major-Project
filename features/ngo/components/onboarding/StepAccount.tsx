@@ -50,8 +50,12 @@ export function StepAccount({
               <IconUser size={20} />
             </div>
             <div>
-              <span className="text-xs font-semibold text-primary block uppercase">Signed In As</span>
-              <span className="text-sm font-medium text-foreground">{authUser.email}</span>
+              <span className="text-xs font-semibold text-primary block uppercase">
+                Signed In As
+              </span>
+              <span className="text-sm font-medium text-foreground">
+                {authUser.email}
+              </span>
             </div>
           </div>
           <span className="text-xs text-muted-foreground bg-card px-2.5 py-1 rounded border border-border">
@@ -61,7 +65,10 @@ export function StepAccount({
       ) : (
         <>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="fullName" className="font-heading text-sm font-medium text-foreground">
+            <label
+              htmlFor="fullName"
+              className="font-heading text-sm font-medium text-foreground"
+            >
               Your full name
             </label>
             <input
@@ -76,7 +83,10 @@ export function StepAccount({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="email" className="font-heading text-sm font-medium text-foreground">
+            <label
+              htmlFor="email"
+              className="font-heading text-sm font-medium text-foreground"
+            >
               Your email address
             </label>
             <input
@@ -92,7 +102,10 @@ export function StepAccount({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="password" className="font-heading text-sm font-medium text-foreground">
+              <label
+                htmlFor="password"
+                className="font-heading text-sm font-medium text-foreground"
+              >
                 Password
               </label>
               <div className="relative flex items-center">
@@ -116,7 +129,10 @@ export function StepAccount({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="confirmPassword" className="font-heading text-sm font-medium text-foreground">
+              <label
+                htmlFor="confirmPassword"
+                className="font-heading text-sm font-medium text-foreground"
+              >
                 Confirm password
               </label>
               <input

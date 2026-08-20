@@ -1,0 +1,7 @@
+﻿.next
+node_modules
+.git
+dist
+coverage
+package-lock.json
+lib/database.types.ts

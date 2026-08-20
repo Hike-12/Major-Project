@@ -77,7 +77,9 @@ export function NgoOnboardingWizard(): React.JSX.Element {
     const timer = setTimeout(async () => {
       setIsSearchingLocation(true);
       try {
-        const res = await fetch(`/api/locations/search?q=${encodeURIComponent(searchQuery)}`);
+        const res = await fetch(
+          `/api/locations/search?q=${encodeURIComponent(searchQuery)}`,
+        );
         if (res.ok) {
           const json = await res.json();
           setSuggestions(json.data || []);
@@ -223,7 +225,9 @@ export function NgoOnboardingWizard(): React.JSX.Element {
 
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error?.message || "Registration failed. Please check your information.");
+        throw new Error(
+          json.error?.message || "Registration failed. Please check your information.",
+        );
       }
 
       if (!authUser && email && password) {
@@ -261,7 +265,10 @@ export function NgoOnboardingWizard(): React.JSX.Element {
             const isCurrent = currentStep === s.num;
             const Icon = s.icon;
             return (
-              <div key={s.num} className="relative z-10 flex flex-col items-center gap-2 bg-background px-2">
+              <div
+                key={s.num}
+                className="relative z-10 flex flex-col items-center gap-2 bg-background px-2"
+              >
                 <button
                   type="button"
                   disabled={s.num > currentStep}
@@ -271,13 +278,19 @@ export function NgoOnboardingWizard(): React.JSX.Element {
                     isCompleted
                       ? "bg-primary text-primary-foreground border-primary cursor-pointer"
                       : isCurrent
-                      ? "bg-card text-primary border-primary ring-2 ring-primary/20 shadow-sm"
-                      : "bg-card text-muted-foreground border-border cursor-not-allowed opacity-70"
+                        ? "bg-card text-primary border-primary ring-2 ring-primary/20 shadow-sm"
+                        : "bg-card text-muted-foreground border-border cursor-not-allowed opacity-70"
                   }`}
                 >
-                  {isCompleted ? <IconCheck size={18} strokeWidth={2.5} /> : <Icon size={18} />}
+                  {isCompleted ? (
+                    <IconCheck size={18} strokeWidth={2.5} />
+                  ) : (
+                    <Icon size={18} />
+                  )}
                 </button>
-                <span className={`hidden sm:block text-xs font-medium ${isCurrent ? "text-foreground font-semibold" : "text-muted-foreground"}`}>
+                <span
+                  className={`hidden sm:block text-xs font-medium ${isCurrent ? "text-foreground font-semibold" : "text-muted-foreground"}`}
+                >
                   {s.title}
                 </span>
               </div>
@@ -382,7 +395,9 @@ export function NgoOnboardingWizard(): React.JSX.Element {
               <IconArrowLeft size={18} />
               <span>Back</span>
             </button>
-          ) : <div />}
+          ) : (
+            <div />
+          )}
 
           {currentStep < 4 ? (
             <button

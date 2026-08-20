@@ -8,15 +8,15 @@ export function CtaSection(): React.JSX.Element {
     >
       <div className="mx-auto max-w-5xl px-6 py-24 lg:py-32">
         <div className="flex flex-col items-center gap-8 text-center">
-          
           <h2 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl max-w-3xl">
             Let&apos;s make relief work faster and more connected.
           </h2>
-          
+
           <p className="max-w-2xl text-[18px] leading-relaxed text-muted-foreground">
-            Whether you run a local NGO, want to volunteer your weekends, or have extra food to donate, the platform is ready for you.
+            Whether you run a local NGO, want to volunteer your weekends, or have extra
+            food to donate, the platform is ready for you.
           </p>
-          
+
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a
               href="/ngo-onboarding"
@@ -32,7 +32,6 @@ export function CtaSection(): React.JSX.Element {
               Register your NGO
             </a>
           </div>
-          
         </div>
       </div>
     </section>

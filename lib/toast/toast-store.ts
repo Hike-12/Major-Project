@@ -21,7 +21,8 @@ class ToastStore {
   }
 
   public show(options: ToastOptions): string {
-    const id = options.id || `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const id =
+      options.id || `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     const duration = options.duration ?? 4000;
     const type: ToastType = options.type ?? "info";
 
@@ -57,11 +58,17 @@ class ToastStore {
     this.notify();
   }
 
-  public success(message: string, options?: Omit<ToastOptions, "message" | "type">): string {
+  public success(
+    message: string,
+    options?: Omit<ToastOptions, "message" | "type">,
+  ): string {
     return this.show({ ...options, message, type: "success" });
   }
 
-  public error(message: string, options?: Omit<ToastOptions, "message" | "type">): string {
+  public error(
+    message: string,
+    options?: Omit<ToastOptions, "message" | "type">,
+  ): string {
     return this.show({ ...options, message, type: "error" });
   }
 
@@ -69,7 +76,10 @@ class ToastStore {
     return this.show({ ...options, message, type: "info" });
   }
 
-  public warning(message: string, options?: Omit<ToastOptions, "message" | "type">): string {
+  public warning(
+    message: string,
+    options?: Omit<ToastOptions, "message" | "type">,
+  ): string {
     return this.show({ ...options, message, type: "warning" });
   }
 }

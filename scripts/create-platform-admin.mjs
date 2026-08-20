@@ -8,21 +8,21 @@
 //
 // Usage: node scripts/create-platform-admin.mjs --email user@example.com [--name "Full Name"]
 //        node scripts/create-platform-admin.mjs --id <user-uuid>
-import { createClient } from '@supabase/supabase-js';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import { createClient } from "@supabase/supabase-js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = resolve(__dirname, '..');
+const root = resolve(__dirname, "..");
 
 function loadEnv() {
   try {
-    const raw = readFileSync(resolve(root, '.env'), 'utf8');
+    const raw = readFileSync(resolve(root, ".env"), "utf8");
     const env = {};
     for (const line of raw.split(/\r?\n/)) {
       const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
     }
     return env;
   } catch {
@@ -32,7 +32,7 @@ function loadEnv() {
 
 function arg(name) {
   const idx = process.argv.indexOf(`--${name}`);
-  if (idx !== -1 && process.argv[idx + 1] && !process.argv[idx + 1].startsWith('--')) {
+  if (idx !== -1 && process.argv[idx + 1] && !process.argv[idx + 1].startsWith("--")) {
     return process.argv[idx + 1];
   }
   const a = process.argv.find((x) => x.startsWith(`--${name}=`));
@@ -44,15 +44,15 @@ async function main() {
   const url = env.NEXT_PUBLIC_SUPABASE_URL;
   const secretKey = env.SUPABASE_SECRET_KEY;
   if (!url || !secretKey) {
-    console.error('Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY in .env');
+    console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY in .env");
     process.exit(1);
   }
 
-  const email = arg('email');
-  const id = arg('id');
-  const name = arg('name');
+  const email = arg("email");
+  const id = arg("id");
+  const name = arg("name");
   if (!email && !id) {
-    console.error('Provide --email <email> or --id <uuid>');
+    console.error("Provide --email <email> or --id <uuid>");
     process.exit(1);
   }
 
@@ -76,37 +76,37 @@ async function main() {
   }
 
   const { data: profile, error: profileErr } = await admin
-    .from('profiles')
-    .select('*')
-    .eq('id', user.id)
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
     .maybeSingle();
   if (profileErr || !profile) {
     throw new Error(`Profile not found for ${user.email ?? user.id}`);
   }
-  if (profile.role === 'PLATFORM_ADMIN') {
+  if (profile.role === "PLATFORM_ADMIN") {
     console.log(`Already platform admin: ${user.email ?? user.id}`);
     return;
   }
 
-  const update = { role: 'PLATFORM_ADMIN' };
+  const update = { role: "PLATFORM_ADMIN" };
   if (name) update.full_name = name;
 
   const { error: updateErr } = await admin
-    .from('profiles')
+    .from("profiles")
     .update(update)
-    .eq('id', user.id);
+    .eq("id", user.id);
   if (updateErr) throw new Error(`Role update failed: ${updateErr.message}`);
 
   const { data: membership } = await admin
-    .from('ngo_members')
-    .select('*')
-    .eq('user_id', user.id)
+    .from("ngo_members")
+    .select("*")
+    .eq("user_id", user.id)
     .maybeSingle();
   if (membership) {
     const { error: delErr } = await admin
-      .from('ngo_members')
+      .from("ngo_members")
       .delete()
-      .eq('user_id', user.id);
+      .eq("user_id", user.id);
     if (delErr) throw new Error(`Membership cleanup failed: ${delErr.message}`);
     console.log(`Removed NGO membership (ngo ${membership.ngo_id}).`);
   }

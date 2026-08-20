@@ -118,7 +118,9 @@ export function NgoMembersView(): React.JSX.Element {
         <IconAlertCircle size={20} className="shrink-0 mt-0.5" />
         <div>
           <p className="font-semibold">Unable to load members</p>
-          <p className="text-xs mt-0.5">{error instanceof Error ? error.message : "Network error"}</p>
+          <p className="text-xs mt-0.5">
+            {error instanceof Error ? error.message : "Network error"}
+          </p>
           <button
             type="button"
             onClick={() => refetch()}
@@ -182,13 +184,19 @@ export function NgoMembersView(): React.JSX.Element {
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-muted text-foreground font-semibold">
-                      {isNgoAdmin ? <IconShield size={20} className="text-primary" /> : <IconUser size={20} />}
+                      {isNgoAdmin ? (
+                        <IconShield size={20} className="text-primary" />
+                      ) : (
+                        <IconUser size={20} />
+                      )}
                     </div>
                     <div>
                       <span className="font-heading text-sm font-semibold text-foreground block">
                         {m.fullName}
                       </span>
-                      <span className="text-xs text-muted-foreground block">{m.email}</span>
+                      <span className="text-xs text-muted-foreground block">
+                        {m.email}
+                      </span>
                     </div>
                   </div>
 
@@ -227,7 +235,8 @@ export function NgoMembersView(): React.JSX.Element {
 
           {invitations.length === 0 ? (
             <div className="rounded-md border border-dashed border-border bg-card p-6 text-center text-xs text-muted-foreground">
-              No invitations have been sent yet. Click &quot;Invite Team Member&quot; to add colleagues.
+              No invitations have been sent yet. Click &quot;Invite Team Member&quot; to
+              add colleagues.
             </div>
           ) : (
             <div className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
@@ -255,7 +264,8 @@ export function NgoMembersView(): React.JSX.Element {
                             {inv.email}
                           </span>
                           <span className="text-xs text-muted-foreground">
-                            Invited by {inv.invitedBy} • {new Date(inv.createdAt).toLocaleDateString()}
+                            Invited by {inv.invitedBy} •{" "}
+                            {new Date(inv.createdAt).toLocaleDateString()}
                           </span>
                         </div>
                       </div>
@@ -267,19 +277,19 @@ export function NgoMembersView(): React.JSX.Element {
                             isAccepted
                               ? "bg-primary/10 text-primary"
                               : isPending && !isExpired
-                              ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                              : isCancelled
-                              ? "bg-muted text-muted-foreground"
-                              : "bg-destructive/10 text-destructive"
+                                ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                                : isCancelled
+                                  ? "bg-muted text-muted-foreground"
+                                  : "bg-destructive/10 text-destructive"
                           }`}
                         >
                           {isAccepted
                             ? "Accepted"
                             : isCancelled
-                            ? "Cancelled"
-                            : isExpired
-                            ? "Expired"
-                            : "Pending"}
+                              ? "Cancelled"
+                              : isExpired
+                                ? "Expired"
+                                : "Pending"}
                         </span>
 
                         {/* Action buttons for pending/expired */}

@@ -15,7 +15,9 @@ import { BeneficiaryListView } from "@/features/beneficiaries/components/Benefic
 
 export function NgoWorkspaceDashboard(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<"beneficiaries" | "members">("beneficiaries");
+  const [activeTab, setActiveTab] = useState<"beneficiaries" | "members">(
+    "beneficiaries",
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -93,11 +95,7 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
 
         {/* Tab Views */}
         <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
-          {activeTab === "beneficiaries" ? (
-            <BeneficiaryListView />
-          ) : (
-            <NgoMembersView />
-          )}
+          {activeTab === "beneficiaries" ? <BeneficiaryListView /> : <NgoMembersView />}
         </div>
       </main>
     </div>

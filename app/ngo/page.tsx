@@ -3,7 +3,8 @@ import { NgoWorkspaceDashboard } from "@/features/ngo/components/NgoWorkspaceDas
 
 export const metadata = {
   title: "NGO Workspace — ResourceBridge",
-  description: "Manage beneficiaries and organization members for food relief coordination.",
+  description:
+    "Manage beneficiaries and organization members for food relief coordination.",
 };
 
 export default function NgoPage(): React.JSX.Element {

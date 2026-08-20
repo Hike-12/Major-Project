@@ -27,6 +27,7 @@ The platform employs a defense-in-depth testing strategy to guarantee data integ
 ```
 
 ### 1.1 Non-Negotiable Testing Rules
+
 1. **100% Automated Security Verification:** Every multi-tenant database table and service operation must be verified against unauthorized cross-tenant read/write attempts.
 2. **Zero Regressions:** Features under modification must pass existing test suites with zero broken assertions before merging.
 3. **No Mocks for Tenant Boundaries:** Cross-tenant security isolation tests must execute against real PostgreSQL database sessions with simulated tenant JWT tokens.
@@ -134,10 +135,7 @@ async function verifyTenantIsolation() {
     .single();
 
   // 4. Attempt Unauthorized Read by Tenant B
-  const { data: readAttempt } = await clientB
-    .from("records")
-    .select()
-    .eq("id", itemA.id);
+  const { data: readAttempt } = await clientB.from("records").select().eq("id", itemA.id);
 
   console.assert(
     !readAttempt || readAttempt.length === 0,
@@ -306,12 +304,12 @@ describe("POST /api/tenants/[id]/records", () => {
 
 ## 19. End-to-End User Flow Assertion Matrix
 
-| Flow Step | User Action | Verified Response |
-| :--- | :--- | :--- |
-| Step 1 | Submit valid login form | Session cookie set + redirect |
-| Step 2 | Navigate to protected dashboard | 200 OK + tenant data rendered |
-| Step 3 | Click "Create Record" modal | Modal opens with focused input |
-| Step 4 | Submit valid record payload | Toast notification + optimistic row |
+| Flow Step | User Action                     | Verified Response                   |
+| :-------- | :------------------------------ | :---------------------------------- |
+| Step 1    | Submit valid login form         | Session cookie set + redirect       |
+| Step 2    | Navigate to protected dashboard | 200 OK + tenant data rendered       |
+| Step 3    | Click "Create Record" modal     | Modal opens with focused input      |
+| Step 4    | Submit valid record payload     | Toast notification + optimistic row |
 
 ---
 
@@ -352,34 +350,34 @@ describe("POST /api/tenants/[id]/records", () => {
 
 ## 25. Defect Severity Classification & SLA Resolution Matrix
 
-| Severity Level | Definition | Maximum Resolution Window |
-| :--- | :--- | :--- |
-| **Critical (P0)** | Cross-tenant data breach or authentication bypass | Immediate hotfix (< 2 hours) |
-| **High (P1)** | Primary feature workflow blocked with no workaround | Same-day fix (< 8 hours) |
-| **Medium (P2)** | Feature degraded but functional workaround exists | Normal sprint cycle (< 3 days) |
-| **Low (P3)** | Minor cosmetic or alignment defect | Next release batch |
+| Severity Level    | Definition                                          | Maximum Resolution Window      |
+| :---------------- | :-------------------------------------------------- | :----------------------------- |
+| **Critical (P0)** | Cross-tenant data breach or authentication bypass   | Immediate hotfix (< 2 hours)   |
+| **High (P1)**     | Primary feature workflow blocked with no workaround | Same-day fix (< 8 hours)       |
+| **Medium (P2)**   | Feature degraded but functional workaround exists   | Normal sprint cycle (< 3 days) |
+| **Low (P3)**      | Minor cosmetic or alignment defect                  | Next release batch             |
 
 ---
 
 ## 26. Cross-Browser & Device Rendering Verification Matrix
 
-| Browser / Platform | Test Method | Quality Target |
-| :--- | :--- | :--- |
-| Chrome / Chromium | Automated Playwright / Headless | 100% pass rate |
-| Firefox | Automated Playwright / Gecko | 100% pass rate |
-| Safari / WebKit | Automated Playwright / WebKit | 100% pass rate |
+| Browser / Platform  | Test Method                        | Quality Target |
+| :------------------ | :--------------------------------- | :------------- |
+| Chrome / Chromium   | Automated Playwright / Headless    | 100% pass rate |
+| Firefox             | Automated Playwright / Gecko       | 100% pass rate |
+| Safari / WebKit     | Automated Playwright / WebKit      | 100% pass rate |
 | Mobile Safari (iOS) | Viewport simulation & touch events | 100% pass rate |
 
 ---
 
 ## 27. Security Boundary & Authorization Test Assertion Matrix
 
-| Security Guard | Assertion Command | Expected Result |
-| :--- | :--- | :--- |
-| Edge Middleware | Request without cookie | Redirect to `/login` |
-| Route Handler | Payload with extra unknown keys | Strip or reject via Zod |
-| Domain Service | Request with mismatched tenant | Throw `ForbiddenError` |
-| PostgreSQL RLS | Direct SQL cross-tenant SELECT | Return 0 rows |
+| Security Guard  | Assertion Command               | Expected Result         |
+| :-------------- | :------------------------------ | :---------------------- |
+| Edge Middleware | Request without cookie          | Redirect to `/login`    |
+| Route Handler   | Payload with extra unknown keys | Strip or reject via Zod |
+| Domain Service  | Request with mismatched tenant  | Throw `ForbiddenError`  |
+| PostgreSQL RLS  | Direct SQL cross-tenant SELECT  | Return 0 rows           |
 
 ---
 
@@ -427,7 +425,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
       - run: npm ci
       - name: Typecheck
         run: npm run typecheck
@@ -468,12 +466,12 @@ jobs:
 
 ## 36. Quality Gate Summary Matrix
 
-| Quality Gate | Tool / Script | Failure Criteria |
-| :--- | :--- | :--- |
-| **Static Types** | `npm run typecheck` | Any TypeScript compiler error |
-| **Code Style** | `npm run lint` | Any ESLint warning or error |
-| **Production Build** | `npm run build` | Any compilation or bundle error |
-| **Tenant Isolation** | `scripts/verify-*.mjs` | Any cross-tenant data leakage |
+| Quality Gate         | Tool / Script          | Failure Criteria                |
+| :------------------- | :--------------------- | :------------------------------ |
+| **Static Types**     | `npm run typecheck`    | Any TypeScript compiler error   |
+| **Code Style**       | `npm run lint`         | Any ESLint warning or error     |
+| **Production Build** | `npm run build`        | Any compilation or bundle error |
+| **Tenant Isolation** | `scripts/verify-*.mjs` | Any cross-tenant data leakage   |
 
 ---
 
@@ -498,4 +496,5 @@ jobs:
 The testing framework provides deterministic, multi-layered quality validation across the entire software development lifecycle.
 
 ---
-*End of `TESTING.md` — Authoritative Testing & Verification Specification.*
+
+_End of `TESTING.md` — Authoritative Testing & Verification Specification._

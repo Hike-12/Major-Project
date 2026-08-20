@@ -36,8 +36,12 @@ export function BeneficiaryListView(): React.JSX.Element {
   const [statusFilter, setStatusFilter] = useState<"ALL" | "ACTIVE" | "INACTIVE">("ALL");
 
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-  const [selectedBeneficiary, setSelectedBeneficiary] = useState<BeneficiaryItem | null>(null);
-  const [editingBeneficiary, setEditingBeneficiary] = useState<BeneficiaryItem | null>(null);
+  const [selectedBeneficiary, setSelectedBeneficiary] = useState<BeneficiaryItem | null>(
+    null,
+  );
+  const [editingBeneficiary, setEditingBeneficiary] = useState<BeneficiaryItem | null>(
+    null,
+  );
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -46,22 +50,24 @@ export function BeneficiaryListView(): React.JSX.Element {
     return () => clearTimeout(timer);
   }, [searchInput]);
 
-  const { data, isLoading, isError, error, refetch } = useQuery<BeneficiariesApiResponse>({
-    queryKey: ["ngo-beneficiaries", debouncedSearch, statusFilter],
-    queryFn: async () => {
-      const params = new URLSearchParams();
-      if (debouncedSearch) params.set("q", debouncedSearch);
-      if (statusFilter !== "ALL") params.set("status", statusFilter);
+  const { data, isLoading, isError, error, refetch } = useQuery<BeneficiariesApiResponse>(
+    {
+      queryKey: ["ngo-beneficiaries", debouncedSearch, statusFilter],
+      queryFn: async () => {
+        const params = new URLSearchParams();
+        if (debouncedSearch) params.set("q", debouncedSearch);
+        if (statusFilter !== "ALL") params.set("status", statusFilter);
 
-      const res = await fetch(`/api/ngo/beneficiaries?${params.toString()}`);
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        throw new Error(json.error?.message || "Failed to load beneficiaries.");
-      }
-      const json = await res.json();
-      return json.data;
+        const res = await fetch(`/api/ngo/beneficiaries?${params.toString()}`);
+        if (!res.ok) {
+          const json = await res.json().catch(() => ({}));
+          throw new Error(json.error?.message || "Failed to load beneficiaries.");
+        }
+        const json = await res.json();
+        return json.data;
+      },
     },
-  });
+  );
 
   const beneficiaries = data?.beneficiaries || [];
   const totalCount = data?.totalCount || 0;
@@ -142,7 +148,9 @@ export function BeneficiaryListView(): React.JSX.Element {
       {isLoading ? (
         <div className="flex flex-col items-center justify-center p-12 text-center">
           <IconLoader size={28} className="animate-spin text-primary mb-3" />
-          <p className="text-sm text-muted-foreground">Loading beneficiary directory...</p>
+          <p className="text-sm text-muted-foreground">
+            Loading beneficiary directory...
+          </p>
         </div>
       ) : isError ? (
         <div
@@ -152,7 +160,9 @@ export function BeneficiaryListView(): React.JSX.Element {
           <IconAlertCircle size={20} className="shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold">Unable to load beneficiaries</p>
-            <p className="text-xs mt-0.5">{error instanceof Error ? error.message : "Error"}</p>
+            <p className="text-xs mt-0.5">
+              {error instanceof Error ? error.message : "Error"}
+            </p>
             <button
               type="button"
               onClick={() => refetch()}
@@ -214,7 +224,10 @@ export function BeneficiaryListView(): React.JSX.Element {
                 >
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-muted text-foreground font-semibold">
-                      <IconUserHeart size={20} className={isActive ? "text-primary" : "text-muted-foreground"} />
+                      <IconUserHeart
+                        size={20}
+                        className={isActive ? "text-primary" : "text-muted-foreground"}
+                      />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
@@ -250,7 +263,8 @@ export function BeneficiaryListView(): React.JSX.Element {
                         ) : null}
 
                         <span className="flex items-center gap-1">
-                          <IconUsers size={13} /> {b.household_size} {b.household_size === 1 ? "person" : "people"}
+                          <IconUsers size={13} /> {b.household_size}{" "}
+                          {b.household_size === 1 ? "person" : "people"}
                         </span>
                       </div>
                     </div>

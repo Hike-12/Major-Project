@@ -11,7 +11,6 @@ export default function ForgotPasswordPage(): React.JSX.Element {
   return (
     <main className="flex min-h-[calc(100vh-4rem)] flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8 bg-background">
       <div className="w-full max-w-md">
-        
         {/* Header / Brand */}
         <div className="flex flex-col items-center text-center mb-8">
           <Link
@@ -49,11 +48,16 @@ export default function ForgotPasswordPage(): React.JSX.Element {
 
         {/* Card Container */}
         <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
-          <Suspense fallback={<div className="h-48 flex items-center justify-center text-sm text-muted-foreground">Loading...</div>}>
+          <Suspense
+            fallback={
+              <div className="h-48 flex items-center justify-center text-sm text-muted-foreground">
+                Loading...
+              </div>
+            }
+          >
             <ForgotPasswordForm />
           </Suspense>
         </div>
-
       </div>
     </main>
   );

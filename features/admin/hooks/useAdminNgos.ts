@@ -2,7 +2,10 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/lib/toast";
-import type { AdminNgoItem, NgoVerificationStatus } from "@/features/admin/services/admin-ngo.service";
+import type {
+  AdminNgoItem,
+  NgoVerificationStatus,
+} from "@/features/admin/services/admin-ngo.service";
 
 interface AdminNgosResponse {
   ngos: AdminNgoItem[];
@@ -16,7 +19,10 @@ interface AdminNgosResponse {
   };
 }
 
-export function useAdminNgos(status: NgoVerificationStatus | "ALL" = "PENDING", search = "") {
+export function useAdminNgos(
+  status: NgoVerificationStatus | "ALL" = "PENDING",
+  search = "",
+) {
   const queryClient = useQueryClient();
 
   const query = useQuery<AdminNgosResponse>({
@@ -66,7 +72,9 @@ export function useAdminNgos(status: NgoVerificationStatus | "ALL" = "PENDING", 
         SUSPENDED: "suspended",
         PENDING: "moved to pending",
       };
-      toast.success(`NGO "${updated.name}" has been ${statusLabels[updated.verification_status] || "updated"}.`);
+      toast.success(
+        `NGO "${updated.name}" has been ${statusLabels[updated.verification_status] || "updated"}.`,
+      );
       queryClient.invalidateQueries({ queryKey: ["admin", "ngos"] });
     },
     onError: (err: Error) => {
@@ -77,7 +85,13 @@ export function useAdminNgos(status: NgoVerificationStatus | "ALL" = "PENDING", 
   return {
     ...query,
     ngos: query.data?.ngos || [],
-    counts: query.data?.counts || { all: 0, pending: 0, verified: 0, rejected: 0, suspended: 0 },
+    counts: query.data?.counts || {
+      all: 0,
+      pending: 0,
+      verified: 0,
+      rejected: 0,
+      suspended: 0,
+    },
     verifyMutation,
   };
 }

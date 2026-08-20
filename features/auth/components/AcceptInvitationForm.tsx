@@ -217,7 +217,9 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
           Invitation Expired
         </h2>
         <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-          This invitation to join <strong>{invitation.ngo.name}</strong> has expired. Please contact your organization&apos;s administrator to request a new invitation.
+          This invitation to join <strong>{invitation.ngo.name}</strong> has expired.
+          Please contact your organization&apos;s administrator to request a new
+          invitation.
         </p>
         <div className="mt-6">
           <Link
@@ -265,7 +267,8 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
           Invitation Already Accepted
         </h2>
         <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-          This invitation to join <strong>{invitation.ngo.name}</strong> has already been claimed.
+          This invitation to join <strong>{invitation.ngo.name}</strong> has already been
+          claimed.
         </p>
         <div className="mt-6">
           <Link
@@ -282,8 +285,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
   // 4. Active Pending State Flow
   const isUserSignedIn = Boolean(authUser);
   const isEmailMatching =
-    authUser?.email &&
-    authUser.email.toLowerCase() === invitation.email.toLowerCase();
+    authUser?.email && authUser.email.toLowerCase() === invitation.email.toLowerCase();
 
   return (
     <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
@@ -326,7 +328,9 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
                 <div className="flex items-center gap-2.5 text-xs">
                   <IconUser size={16} className="text-primary" />
                   <span className="text-muted-foreground">Signed in as:</span>
-                  <strong className="text-foreground font-semibold">{authUser?.email}</strong>
+                  <strong className="text-foreground font-semibold">
+                    {authUser?.email}
+                  </strong>
                 </div>
                 <span className="text-[11px] font-semibold text-primary uppercase">
                   Matching Account ✓
@@ -335,7 +339,9 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
             </div>
 
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Click below to accept this invitation. You will immediately be added as an <strong>NGO Member</strong> with full access to {invitation.ngo.name}&apos;s workspace.
+              Click below to accept this invitation. You will immediately be added as an{" "}
+              <strong>NGO Member</strong> with full access to {invitation.ngo.name}&apos;s
+              workspace.
             </p>
 
             <button
@@ -364,13 +370,15 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
               <div className="space-y-1">
                 <p className="font-semibold">Mismatched Account</p>
                 <p className="leading-relaxed">
-                  You are currently signed in as <strong>{authUser?.email}</strong>, but this invitation was sent to <strong>{invitation.email}</strong>.
+                  You are currently signed in as <strong>{authUser?.email}</strong>, but
+                  this invitation was sent to <strong>{invitation.email}</strong>.
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-muted-foreground">
-              Please log out and sign in or create an account with the invited email address (<strong>{invitation.email}</strong>) to accept this membership.
+              Please log out and sign in or create an account with the invited email
+              address (<strong>{invitation.email}</strong>) to accept this membership.
             </p>
 
             <button
@@ -383,129 +391,142 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
             </button>
           </div>
         )
+      ) : /* Case B: User is NOT signed in */
+      invitation.isExistingUser ? (
+        <div className="flex flex-col gap-5">
+          <div className="rounded-md border border-border/80 bg-muted/30 p-4">
+            <div className="flex items-center gap-2.5 text-xs text-foreground">
+              <IconMail size={16} className="text-primary" />
+              <span>
+                An account with <strong>{invitation.email}</strong> already exists on
+                ResourceBridge.
+              </span>
+            </div>
+          </div>
+
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            Please log in with your credentials to accept this invitation and connect your
+            account to <strong>{invitation.ngo.name}</strong>.
+          </p>
+
+          <Link
+            href={`/login?redirectTo=/invite/${token}`}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-2 focus-visible:outline-ring shadow-sm"
+          >
+            <span>Log In to Accept Invitation</span>
+            <IconArrowRight size={18} />
+          </Link>
+        </div>
       ) : (
-        /* Case B: User is NOT signed in */
-        invitation.isExistingUser ? (
-          <div className="flex flex-col gap-5">
-            <div className="rounded-md border border-border/80 bg-muted/30 p-4">
-              <div className="flex items-center gap-2.5 text-xs text-foreground">
-                <IconMail size={16} className="text-primary" />
-                <span>An account with <strong>{invitation.email}</strong> already exists on ResourceBridge.</span>
+        /* Case C: New user registration */
+        <form onSubmit={handleNewUserRegister} className="flex flex-col gap-4">
+          <div className="rounded-md border border-border/80 bg-muted/30 p-3 text-xs text-muted-foreground">
+            <span className="font-semibold text-foreground">
+              Create your team member account
+            </span>
+            <p className="mt-0.5">
+              Your email is verified and locked to <strong>{invitation.email}</strong>.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label className="font-heading text-xs font-medium text-muted-foreground">
+              Invited Email
+            </label>
+            <input
+              type="email"
+              value={invitation.email}
+              disabled
+              className="h-10 w-full rounded-md border border-border bg-muted/50 px-3 text-sm text-muted-foreground cursor-not-allowed"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="fullName"
+              className="font-heading text-xs font-medium text-foreground"
+            >
+              Your Full Name <span className="text-destructive">*</span>
+            </label>
+            <input
+              id="fullName"
+              type="text"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="e.g. Maya Patel"
+              autoComplete="name"
+              required
+              className="h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="password"
+                className="font-heading text-xs font-medium text-foreground"
+              >
+                Password <span className="text-destructive">*</span>
+              </label>
+              <div className="relative flex items-center">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Min 8 characters"
+                  autoComplete="new-password"
+                  required
+                  className="h-10 w-full rounded-md border border-border bg-card pl-3 pr-9 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-2.5 text-muted-foreground hover:text-foreground"
+                >
+                  {showPassword ? <IconEyeOff size={15} /> : <IconEye size={15} />}
+                </button>
               </div>
             </div>
 
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Please log in with your credentials to accept this invitation and connect your account to <strong>{invitation.ngo.name}</strong>.
-            </p>
-
-            <Link
-              href={`/login?redirectTo=/invite/${token}`}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-2 focus-visible:outline-ring shadow-sm"
-            >
-              <span>Log In to Accept Invitation</span>
-              <IconArrowRight size={18} />
-            </Link>
-          </div>
-        ) : (
-          /* Case C: New user registration */
-          <form onSubmit={handleNewUserRegister} className="flex flex-col gap-4">
-            <div className="rounded-md border border-border/80 bg-muted/30 p-3 text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">Create your team member account</span>
-              <p className="mt-0.5">
-                Your email is verified and locked to <strong>{invitation.email}</strong>.
-              </p>
-            </div>
-
             <div className="flex flex-col gap-1">
-              <label className="font-heading text-xs font-medium text-muted-foreground">
-                Invited Email
+              <label
+                htmlFor="confirmPassword"
+                className="font-heading text-xs font-medium text-foreground"
+              >
+                Confirm Password <span className="text-destructive">*</span>
               </label>
               <input
-                type="email"
-                value={invitation.email}
-                disabled
-                className="h-10 w-full rounded-md border border-border bg-muted/50 px-3 text-sm text-muted-foreground cursor-not-allowed"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1">
-              <label htmlFor="fullName" className="font-heading text-xs font-medium text-foreground">
-                Your Full Name <span className="text-destructive">*</span>
-              </label>
-              <input
-                id="fullName"
-                type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g. Maya Patel"
-                autoComplete="name"
+                id="confirmPassword"
+                type={showPassword ? "text" : "password"}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repeat password"
+                autoComplete="new-password"
                 required
                 className="h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
               />
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="password" className="font-heading text-xs font-medium text-foreground">
-                  Password <span className="text-destructive">*</span>
-                </label>
-                <div className="relative flex items-center">
-                  <input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Min 8 characters"
-                    autoComplete="new-password"
-                    required
-                    className="h-10 w-full rounded-md border border-border bg-card pl-3 pr-9 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 text-muted-foreground hover:text-foreground"
-                  >
-                    {showPassword ? <IconEyeOff size={15} /> : <IconEye size={15} />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-1">
-                <label htmlFor="confirmPassword" className="font-heading text-xs font-medium text-foreground">
-                  Confirm Password <span className="text-destructive">*</span>
-                </label>
-                <input
-                  id="confirmPassword"
-                  type={showPassword ? "text" : "password"}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Repeat password"
-                  autoComplete="new-password"
-                  required
-                  className="h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60 shadow-sm"
-            >
-              {isSubmitting ? (
-                <>
-                  <IconLoader size={18} className="animate-spin" />
-                  <span>Creating Account &amp; Joining...</span>
-                </>
-              ) : (
-                <>
-                  <IconCheck size={18} />
-                  <span>Create Account &amp; Join {invitation.ngo.name}</span>
-                </>
-              )}
-            </button>
-          </form>
-        )
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-60 shadow-sm"
+          >
+            {isSubmitting ? (
+              <>
+                <IconLoader size={18} className="animate-spin" />
+                <span>Creating Account &amp; Joining...</span>
+              </>
+            ) : (
+              <>
+                <IconCheck size={18} />
+                <span>Create Account &amp; Join {invitation.ngo.name}</span>
+              </>
+            )}
+          </button>
+        </form>
       )}
     </div>
   );

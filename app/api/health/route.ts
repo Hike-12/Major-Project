@@ -10,11 +10,17 @@ export const runtime = "nodejs";
 export async function GET() {
   try {
     const supabase = createAdminClient();
-    const { error } = await supabase.from("ngos").select("id", { head: true, count: "exact" });
+    const { error } = await supabase
+      .from("ngos")
+      .select("id", { head: true, count: "exact" });
     if (error) {
       throw error;
     }
-    return ok({ status: "ok", database: "reachable", timestamp: new Date().toISOString() });
+    return ok({
+      status: "ok",
+      database: "reachable",
+      timestamp: new Date().toISOString(),
+    });
   } catch (error) {
     return handleApiError(error);
   }

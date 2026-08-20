@@ -36,7 +36,8 @@ export async function GET(request: NextRequest) {
 
     const res = await fetch(url, {
       headers: {
-        "User-Agent": "ResourceBridge-NGO-Platform/1.0 (relief-coordination-major-project)",
+        "User-Agent":
+          "ResourceBridge-NGO-Platform/1.0 (relief-coordination-major-project)",
         "Accept-Language": "en",
       },
       next: { revalidate: 3600 },

@@ -79,7 +79,10 @@ export function StepNgoDetails({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="ngoName" className="font-heading text-sm font-medium text-foreground">
+        <label
+          htmlFor="ngoName"
+          className="font-heading text-sm font-medium text-foreground"
+        >
           NGO / Organization name <span className="text-destructive">*</span>
         </label>
         <input
@@ -93,7 +96,10 @@ export function StepNgoDetails({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="description" className="font-heading text-sm font-medium text-foreground">
+        <label
+          htmlFor="description"
+          className="font-heading text-sm font-medium text-foreground"
+        >
           Mission &amp; Description <span className="text-destructive">*</span>
         </label>
         <textarea
@@ -108,7 +114,10 @@ export function StepNgoDetails({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="contactEmail" className="font-heading text-sm font-medium text-foreground">
+          <label
+            htmlFor="contactEmail"
+            className="font-heading text-sm font-medium text-foreground"
+          >
             Official Contact Email <span className="text-destructive">*</span>
           </label>
           <input
@@ -122,7 +131,10 @@ export function StepNgoDetails({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="contactPhone" className="font-heading text-sm font-medium text-foreground">
+          <label
+            htmlFor="contactPhone"
+            className="font-heading text-sm font-medium text-foreground"
+          >
             Contact Phone Number <span className="text-destructive">*</span>
           </label>
           <input
@@ -138,10 +150,15 @@ export function StepNgoDetails({
 
       {/* Location Search via OpenStreetMap */}
       <div className="flex flex-col gap-2 pt-2 border-t border-border/60">
-        <label htmlFor="locationSearch" className="font-heading text-sm font-medium text-foreground flex items-center justify-between">
+        <label
+          htmlFor="locationSearch"
+          className="font-heading text-sm font-medium text-foreground flex items-center justify-between"
+        >
           <span>Search Address (OpenStreetMap)</span>
           {latitude && longitude ? (
-            <span className="text-xs text-primary font-normal">Geo-tagged ({latitude.toFixed(2)}, {longitude.toFixed(2)})</span>
+            <span className="text-xs text-primary font-normal">
+              Geo-tagged ({latitude.toFixed(2)}, {longitude.toFixed(2)})
+            </span>
           ) : null}
         </label>
 
@@ -183,8 +200,12 @@ export function StepNgoDetails({
                 >
                   <IconMapPin size={16} className="text-primary shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-foreground font-semibold">{loc.name || loc.displayName.split(",")[0]}</strong>
-                    <span className="text-muted-foreground leading-snug">{loc.displayName}</span>
+                    <strong className="block text-foreground font-semibold">
+                      {loc.name || loc.displayName.split(",")[0]}
+                    </strong>
+                    <span className="text-muted-foreground leading-snug">
+                      {loc.displayName}
+                    </span>
                   </div>
                 </button>
               ))}
@@ -193,7 +214,10 @@ export function StepNgoDetails({
         </div>
 
         <div className="flex flex-col gap-1.5 mt-2">
-          <label htmlFor="address" className="font-heading text-xs font-medium text-muted-foreground">
+          <label
+            htmlFor="address"
+            className="font-heading text-xs font-medium text-muted-foreground"
+          >
             Full Street / Headquarters Address <span className="text-destructive">*</span>
           </label>
           <input

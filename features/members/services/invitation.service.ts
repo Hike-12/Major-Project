@@ -25,7 +25,8 @@ export async function listNgoMembers(ngoId: string) {
 
   const { data: members, error } = await admin
     .from("ngo_members")
-    .select(`
+    .select(
+      `
       user_id,
       role,
       created_at,
@@ -34,7 +35,8 @@ export async function listNgoMembers(ngoId: string) {
         full_name,
         role
       )
-    `)
+    `,
+    )
     .eq("ngo_id", ngoId)
     .order("created_at", { ascending: true });
 
@@ -66,7 +68,8 @@ export async function listNgoInvitations(ngoId: string) {
 
   const { data: invitations, error } = await admin
     .from("ngo_invitations")
-    .select(`
+    .select(
+      `
       id,
       email,
       role,
@@ -78,7 +81,8 @@ export async function listNgoInvitations(ngoId: string) {
       profiles:invited_by (
         full_name
       )
-    `)
+    `,
+    )
     .eq("ngo_id", ngoId)
     .order("created_at", { ascending: false });
 
@@ -118,7 +122,9 @@ export async function createNgoInvitation(
 
   // 1. Check if user with this email is already a member of this NGO
   const { data: existingUsers } = await admin.auth.admin.listUsers();
-  const existingUser = existingUsers?.users?.find((u) => u.email?.toLowerCase() === email);
+  const existingUser = existingUsers?.users?.find(
+    (u) => u.email?.toLowerCase() === email,
+  );
 
   if (existingUser) {
     const { data: existingMember } = await admin
@@ -129,7 +135,9 @@ export async function createNgoInvitation(
       .maybeSingle();
 
     if (existingMember) {
-      throw new ValidationError("This user is already an active member of your organization.");
+      throw new ValidationError(
+        "This user is already an active member of your organization.",
+      );
     }
   }
 
@@ -174,12 +182,24 @@ export async function createNgoInvitation(
     .single();
 
   if (insertError || !invite) {
-    throw new AppError("DATABASE_ERROR", insertError?.message || "Failed to create invitation record.", 500);
+    throw new AppError(
+      "DATABASE_ERROR",
+      insertError?.message || "Failed to create invitation record.",
+      500,
+    );
   }
 
   // 4. Resolve NGO details & inviter profile for the email
-  const { data: ngo } = await admin.from("ngos").select("name").eq("id", inviterNgoId).single();
-  const { data: inviterProfile } = await admin.from("profiles").select("full_name").eq("id", inviterUserId).single();
+  const { data: ngo } = await admin
+    .from("ngos")
+    .select("name")
+    .eq("id", inviterNgoId)
+    .single();
+  const { data: inviterProfile } = await admin
+    .from("profiles")
+    .select("full_name")
+    .eq("id", inviterUserId)
+    .single();
 
   const inviterName = inviterProfile?.full_name || "An NGO Administrator";
   const ngoName = ngo?.name || "the NGO";
@@ -205,10 +225,7 @@ export async function createNgoInvitation(
 /**
  * Cancel a pending invitation.
  */
-export async function cancelNgoInvitation(
-  inviterNgoId: string,
-  invitationId: string,
-) {
+export async function cancelNgoInvitation(inviterNgoId: string, invitationId: string) {
   const admin = createAdminClient();
 
   const { data: invite } = await admin
@@ -275,8 +292,16 @@ export async function resendNgoInvitation(
     throw new AppError("DATABASE_ERROR", updateError.message, 500);
   }
 
-  const { data: ngo } = await admin.from("ngos").select("name").eq("id", inviterNgoId).single();
-  const { data: inviterProfile } = await admin.from("profiles").select("full_name").eq("id", inviterUserId).single();
+  const { data: ngo } = await admin
+    .from("ngos")
+    .select("name")
+    .eq("id", inviterNgoId)
+    .single();
+  const { data: inviterProfile } = await admin
+    .from("profiles")
+    .select("full_name")
+    .eq("id", inviterUserId)
+    .single();
 
   await sendNgoInvitationEmail({
     toEmail: invite.email,
@@ -296,7 +321,8 @@ export async function getInvitationByToken(token: string) {
 
   const { data: invite, error } = await admin
     .from("ngo_invitations")
-    .select(`
+    .select(
+      `
       id,
       email,
       role,
@@ -307,7 +333,8 @@ export async function getInvitationByToken(token: string) {
         name,
         description
       )
-    `)
+    `,
+    )
     .eq("token", token)
     .maybeSingle();
 
@@ -316,7 +343,8 @@ export async function getInvitationByToken(token: string) {
   }
 
   const ngo = Array.isArray(invite.ngos) ? invite.ngos[0] : invite.ngos;
-  const isExpired = new Date(invite.expires_at) <= new Date() || invite.status === "EXPIRED";
+  const isExpired =
+    new Date(invite.expires_at) <= new Date() || invite.status === "EXPIRED";
 
   const { data: usersData } = await admin.auth.admin.listUsers();
   const userExists = Boolean(
@@ -406,7 +434,9 @@ export async function registerAndAcceptInvitation(
   }
 
   if (invite.status !== "PENDING") {
-    throw new ValidationError(`This invitation is no longer active (status: ${invite.status}).`);
+    throw new ValidationError(
+      `This invitation is no longer active (status: ${invite.status}).`,
+    );
   }
 
   if (new Date(invite.expires_at) <= new Date()) {
@@ -426,9 +456,15 @@ export async function registerAndAcceptInvitation(
 
     if (userError || !userData.user) {
       if (userError?.message?.toLowerCase().includes("already registered")) {
-        throw new ValidationError("An account with this email already exists. Please log in to accept.");
+        throw new ValidationError(
+          "An account with this email already exists. Please log in to accept.",
+        );
       }
-      throw new AppError("AUTH_ERROR", userError?.message || "Failed to create account.", 500);
+      throw new AppError(
+        "AUTH_ERROR",
+        userError?.message || "Failed to create account.",
+        500,
+      );
     }
 
     createdUserId = userData.user.id;
@@ -439,10 +475,13 @@ export async function registerAndAcceptInvitation(
       role: "NGO",
     });
 
-    const { data: result, error: acceptError } = await admin.rpc("accept_ngo_invitation", {
-      p_token: token,
-      p_user_id: createdUserId,
-    });
+    const { data: result, error: acceptError } = await admin.rpc(
+      "accept_ngo_invitation",
+      {
+        p_token: token,
+        p_user_id: createdUserId,
+      },
+    );
 
     if (acceptError) {
       throw new AppError("DATABASE_ERROR", acceptError.message, 500);

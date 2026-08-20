@@ -1,11 +1,7 @@
 ﻿"use client";
 
 import React from "react";
-import {
-  IconX,
-  IconUserPlus,
-  IconAlertCircle,
-} from "@tabler/icons-react";
+import { IconX, IconUserPlus, IconAlertCircle } from "@tabler/icons-react";
 import type { BeneficiaryRow } from "@/features/beneficiaries/services/beneficiary.service";
 import { useRegisterBeneficiary } from "@/features/beneficiaries/hooks/useRegisterBeneficiary";
 import { BeneficiaryRegistrationForm } from "./BeneficiaryRegistrationForm";
@@ -42,8 +38,13 @@ export function RegisterBeneficiaryModal({
               <IconUserPlus size={20} aria-hidden />
             </div>
             <div>
-              <h2 id="register-beneficiary-title" className="font-heading text-lg font-bold text-foreground">
-                {state.potentialMatches ? "Review Potential Duplicate" : "Register Beneficiary"}
+              <h2
+                id="register-beneficiary-title"
+                className="font-heading text-lg font-bold text-foreground"
+              >
+                {state.potentialMatches
+                  ? "Review Potential Duplicate"
+                  : "Register Beneficiary"}
               </h2>
               <p className="text-xs text-muted-foreground">
                 {state.potentialMatches

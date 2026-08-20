@@ -1,10 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
-import {
-  AppError,
-  ForbiddenError,
-  ValidationError,
-} from "@/lib/services/errors";
+import { AppError, ForbiddenError, ValidationError } from "@/lib/services/errors";
 import type { Database } from "@/lib/database.types";
 
 export interface RegisterNgoInput {
@@ -62,7 +58,9 @@ export function validateProofFile(file: FileUploadPayload | null | undefined): v
   }
 
   if (file.size > MAX_FILE_SIZE) {
-    throw new ValidationError("File size exceeds the 5 MB limit. Please upload a smaller file.");
+    throw new ValidationError(
+      "File size exceeds the 5 MB limit. Please upload a smaller file.",
+    );
   }
 }
 
@@ -101,7 +99,9 @@ export async function registerNgo(
 
       if (userError) {
         if (userError.message.toLowerCase().includes("already registered")) {
-          throw new ValidationError("An account with this email address already exists. Please log in first.");
+          throw new ValidationError(
+            "An account with this email address already exists. Please log in first.",
+          );
         }
         throw new ValidationError(userError.message);
       }
@@ -126,7 +126,9 @@ export async function registerNgo(
         .maybeSingle();
 
       if (existingMembership) {
-        throw new ValidationError("You already belong to an NGO and cannot register a second organization.");
+        throw new ValidationError(
+          "You already belong to an NGO and cannot register a second organization.",
+        );
       }
     }
 
@@ -142,29 +144,45 @@ export async function registerNgo(
       });
 
     if (uploadError) {
-      throw new AppError("STORAGE_ERROR", `Failed to upload proof document: ${uploadError.message}`, 500);
+      throw new AppError(
+        "STORAGE_ERROR",
+        `Failed to upload proof document: ${uploadError.message}`,
+        500,
+      );
     }
 
     let fullAddress = input.address?.trim() || "";
-    const extraParts = [input.city, input.state, input.country].filter(Boolean).map((s) => s?.trim());
+    const extraParts = [input.city, input.state, input.country]
+      .filter(Boolean)
+      .map((s) => s?.trim());
     if (extraParts.length > 0 && !fullAddress.includes(extraParts[0]!)) {
-      fullAddress = fullAddress ? `${fullAddress}, ${extraParts.join(", ")}` : extraParts.join(", ");
+      fullAddress = fullAddress
+        ? `${fullAddress}, ${extraParts.join(", ")}`
+        : extraParts.join(", ");
     }
 
-    const { data: ngo, error: ngoError } = await admin.from("ngos").insert({
-      name: input.name.trim(),
-      description: input.description?.trim() || null,
-      email: input.contactEmail?.trim() || null,
-      phone: input.contactPhone?.trim() || null,
-      address: fullAddress || null,
-      latitude: input.latitude ?? null,
-      longitude: input.longitude ?? null,
-      verification_status: "PENDING",
-      verification_proof_path: uploadedFilePath,
-    }).select().single();
+    const { data: ngo, error: ngoError } = await admin
+      .from("ngos")
+      .insert({
+        name: input.name.trim(),
+        description: input.description?.trim() || null,
+        email: input.contactEmail?.trim() || null,
+        phone: input.contactPhone?.trim() || null,
+        address: fullAddress || null,
+        latitude: input.latitude ?? null,
+        longitude: input.longitude ?? null,
+        verification_status: "PENDING",
+        verification_proof_path: uploadedFilePath,
+      })
+      .select()
+      .single();
 
     if (ngoError || !ngo) {
-      throw new AppError("DATABASE_ERROR", ngoError?.message || "Failed to create NGO record.", 500);
+      throw new AppError(
+        "DATABASE_ERROR",
+        ngoError?.message || "Failed to create NGO record.",
+        500,
+      );
     }
 
     const { error: memberError } = await admin.from("ngo_members").insert({
@@ -174,7 +192,11 @@ export async function registerNgo(
     });
 
     if (memberError) {
-      throw new AppError("DATABASE_ERROR", `Failed to assign NGO admin: ${memberError.message}`, 500);
+      throw new AppError(
+        "DATABASE_ERROR",
+        `Failed to assign NGO admin: ${memberError.message}`,
+        500,
+      );
     }
 
     return {
@@ -241,7 +263,11 @@ export async function resubmitNgo(
       });
 
     if (uploadErr) {
-      throw new AppError("STORAGE_ERROR", `Failed to upload proof document: ${uploadErr.message}`, 500);
+      throw new AppError(
+        "STORAGE_ERROR",
+        `Failed to upload proof document: ${uploadErr.message}`,
+        500,
+      );
     }
   }
 
@@ -260,7 +286,10 @@ export async function resubmitNgo(
 
   if (error) {
     if (uploadedFilePath) {
-      await admin.storage.from("ngo-verification-proofs").remove([uploadedFilePath]).catch(() => {});
+      await admin.storage
+        .from("ngo-verification-proofs")
+        .remove([uploadedFilePath])
+        .catch(() => {});
     }
     throw new AppError("DATABASE_ERROR", error.message, 500);
   }
@@ -297,9 +326,15 @@ export async function updatePendingNgoDetails(
     throw new ForbiddenError("Only an NGO Admin can update organization details.");
   }
 
-  const { data: ngo } = await admin.from("ngos").select("verification_status").eq("id", ngoId).single();
+  const { data: ngo } = await admin
+    .from("ngos")
+    .select("verification_status")
+    .eq("id", ngoId)
+    .single();
   if (!ngo || ngo.verification_status !== "PENDING") {
-    throw new ValidationError("Only pending NGOs can edit basic details without a full resubmission.");
+    throw new ValidationError(
+      "Only pending NGOs can edit basic details without a full resubmission.",
+    );
   }
 
   const { data: updated, error } = await admin

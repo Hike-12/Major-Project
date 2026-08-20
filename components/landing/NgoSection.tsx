@@ -1,9 +1,5 @@
 import Image from "next/image";
-import {
-  IconClipboardList,
-  IconUsersGroup,
-  IconArrowRight,
-} from "@tabler/icons-react";
+import { IconClipboardList, IconUsersGroup, IconArrowRight } from "@tabler/icons-react";
 
 export function NgoSection(): React.JSX.Element {
   return (
@@ -21,7 +17,9 @@ export function NgoSection(): React.JSX.Element {
                 Built for how ground teams actually operate.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                NGO work is intense and fast-paced. Our platform gives your team simple, rock-solid tools to coordinate volunteers, manage supplies, and share surplus.
+                NGO work is intense and fast-paced. Our platform gives your team simple,
+                rock-solid tools to coordinate volunteers, manage supplies, and share
+                surplus.
               </p>
             </div>
 
@@ -64,7 +62,6 @@ export function NgoSection(): React.JSX.Element {
           {/* Right: Clean Photographic Composition */}
           <div className="relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px]">
-              
               {/* Background accent layer */}
               <div className="absolute -inset-4 rounded-md bg-muted/40 sm:-inset-6 -z-10" />
 
@@ -78,7 +75,6 @@ export function NgoSection(): React.JSX.Element {
                   sizes="(max-width: 1024px) 100vw, 500px"
                 />
               </div>
-
             </div>
           </div>
         </div>

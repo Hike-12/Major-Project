@@ -10,7 +10,10 @@ import {
   IconCalendar,
   IconMapPin,
 } from "@tabler/icons-react";
-import type { BeneficiaryRow, DuplicateMatch } from "@/features/beneficiaries/services/beneficiary.service";
+import type {
+  BeneficiaryRow,
+  DuplicateMatch,
+} from "@/features/beneficiaries/services/beneficiary.service";
 
 interface DuplicateWarningPanelProps {
   potentialMatches: DuplicateMatch[];
@@ -34,7 +37,10 @@ export function DuplicateWarningPanel({
   return (
     <div className="flex flex-col gap-5">
       <div className="rounded-md border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-900 dark:text-amber-300 flex items-start gap-3">
-        <IconUserExclamation size={22} className="shrink-0 text-amber-600 dark:text-amber-400 mt-0.5" />
+        <IconUserExclamation
+          size={22}
+          className="shrink-0 text-amber-600 dark:text-amber-400 mt-0.5"
+        />
         <div>
           <span className="font-heading font-bold text-sm block mb-1">
             Potential Duplicate Detected ({potentialMatches.length})

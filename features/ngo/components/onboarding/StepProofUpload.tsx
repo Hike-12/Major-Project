@@ -25,7 +25,8 @@ export function StepProofUpload({
           Legal Verification Proof
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Upload an official registration certificate, 80G/12A certificate, or government recognition document.
+          Upload an official registration certificate, 80G/12A certificate, or government
+          recognition document.
         </p>
       </div>
 
@@ -97,7 +98,8 @@ export function StepProofUpload({
 
       <div className="rounded-md border border-border/80 bg-muted/20 p-3.5 text-xs text-muted-foreground">
         <strong className="text-foreground block mb-1">Privacy Notice:</strong>
-        Uploaded verification documents are stored securely in encrypted private buckets and are only accessible by platform administrators during the review process.
+        Uploaded verification documents are stored securely in encrypted private buckets
+        and are only accessible by platform administrators during the review process.
       </div>
     </div>
   );

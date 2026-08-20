@@ -50,6 +50,7 @@ The frontend is constructed using Next.js App Router with React 19 Server and Cl
 ```
 
 ### 2.1 Server vs Client Boundary Rules
+
 1. **Never Mark Page Roots as Client Components:** Keep `page.tsx` and `layout.tsx` as Server Components.
 2. **Push Interactivity to Leaf Nodes:** Encapsulate forms, dialogs, and interactive buttons in dedicated client sub-components.
 3. **Props Serialization:** Ensure props passed across the server-client boundary are plain, JSON-serializable primitives or interfaces.
@@ -79,6 +80,7 @@ All external client-server interactions flow through standard RESTful route hand
 ```
 
 ### 3.1 Standard API Handler Boilerplate
+
 ```typescript
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthContext } from "@/lib/auth/session";
@@ -90,7 +92,10 @@ export async function POST(req: NextRequest) {
   try {
     const auth = await getAuthContext();
     if (!auth?.user) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { success: false, error: "Unauthorized" },
+        { status: 401 },
+      );
     }
 
     const json = await req.json();
@@ -152,6 +157,7 @@ flowchart TD
 ```
 
 ### 5.1 Relational Schema Standards
+
 1. **UUID Primary Keys:** All tables use `id UUID PRIMARY KEY DEFAULT gen_random_uuid()`.
 2. **Tenant Foreign Key:** Multi-tenant tables include `tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE`.
 3. **Timestamps:** Mandatory `created_at` and `updated_at` columns (`TIMESTAMPTZ DEFAULT now()`).
@@ -356,11 +362,11 @@ src/features/<feature-name>/
 
 ## 19. Server Action vs API Route Handler Decision Framework
 
-| Requirement | Preferred Architecture | Rationale |
-| :--- | :--- | :--- |
-| Standard CRUD REST API | API Route Handlers (`app/api/*`) | Strict typing, caching, testability |
-| Form Submissions & Mutations | API Route Handlers (`app/api/*`) | TanStack Query cache invalidation |
-| Server-Side Data Fetching | Server Components (`page.tsx`) | Zero client bundle overhead |
+| Requirement                  | Preferred Architecture           | Rationale                           |
+| :--------------------------- | :------------------------------- | :---------------------------------- |
+| Standard CRUD REST API       | API Route Handlers (`app/api/*`) | Strict typing, caching, testability |
+| Form Submissions & Mutations | API Route Handlers (`app/api/*`) | TanStack Query cache invalidation   |
+| Server-Side Data Fetching    | Server Components (`page.tsx`)   | Zero client bundle overhead         |
 
 ---
 
@@ -415,7 +421,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -456,12 +462,12 @@ jobs:
 
 ## 30. Security Boundary & Authentication Isolation Matrix
 
-| Layer | Security Guard | Failure Response |
-| :--- | :--- | :--- |
-| **Edge Middleware** | Session token & role check | Redirect `/login` or `/forbidden` |
-| **API Route Handler** | Zod schema parse & session verify | HTTP 400 or HTTP 401 JSON |
-| **Domain Service** | Role & tenant invariant validation | Typed `ForbiddenError` |
-| **PostgreSQL DB** | Row-Level Security (`auth_tenant_id`)| Empty result set (0 rows) |
+| Layer                 | Security Guard                        | Failure Response                  |
+| :-------------------- | :------------------------------------ | :-------------------------------- |
+| **Edge Middleware**   | Session token & role check            | Redirect `/login` or `/forbidden` |
+| **API Route Handler** | Zod schema parse & session verify     | HTTP 400 or HTTP 401 JSON         |
+| **Domain Service**    | Role & tenant invariant validation    | Typed `ForbiddenError`            |
+| **PostgreSQL DB**     | Row-Level Security (`auth_tenant_id`) | Empty result set (0 rows)         |
 
 ---
 
@@ -477,25 +483,26 @@ jobs:
 
 ## 32. Summary Matrix of Architectural Invariants
 
-| Architectural Layer | Strict Invariant | Enforcing Mechanism |
-| :--- | :--- | :--- |
-| **Presentation** | Max 6px radius, 5 states | Tailwind configuration & review |
-| **API Gateway** | Zod input validation | Route handler middleware |
-| **Domain Service** | Pure business logic | TypeScript service classes |
-| **Database** | Multi-tenant isolation | PostgreSQL Row-Level Security |
+| Architectural Layer | Strict Invariant         | Enforcing Mechanism             |
+| :------------------ | :----------------------- | :------------------------------ |
+| **Presentation**    | Max 6px radius, 5 states | Tailwind configuration & review |
+| **API Gateway**     | Zod input validation     | Route handler middleware        |
+| **Domain Service**  | Pure business logic      | TypeScript service classes      |
+| **Database**        | Multi-tenant isolation   | PostgreSQL Row-Level Security   |
 
 ---
 
 ## 33. Architectural Decision Records (ADR) Summary
 
-| Decision ID | Architecture Topic | Adopted Standard |
-| :--- | :--- | :--- |
-| **ADR-001** | Database Engine | PostgreSQL with Row-Level Security |
-| **ADR-002** | Frontend Framework | Next.js App Router with React 19 |
-| **ADR-003** | Styling System | Tailwind CSS v4 with Design Tokens |
-| **ADR-004** | State Management | TanStack Query + URL Search Params |
-| **ADR-005** | Iconography | Tabler Icons exclusively |
-| **ADR-006** | File Uploads | Private Storage with Signed URLs |
+| Decision ID | Architecture Topic | Adopted Standard                   |
+| :---------- | :----------------- | :--------------------------------- |
+| **ADR-001** | Database Engine    | PostgreSQL with Row-Level Security |
+| **ADR-002** | Frontend Framework | Next.js App Router with React 19   |
+| **ADR-003** | Styling System     | Tailwind CSS v4 with Design Tokens |
+| **ADR-004** | State Management   | TanStack Query + URL Search Params |
+| **ADR-005** | Iconography        | Tabler Icons exclusively           |
+| **ADR-006** | File Uploads       | Private Storage with Signed URLs   |
 
 ---
-*End of `ARCHITECTURE.md` — Authoritative System Architecture Specification.*
+
+_End of `ARCHITECTURE.md` — Authoritative System Architecture Specification._

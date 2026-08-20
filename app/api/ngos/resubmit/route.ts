@@ -1,6 +1,10 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { resubmitNgo, type FileUploadPayload, type ResubmitNgoInput } from "@/lib/services/ngo.service";
+import {
+  resubmitNgo,
+  type FileUploadPayload,
+  type ResubmitNgoInput,
+} from "@/lib/services/ngo.service";
 import { requireNgoAdmin } from "@/lib/services/auth.service";
 import { ValidationError } from "@/lib/services/errors";
 

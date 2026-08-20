@@ -10,7 +10,11 @@ import {
 } from "@tabler/icons-react";
 
 interface Capability {
-  icon: React.ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
+  icon: React.ComponentType<{
+    size?: number;
+    className?: string;
+    "aria-hidden"?: boolean;
+  }>;
   title: string;
   description: string;
 }
@@ -86,7 +90,8 @@ export function PlatformCapabilities(): React.JSX.Element {
             Built for what ground teams actually need
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Every feature is designed around real grassroots relief operations, not corporate theory.
+            Every feature is designed around real grassroots relief operations, not
+            corporate theory.
           </p>
         </div>
 
@@ -101,17 +106,14 @@ export function PlatformCapabilities(): React.JSX.Element {
                 Unified Stakeholder Workspaces
               </h3>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                NGOs, volunteers, and beneficiaries get clear, role-specific
-                views. No messy communication channels or conflicting spreadsheets.
+                NGOs, volunteers, and beneficiaries get clear, role-specific views. No
+                messy communication channels or conflicting spreadsheets.
               </p>
             </div>
 
             <div className="flex flex-col gap-6 pt-2">
               {coordinationCapabilities.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="flex items-start gap-5"
-                >
+                <div key={cap.title} className="flex items-start gap-5">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary">
                     <cap.icon size={22} aria-hidden />
                   </div>
@@ -146,7 +148,8 @@ export function PlatformCapabilities(): React.JSX.Element {
               Resource Logistics &amp; Inventory
             </h3>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              From single food parcels to bulk community donations, manage inventory transparently and share surplus with nearby partner groups.
+              From single food parcels to bulk community donations, manage inventory
+              transparently and share surplus with nearby partner groups.
             </p>
           </div>
 
@@ -182,17 +185,15 @@ export function PlatformCapabilities(): React.JSX.Element {
               Decision Support &amp; Local Mapping
             </h3>
             <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Smart suggestions calculate urgency and travel distance, while keeping coordinators firmly in the driver&apos;s seat.
+              Smart suggestions calculate urgency and travel distance, while keeping
+              coordinators firmly in the driver&apos;s seat.
             </p>
           </div>
 
           {/* Icon-led list: two items side by side on desktop */}
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {smartCapabilities.map((cap) => (
-              <div
-                key={cap.title}
-                className="flex gap-5 rounded-md bg-muted/50 p-6"
-              >
+              <div key={cap.title} className="flex gap-5 rounded-md bg-muted/50 p-6">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <cap.icon size={24} aria-hidden />
                 </div>
@@ -229,7 +230,12 @@ function StakeholderNodes() {
         fill="none"
         aria-hidden="true"
       >
-        <g stroke="var(--color-border)" strokeWidth="1.5" strokeDasharray="6 6" className="opacity-60">
+        <g
+          stroke="var(--color-border)"
+          strokeWidth="1.5"
+          strokeDasharray="6 6"
+          className="opacity-60"
+        >
           <line x1="200" y1="80" x2="80" y2="240" />
           <line x1="200" y1="80" x2="320" y2="240" />
           <line x1="80" y1="240" x2="320" y2="240" />
@@ -249,7 +255,9 @@ function StakeholderNodes() {
         <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-muted-foreground transition-transform hover:scale-105">
           <IconUsersGroup size={28} />
         </div>
-        <span className="font-heading text-sm font-bold text-muted-foreground">Volunteer</span>
+        <span className="font-heading text-sm font-bold text-muted-foreground">
+          Volunteer
+        </span>
       </div>
 
       {/* Beneficiary Node */}
@@ -257,7 +265,9 @@ function StakeholderNodes() {
         <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-muted-foreground transition-transform hover:scale-105">
           <IconHeartHandshake size={28} />
         </div>
-        <span className="font-heading text-sm font-bold text-muted-foreground">Beneficiary</span>
+        <span className="font-heading text-sm font-bold text-muted-foreground">
+          Beneficiary
+        </span>
       </div>
     </div>
   );

@@ -11,7 +11,10 @@ import {
 import { toast } from "@/lib/toast";
 import type { ToastItem, ToastType } from "@/lib/toast";
 
-const icons: Record<ToastType, React.ComponentType<{ size?: number; className?: string }>> = {
+const icons: Record<
+  ToastType,
+  React.ComponentType<{ size?: number; className?: string }>
+> = {
   success: IconCheck,
   error: IconAlertCircle,
   info: IconInfoCircle,

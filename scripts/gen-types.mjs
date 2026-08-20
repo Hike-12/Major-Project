@@ -7,21 +7,21 @@
 // Database type shape that @supabase/supabase-js expects.
 //
 // Usage: node scripts/gen-types.mjs [--db-url <connection string>]
-import pg from 'pg';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
+import pg from "pg";
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const root = resolve(__dirname, '..');
+const root = resolve(__dirname, "..");
 
 function loadEnv() {
   try {
-    const raw = readFileSync(resolve(root, '.env'), 'utf8');
+    const raw = readFileSync(resolve(root, ".env"), "utf8");
     const env = {};
     for (const line of raw.split(/\r?\n/)) {
       const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+      if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
     }
     return env;
   } catch {
@@ -30,23 +30,26 @@ function loadEnv() {
 }
 
 const env = loadEnv();
-const dbUrlArg = process.argv.find((a) => a.startsWith('--db-url='));
+const dbUrlArg = process.argv.find((a) => a.startsWith("--db-url="));
 const dbUrl =
-  (dbUrlArg && dbUrlArg.slice('--db-url='.length)) ||
+  (dbUrlArg && dbUrlArg.slice("--db-url=".length)) ||
   env.DATABASE_URL ||
   env.SUPABASE_DB_URL;
 
 if (!dbUrl) {
-  console.error('No DATABASE_URL found. Set DATABASE_URL in .env or pass --db-url=...');
+  console.error("No DATABASE_URL found. Set DATABASE_URL in .env or pass --db-url=...");
   process.exit(1);
 }
 
-const projectRef = env.NEXT_PUBLIC_SUPABASE_URL?.match(/https:\/\/([^.]+)/)?.[1] || '';
+const projectRef = env.NEXT_PUBLIC_SUPABASE_URL?.match(/https:\/\/([^.]+)/)?.[1] || "";
 let connectionString = dbUrl;
-if (dbUrl.includes('.supabase.co')) {
-  const pwd = dbUrl.match(/:([^@:]+)@/)?.[1] || '';
+if (dbUrl.includes(".supabase.co")) {
+  const pwd = dbUrl.match(/:([^@:]+)@/)?.[1] || "";
   connectionString = `postgresql://postgres.${projectRef}:${encodeURIComponent(pwd)}@aws-0-ap-south-1.pooler.supabase.com:5432/postgres`;
-} else if (dbUrl.includes('.pooler.supabase.com') && !dbUrl.includes(`postgres.${projectRef}`)) {
+} else if (
+  dbUrl.includes(".pooler.supabase.com") &&
+  !dbUrl.includes(`postgres.${projectRef}`)
+) {
   connectionString = dbUrl.replace(/\/\/postgres:/, `//postgres.${projectRef}:`);
 }
 
@@ -55,33 +58,33 @@ const pool = new pg.Pool({ connectionString, max: 2 });
 let enums = {};
 
 const PG_TO_TS = {
-  uuid: 'string',
-  text: 'string',
-  varchar: 'string',
-  bpchar: 'string',
-  name: 'string',
-  timestamptz: 'string',
-  timestamp: 'string',
-  date: 'string',
-  time: 'string',
-  timetz: 'string',
-  float8: 'number',
-  float4: 'number',
-  int8: 'number',
-  int4: 'number',
-  int2: 'number',
-  numeric: 'number',
-  bool: 'boolean',
-  jsonb: 'Json',
-  json: 'Json',
+  uuid: "string",
+  text: "string",
+  varchar: "string",
+  bpchar: "string",
+  name: "string",
+  timestamptz: "string",
+  timestamp: "string",
+  date: "string",
+  time: "string",
+  timetz: "string",
+  float8: "number",
+  float4: "number",
+  int8: "number",
+  int4: "number",
+  int2: "number",
+  numeric: "number",
+  bool: "boolean",
+  jsonb: "Json",
+  json: "Json",
 };
 
 function tsType(pgType, enumName) {
   if (enumName) return `Database["public"]["Enums"]["${enumName}"]`;
-  return PG_TO_TS[pgType] ?? 'unknown';
+  return PG_TO_TS[pgType] ?? "unknown";
 }
 
-const SCHEMA = 'public';
+const SCHEMA = "public";
 
 async function main() {
   // Tables and columns
@@ -91,7 +94,7 @@ async function main() {
        join pg_namespace n on n.oid = c.relnamespace
       where n.nspname = $1 and c.relkind = 'r' and not c.relispartition
       order by c.relname`,
-    [SCHEMA]
+    [SCHEMA],
   );
   const tables = tablesRes.rows.map((r) => r.table_name);
 
@@ -112,7 +115,7 @@ async function main() {
      left join pg_attrdef ad on ad.adrelid = a.attrelid and ad.adnum = a.attnum
     where n.nspname = $1 and c.relkind = 'r' and a.attnum > 0 and not a.attisdropped
     order by c.relname, a.attnum`,
-    [SCHEMA]
+    [SCHEMA],
   );
   const columnsByTable = {};
   for (const c of colsRes.rows) {
@@ -122,7 +125,7 @@ async function main() {
     const cols = columnsByTable[tableName];
     if (!cols) return null;
     return cols.map((c) => {
-      const nullable = c.not_null ? '' : ' | null';
+      const nullable = c.not_null ? "" : " | null";
       return `${c.column_name}: ${tsType(c.pg_type, c.enum_type)}${nullable}`;
     });
   };
@@ -137,17 +140,19 @@ async function main() {
       where n.nspname = $1 and t.typtype = 'e'
       group by t.typname
       order by t.typname`,
-    [SCHEMA]
+    [SCHEMA],
   );
   const normalizeLabels = (v) => {
     if (Array.isArray(v)) return v;
-    if (typeof v === 'string') {
+    if (typeof v === "string") {
       const m = v.match(/^\{(.*)\}$/);
-      return m ? m[1].split(',').filter(Boolean) : [];
+      return m ? m[1].split(",").filter(Boolean) : [];
     }
     return [];
   };
-  enums = Object.fromEntries(enumRes.rows.map((r) => [r.enum_name, normalizeLabels(r.labels)]));
+  enums = Object.fromEntries(
+    enumRes.rows.map((r) => [r.enum_name, normalizeLabels(r.labels)]),
+  );
 
   // Foreign keys
   const fkRes = await pool.query(
@@ -170,7 +175,7 @@ async function main() {
      join pg_attribute att2 on att2.attrelid = con.confrelid and att2.attnum = f.attnum
     where con.contype = 'f' and n.nspname = $1 and n2.nspname = $1
     order by con.conname, k.ord`,
-    [SCHEMA]
+    [SCHEMA],
   );
   const fksByTable = {};
   for (const f of fkRes.rows) {
@@ -191,20 +196,24 @@ async function main() {
       where n.nspname = $1 and p.prokind = 'f' and p.proname not in
             ('handle_new_user', 'set_updated_at', 'prevent_role_escalation', 'prevent_verification_self_service')
       order by p.proname`,
-    [SCHEMA]
+    [SCHEMA],
   );
 
   const fmt = (v) => JSON.stringify(v);
 
   const lines = [];
-  lines.push('// Generated by scripts/gen-types.mjs from the live Supabase schema.');
-  lines.push('// This is the single source of truth for database types consumed by the app.');
-  lines.push('// Do not edit by hand — regenerate after schema changes.');
-  lines.push('/* eslint-disable @typescript-eslint/no-empty-object-type */');
-  lines.push('');
-  lines.push('export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];');
-  lines.push('');
-  lines.push('export type Database = {');
+  lines.push("// Generated by scripts/gen-types.mjs from the live Supabase schema.");
+  lines.push(
+    "// This is the single source of truth for database types consumed by the app.",
+  );
+  lines.push("// Do not edit by hand — regenerate after schema changes.");
+  lines.push("/* eslint-disable @typescript-eslint/no-empty-object-type */");
+  lines.push("");
+  lines.push(
+    "export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];",
+  );
+  lines.push("");
+  lines.push("export type Database = {");
   lines.push(`  public: {`);
 
   // Tables
@@ -216,27 +225,28 @@ async function main() {
       `select a.attname
          from pg_index i
          join pg_attribute a on a.attrelid = i.indrelid and a.attnum = any(i.indkey)
-        where i.indrelid = '${SCHEMA}.${table}'::regclass and i.indisprimary`
+        where i.indrelid = '${SCHEMA}.${table}'::regclass and i.indisprimary`,
     );
     pkRes.rows.forEach((r) => pks.add(r.attname));
 
     const rowProps = cols.map((c) => {
-      const nullable = c.not_null ? '' : ' | null';
+      const nullable = c.not_null ? "" : " | null";
       return `          ${c.column_name}: ${tsType(c.pg_type, c.enum_type)}${nullable};`;
     });
     const insertProps = cols.map((c) => {
       const required = c.not_null && !c.default_expr;
-      const nullable = c.not_null ? '' : ' | null';
-      return `          ${c.column_name}${required ? '' : '?'}: ${tsType(c.pg_type, c.enum_type)}${nullable};`;
+      const nullable = c.not_null ? "" : " | null";
+      return `          ${c.column_name}${required ? "" : "?"}: ${tsType(c.pg_type, c.enum_type)}${nullable};`;
     });
     const updateProps = cols.map((c) => {
-      const nullable = c.not_null ? '' : ' | null';
+      const nullable = c.not_null ? "" : " | null";
       return `          ${c.column_name}?: ${tsType(c.pg_type, c.enum_type)}${nullable};`;
     });
 
     const fks = fksByTable[table] ?? [];
     const relationships = fks.map((f) => {
-      const isOneToOne = pks.has(f.column_name) && f.upd_type === 'c' && f.del_type === 'c';
+      const isOneToOne =
+        pks.has(f.column_name) && f.upd_type === "c" && f.del_type === "c";
       return {
         foreignKeyName: f.fk_name,
         columns: [f.column_name],
@@ -268,7 +278,7 @@ async function main() {
   lines.push(`    Functions: {`);
   for (const fn of fnRes.rows) {
     const args = fn.args
-      .split(',')
+      .split(",")
       .filter(Boolean)
       .map((s) => s.trim());
     const argLines = [];
@@ -277,12 +287,12 @@ async function main() {
       if (!m) continue;
       const [name, rest] = [m[1], m[2]];
       const hasDefault = /DEFAULT/i.test(rest);
-      const typeText = rest.replace(/\s+DEFAULT\s+.*$/i, '').replace(/^"|"$/g, '');
-      argLines.push(`${name}${hasDefault ? '?' : ''}: ${pgArgType(typeText)}`);
+      const typeText = rest.replace(/\s+DEFAULT\s+.*$/i, "").replace(/^"|"$/g, "");
+      argLines.push(`${name}${hasDefault ? "?" : ""}: ${pgArgType(typeText)}`);
     }
     let returns;
-    if (fn.return_typtype === 'c' && rowShapeOf(fn.return_type_name)) {
-      returns = `{ ${rowShapeOf(fn.return_type_name).join('; ')} }`;
+    if (fn.return_typtype === "c" && rowShapeOf(fn.return_type_name)) {
+      returns = `{ ${rowShapeOf(fn.return_type_name).join("; ")} }`;
     } else if (fn.returns_set) {
       returns = `Array<${tsType(fn.return_type_name, enums[fn.return_type_name])}>`;
     } else {
@@ -291,7 +301,7 @@ async function main() {
         : tsType(fn.return_type_name);
     }
     lines.push(`      ${fn.fn_name}: {`);
-    lines.push(`        Args: { ${argLines.join('; ')} }`);
+    lines.push(`        Args: { ${argLines.join("; ")} }`);
     lines.push(`        Returns: ${returns}`);
     lines.push(`      }`);
   }
@@ -300,30 +310,30 @@ async function main() {
   // Enums
   lines.push(`    Enums: {`);
   for (const [name, labels] of Object.entries(enums)) {
-    lines.push(`      ${name}: ${labels.map((l) => fmt(l)).join(' | ')}`);
+    lines.push(`      ${name}: ${labels.map((l) => fmt(l)).join(" | ")}`);
   }
   lines.push(`    }`);
 
   lines.push(`    CompositeTypes: {}`);
   lines.push(`  }`);
   lines.push(`};`);
-  lines.push('');
+  lines.push("");
 
-  const output = lines.join('\n');
-  writeFileSync(resolve(root, 'lib/database.types.ts'), output, 'utf8');
+  const output = lines.join("\n");
+  writeFileSync(resolve(root, "lib/database.types.ts"), output, "utf8");
   console.log(`Generated lib/database.types.ts (${output.length} bytes)`);
   await pool.end();
 }
 
 function pgArgType(t) {
-  const cleaned = t.replace(/"/g, '');
+  const cleaned = t.replace(/"/g, "");
   if (cleaned in enums) return cleaned;
-  if (cleaned === 'double precision') return 'number';
-  const base = cleaned.split(' ')[0];
-  return PG_TO_TS[base] ?? 'unknown';
+  if (cleaned === "double precision") return "number";
+  const base = cleaned.split(" ")[0];
+  return PG_TO_TS[base] ?? "unknown";
 }
 
 main().catch((e) => {
-  console.error('Failed to generate types:', e.message);
+  console.error("Failed to generate types:", e.message);
   process.exit(1);
 });

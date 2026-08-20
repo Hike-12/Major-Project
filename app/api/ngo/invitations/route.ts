@@ -17,11 +17,7 @@ export async function POST(request: NextRequest) {
       throw new ValidationError("A valid email address is required.");
     }
 
-    const invitation = await createNgoInvitation(
-      ctx.user.id,
-      ctx.ngo.ngo.id,
-      email,
-    );
+    const invitation = await createNgoInvitation(ctx.user.id, ctx.ngo.ngo.id, email);
 
     return ok(invitation, { status: 201 });
   } catch (error) {

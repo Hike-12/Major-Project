@@ -23,6 +23,7 @@ This platform is architected as an enterprise-grade, multi-tenant application de
 ```
 
 ### 1.1 Non-Negotiable Architectural Principles
+
 1. **Multi-Tenant Data Isolation:** Every database mutation and query must enforce tenant segregation via cryptographically verified session contexts.
 2. **Server-Side Enforcement:** Authorization, validation, and domain invariants must execute server-side; client UI checks exist strictly for user feedback.
 3. **Deterministic State Modeling:** Entities transition through strict state machines with audit trails and validation guards.
@@ -55,6 +56,7 @@ The platform enforces a strict separation between **Authenticated System Users**
 ```
 
 ### 2.1 The Non-User Entity Invariant
+
 Managed domain entities (such as recipients, community contacts, inventory items, or external partners) are domain data models. They must **never** be created inside authentication identity tables or provisioned with login credentials.
 
 ---
@@ -75,6 +77,7 @@ stateDiagram-v2
 ```
 
 ### 3.1 Verification State Enforcement Rules
+
 1. **DRAFT / PENDING:** Workspace members have restricted access and are routed exclusively to onboarding and status monitoring views.
 2. **VERIFIED:** Workspace members have full operational access to feature modules, data registries, and team workflows.
 3. **REJECTED:** Members are presented with structured rejection feedback and an interactive resubmission workflow.
@@ -263,12 +266,12 @@ export class ForbiddenError extends AppError {
 
 ## 13. Cross-Cutting Security & Authorization Matrix
 
-| Access Attempt | Expected Outcome | Enforcing Mechanism |
-| :--- | :--- | :--- |
-| Unauthenticated user to private API | HTTP 401 Unauthorized | API Middleware Guard |
-| Tenant A user reading Tenant B data | 0 rows returned | Database Row-Level Security |
-| Tenant Member attempting Admin action | HTTP 403 Forbidden | RBAC Service & DB Trigger |
-| Arbitrary role escalation | Transaction Rollback | Database Check Trigger |
+| Access Attempt                        | Expected Outcome      | Enforcing Mechanism         |
+| :------------------------------------ | :-------------------- | :-------------------------- |
+| Unauthenticated user to private API   | HTTP 401 Unauthorized | API Middleware Guard        |
+| Tenant A user reading Tenant B data   | 0 rows returned       | Database Row-Level Security |
+| Tenant Member attempting Admin action | HTTP 403 Forbidden    | RBAC Service & DB Trigger   |
+| Arbitrary role escalation             | Transaction Rollback  | Database Check Trigger      |
 
 ---
 
@@ -417,7 +420,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
+          cache: "npm"
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -449,19 +452,20 @@ jobs:
 
 ## 36. Comprehensive Quality Invariants & Operational SLA Checklist
 
-| Quality Dimension | Standard Requirement | Verification Method |
-| :--- | :--- | :--- |
-| **Type Safety** | 100% strict TypeScript, 0 `any` | `npm run typecheck` |
-| **Code Formatting** | Clean ESLint compliance | `npm run lint` |
-| **Build Stability** | Next.js production build succeeds | `npm run build` |
-| **Tenant Isolation** | 100% database RLS coverage | Automated test suites |
-| **Response Time** | `< 250ms` 95th percentile | Performance profiling |
+| Quality Dimension    | Standard Requirement              | Verification Method   |
+| :------------------- | :-------------------------------- | :-------------------- |
+| **Type Safety**      | 100% strict TypeScript, 0 `any`   | `npm run typecheck`   |
+| **Code Formatting**  | Clean ESLint compliance           | `npm run lint`        |
+| **Build Stability**  | Next.js production build succeeds | `npm run build`       |
+| **Tenant Isolation** | 100% database RLS coverage        | Automated test suites |
+| **Response Time**    | `< 250ms` 95th percentile         | Performance profiling |
 
 ---
 
 ## 37. Quality Assurance & Automated Testing Policy
 
 Quality gates are enforced automatically on all branches:
+
 1. **Static Typecheck:** Zero compiler errors allowed (`npm run typecheck`).
 2. **Linter Gate:** Zero ESLint warnings or errors allowed (`npm run lint`).
 3. **Production Build:** Clean compilation of all application routes (`npm run build`).
@@ -481,26 +485,27 @@ Quality gates are enforced automatically on all branches:
 
 ## 39. Summary Matrix of Non-Negotiable Operational Invariants
 
-| Invariant Area | Strict Rule | Violation Consequence |
-| :--- | :--- | :--- |
+| Invariant Area    | Strict Rule                         | Violation Consequence     |
+| :---------------- | :---------------------------------- | :------------------------ |
 | **Multi-Tenancy** | Isolation by session tenant context | Immediate security reject |
-| **Type System** | Zero compiler type weakening | CI build pipeline failure |
-| **UI Boundaries** | Max 6px radius, 5 states | Visual audit rejection |
-| **Service Layer** | Business logic in service classes | Code review rejection |
+| **Type System**   | Zero compiler type weakening        | CI build pipeline failure |
+| **UI Boundaries** | Max 6px radius, 5 states            | Visual audit rejection    |
+| **Service Layer** | Business logic in service classes   | Code review rejection     |
 
 ---
 
 ## 40. System Governance & Documentation Index
 
-| Canonical Document | Primary Governance Scope | Enforced File Path |
-| :--- | :--- | :--- |
-| **`PROJECT.md`** | System Overview & Governance | Root `PROJECT.md` |
-| **`ARCHITECTURE.md`** | Topologies, APIs, Service Design | Root `ARCHITECTURE.md` |
-| **`DESIGN.md`** | UI Tokens, Radius Lock, 5 States | Root `DESIGN.md` |
-| **`CODE_STYLE.md`** | TypeScript Strictness & File Rules | Root `CODE_STYLE.md` |
-| **`TESTING.md`** | Automated Verification & RLS Matrix | Root `TESTING.md` |
-| **`AGENTS.md`** | Autonomous Operating Instructions | Root `AGENTS.md` |
-| **`README.md`** | Developer Quickstart & Runbook | Root `README.md` |
+| Canonical Document    | Primary Governance Scope            | Enforced File Path     |
+| :-------------------- | :---------------------------------- | :--------------------- |
+| **`PROJECT.md`**      | System Overview & Governance        | Root `PROJECT.md`      |
+| **`ARCHITECTURE.md`** | Topologies, APIs, Service Design    | Root `ARCHITECTURE.md` |
+| **`DESIGN.md`**       | UI Tokens, Radius Lock, 5 States    | Root `DESIGN.md`       |
+| **`CODE_STYLE.md`**   | TypeScript Strictness & File Rules  | Root `CODE_STYLE.md`   |
+| **`TESTING.md`**      | Automated Verification & RLS Matrix | Root `TESTING.md`      |
+| **`AGENTS.md`**       | Autonomous Operating Instructions   | Root `AGENTS.md`       |
+| **`README.md`**       | Developer Quickstart & Runbook      | Root `README.md`       |
 
 ---
-*End of `PROJECT.md` — Authoritative Engineering Standards & System Governance Specification.*
+
+_End of `PROJECT.md` — Authoritative Engineering Standards & System Governance Specification._

@@ -18,9 +18,7 @@ export async function GET(request: NextRequest) {
     const search = searchParams.get("q") || undefined;
     const statusParam = searchParams.get("status");
     const status =
-      statusParam === "ACTIVE" || statusParam === "INACTIVE"
-        ? statusParam
-        : undefined;
+      statusParam === "ACTIVE" || statusParam === "INACTIVE" ? statusParam : undefined;
 
     const limitRaw = searchParams.get("limit");
     const offsetRaw = searchParams.get("offset");
@@ -62,19 +60,15 @@ export async function POST(request: NextRequest) {
       country: body.country || null,
       latitude: typeof body.latitude === "number" ? body.latitude : null,
       longitude: typeof body.longitude === "number" ? body.longitude : null,
-      householdSize:
-        typeof body.householdSize === "number" ? body.householdSize : 1,
+      householdSize: typeof body.householdSize === "number" ? body.householdSize : 1,
       notes: body.notes || null,
     };
 
     const overrideDuplicate = Boolean(body.overrideDuplicate);
 
-    const result = await createBeneficiary(
-      ctx.ngo.ngo.id,
-      ctx.user.id,
-      input,
-      { overrideDuplicate },
-    );
+    const result = await createBeneficiary(ctx.ngo.ngo.id, ctx.user.id, input, {
+      overrideDuplicate,
+    });
 
     const statusCode = result.duplicateDetected ? 200 : 201;
     return ok(result, { status: statusCode });

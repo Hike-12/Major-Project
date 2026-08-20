@@ -23,6 +23,7 @@ The platform is designed to deliver a dignified, high-clarity, and accessible us
 ```
 
 ### 1.1 Non-Negotiable Visual Rules
+
 - **Background Standard:** `#F8F8FF` (Ghost White) must be applied across all application root views and layout canvases.
 - **Card Surfaces:** `#FFFFFF` (`bg-card`) with a subtle border (`border-border`) must be used for containers, dialogs, and data cards.
 - **Maximum Border Radius Lock:** No UI element in the platform may exceed `rounded-md` (`0.375rem` / `6px`).
@@ -154,6 +155,7 @@ Every asynchronous view, form, or data container must explicitly render all 5 co
 ```
 
 ### 7.1 State 1: Loading State Implementation
+
 ```tsx
 export function TableSkeleton() {
   return (
@@ -167,14 +169,20 @@ export function TableSkeleton() {
 ```
 
 ### 7.2 State 2: Empty State Implementation
+
 ```tsx
 export function EmptyState({ onAction }: { onAction: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center p-12 text-center">
       <IconInbox className="h-12 w-12 text-muted-foreground" />
       <h3 className="mt-4 text-base font-semibold text-foreground">No records found</h3>
-      <p className="mt-1 text-sm text-muted-foreground">Get started by creating your first entry.</p>
-      <button onClick={onAction} className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-white">
+      <p className="mt-1 text-sm text-muted-foreground">
+        Get started by creating your first entry.
+      </p>
+      <button
+        onClick={onAction}
+        className="mt-4 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm text-white"
+      >
         <IconPlus className="h-4 w-4" /> Create Record
       </button>
     </div>
@@ -183,8 +191,15 @@ export function EmptyState({ onAction }: { onAction: () => void }) {
 ```
 
 ### 7.3 State 3: Error State Implementation
+
 ```tsx
-export function ErrorBanner({ message, onRetry }: { message: string; onRetry: () => void }) {
+export function ErrorBanner({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
   return (
     <div className="rounded-md border border-destructive/20 bg-destructive/10 p-4 text-destructive">
       <div className="flex items-center justify-between">
@@ -192,7 +207,9 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry: ()
           <IconAlertCircle className="h-5 w-5" />
           <span className="text-sm font-medium">{message}</span>
         </div>
-        <button onClick={onRetry} className="text-sm font-semibold underline">Retry</button>
+        <button onClick={onRetry} className="text-sm font-semibold underline">
+          Retry
+        </button>
       </div>
     </div>
   );
@@ -376,12 +393,12 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry: ()
 
 ## 29. Color Palette Contrast Ratios Matrix
 
-| Element Pair | Contrast Ratio | WCAG AA Status |
-| :--- | :--- | :--- |
-| Slate 900 Text on Ghost White Canvas | `14.2:1` | PASS (Triple A) |
-| Blue 600 Button on Ghost White Canvas | `5.1:1` | PASS (Double A) |
-| Slate 500 Caption on Ghost White Canvas | `4.8:1` | PASS (Double A) |
-| Red 600 Alert on White Card Surface | `5.6:1` | PASS (Double A) |
+| Element Pair                            | Contrast Ratio | WCAG AA Status  |
+| :-------------------------------------- | :------------- | :-------------- |
+| Slate 900 Text on Ghost White Canvas    | `14.2:1`       | PASS (Triple A) |
+| Blue 600 Button on Ghost White Canvas   | `5.1:1`        | PASS (Double A) |
+| Slate 500 Caption on Ghost White Canvas | `4.8:1`        | PASS (Double A) |
+| Red 600 Alert on White Card Surface     | `5.6:1`        | PASS (Double A) |
 
 ---
 
@@ -396,13 +413,13 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry: ()
 
 ```css
 :root {
-  --background: #F8F8FF;
-  --card: #FFFFFF;
-  --foreground: #0F172A;
-  --muted-foreground: #64748B;
-  --primary: #2563EB;
-  --destructive: #DC2626;
-  --border: #E2E8F0;
+  --background: #f8f8ff;
+  --card: #ffffff;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --primary: #2563eb;
+  --destructive: #dc2626;
+  --border: #e2e8f0;
   --radius: 0.375rem;
 }
 ```
@@ -482,24 +499,25 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry: ()
 
 ## 40. Component Audit & UI Review Checklist
 
-| Inspection Item | Standard Specification | Automated Verification |
-| :--- | :--- | :--- |
-| **Canvas Background** | `#F8F8FF` token applied | CSS style linter |
-| **Border Radius** | Max 6px (`rounded-md`) | Tailwind config lock |
-| **Icon Standard** | Tabler Icons only | Import AST linter |
-| **State Handling** | 5 states implemented | Component code review |
-| **Contrast Ratio** | WCAG AA 4.5:1 ratio | Automated a11y audit |
+| Inspection Item       | Standard Specification  | Automated Verification |
+| :-------------------- | :---------------------- | :--------------------- |
+| **Canvas Background** | `#F8F8FF` token applied | CSS style linter       |
+| **Border Radius**     | Max 6px (`rounded-md`)  | Tailwind config lock   |
+| **Icon Standard**     | Tabler Icons only       | Import AST linter      |
+| **State Handling**    | 5 states implemented    | Component code review  |
+| **Contrast Ratio**    | WCAG AA 4.5:1 ratio     | Automated a11y audit   |
 
 ---
 
 ## 41. Design Decision Records Summary
 
-| Decision ID | Design Area | Adopted Standard |
-| :--- | :--- | :--- |
-| **DDR-001** | Background Palette | Ghost White (`#F8F8FF`) root canvas |
-| **DDR-002** | Geometric Radius | Compile-locked to 6px (`rounded-md`) |
-| **DDR-003** | Iconography | Tabler Icons exclusively |
-| **DDR-004** | State Handling | Mandatory 5-state lifecycle coverage |
+| Decision ID | Design Area        | Adopted Standard                     |
+| :---------- | :----------------- | :----------------------------------- |
+| **DDR-001** | Background Palette | Ghost White (`#F8F8FF`) root canvas  |
+| **DDR-002** | Geometric Radius   | Compile-locked to 6px (`rounded-md`) |
+| **DDR-003** | Iconography        | Tabler Icons exclusively             |
+| **DDR-004** | State Handling     | Mandatory 5-state lifecycle coverage |
 
 ---
-*End of `DESIGN.md` — Authoritative Design System Specification.*
+
+_End of `DESIGN.md` — Authoritative Design System Specification._

@@ -4,7 +4,8 @@ import { NgoOnboardingWizard } from "@/components/onboarding/NgoOnboardingWizard
 
 export const metadata = {
   title: "NGO Registration & Onboarding — ResourceBridge",
-  description: "Register your organization on ResourceBridge for food relief coordination.",
+  description:
+    "Register your organization on ResourceBridge for food relief coordination.",
 };
 
 export default function NgoOnboardingPage(): React.JSX.Element {
@@ -52,11 +53,18 @@ export default function NgoOnboardingPage(): React.JSX.Element {
           Register Your NGO
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Join the centralized network to coordinate food relief and manage resources transparently.
+          Join the centralized network to coordinate food relief and manage resources
+          transparently.
         </p>
       </div>
 
-      <Suspense fallback={<div className="h-64 flex items-center justify-center text-sm text-muted-foreground">Loading onboarding wizard...</div>}>
+      <Suspense
+        fallback={
+          <div className="h-64 flex items-center justify-center text-sm text-muted-foreground">
+            Loading onboarding wizard...
+          </div>
+        }
+      >
         <NgoOnboardingWizard />
       </Suspense>
     </main>

@@ -1,6 +1,10 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { registerNgo, type FileUploadPayload, type RegisterNgoInput } from "@/lib/services/ngo.service";
+import {
+  registerNgo,
+  type FileUploadPayload,
+  type RegisterNgoInput,
+} from "@/lib/services/ngo.service";
 import { createClient as createServerClient } from "@/lib/supabase/server";
 import { ValidationError } from "@/lib/services/errors";
 
@@ -37,7 +41,9 @@ export async function POST(request: NextRequest) {
     const file = formData.get("proof") as File | null;
 
     if (!file || typeof file.arrayBuffer !== "function") {
-      throw new ValidationError("An official NGO verification proof document is required.");
+      throw new ValidationError(
+        "An official NGO verification proof document is required.",
+      );
     }
 
     if (!name || name.trim().length === 0) {

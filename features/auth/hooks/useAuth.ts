@@ -41,7 +41,10 @@ export function resolveDestination(data: AuthMeData | null | undefined): string 
     if (!data.ngo) return "/ngo-onboarding";
     if (data.ngo.verification_status === "VERIFIED") return "/ngo";
     if (data.ngo.verification_status === "PENDING") return "/pending-verification";
-    if (data.ngo.verification_status === "REJECTED" || data.ngo.verification_status === "SUSPENDED") {
+    if (
+      data.ngo.verification_status === "REJECTED" ||
+      data.ngo.verification_status === "SUSPENDED"
+    ) {
       return "/rejected-verification";
     }
   }
@@ -66,13 +69,7 @@ export function useAuth() {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    error,
-    refetch,
-  } = useQuery<AuthMeData | null>({
+  const { data, isLoading, isFetching, error, refetch } = useQuery<AuthMeData | null>({
     queryKey: ["auth", "me"],
     queryFn: fetchAuthMe,
     staleTime: 60 * 1000,
@@ -101,10 +98,16 @@ export function useAuth() {
   const isAuthenticated = Boolean(data?.user);
   const isPlatformAdmin = data?.profile?.role === "PLATFORM_ADMIN";
   const isNgoUser = data?.profile?.role === "NGO";
-  const isVerifiedNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "VERIFIED");
+  const isVerifiedNgo = Boolean(
+    isNgoUser && data?.ngo?.verification_status === "VERIFIED",
+  );
   const isPendingNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "PENDING");
-  const isRejectedNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "REJECTED");
-  const isSuspendedNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "SUSPENDED");
+  const isRejectedNgo = Boolean(
+    isNgoUser && data?.ngo?.verification_status === "REJECTED",
+  );
+  const isSuspendedNgo = Boolean(
+    isNgoUser && data?.ngo?.verification_status === "SUSPENDED",
+  );
   const isIncompleteNgo = Boolean(isNgoUser && !data?.ngo);
   const destination = resolveDestination(data);
 

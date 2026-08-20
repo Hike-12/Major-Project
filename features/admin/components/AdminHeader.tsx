@@ -1,11 +1,7 @@
 ﻿"use client";
 
 import React from "react";
-import {
-  IconShieldLock,
-  IconLogout,
-  IconUser,
-} from "@tabler/icons-react";
+import { IconShieldLock, IconLogout, IconUser } from "@tabler/icons-react";
 import { useAuth } from "@/lib/auth/use-auth";
 
 export function AdminHeader(): React.JSX.Element {

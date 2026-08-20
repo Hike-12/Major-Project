@@ -1,8 +1,4 @@
-import {
-  IconBrain,
-  IconUsers,
-  IconShieldCheck,
-} from "@tabler/icons-react";
+import { IconBrain, IconUsers, IconShieldCheck } from "@tabler/icons-react";
 
 interface AiTheme {
   icon: React.ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
@@ -46,7 +42,9 @@ export function AiSection(): React.JSX.Element {
               AI that assists, not replaces human judgment
             </h2>
             <p className="max-w-2xl text-base leading-relaxed text-background/70 sm:text-lg">
-              We use smart algorithms to calculate distance, sort priority queues, and flag urgent needs. But real humans make the final call on where every meal goes.
+              We use smart algorithms to calculate distance, sort priority queues, and
+              flag urgent needs. But real humans make the final call on where every meal
+              goes.
             </p>
           </div>
 
@@ -77,7 +75,8 @@ export function AiSection(): React.JSX.Element {
 
           {/* Closing note */}
           <p className="max-w-xl text-center text-xs leading-relaxed text-background/60">
-            Technology handles the heavy data crunching so field teams can focus on real people and real community relationships.
+            Technology handles the heavy data crunching so field teams can focus on real
+            people and real community relationships.
           </p>
         </div>
       </div>
@@ -118,7 +117,15 @@ function DecisionSupportVisual() {
         />
 
         {/* Header bar */}
-        <rect x="20" y="50" width="200" height="28" rx="6" fill="var(--color-primary)" opacity="0.25" />
+        <rect
+          x="20"
+          y="50"
+          width="200"
+          height="28"
+          rx="6"
+          fill="var(--color-primary)"
+          opacity="0.25"
+        />
         <circle cx="36" cy="64" r="4" fill="var(--color-primary)" />
         <circle cx="48" cy="64" r="4" fill="var(--color-primary)" opacity="0.6" />
         <circle cx="60" cy="64" r="4" fill="var(--color-primary)" opacity="0.4" />
@@ -135,20 +142,100 @@ function DecisionSupportVisual() {
         </text>
 
         {/* Data processing rows */}
-        <rect x="36" y="90" width="110" height="6" rx="3" fill="var(--color-primary)" opacity="0.8" />
-        <rect x="156" y="90" width="48" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+        <rect
+          x="36"
+          y="90"
+          width="110"
+          height="6"
+          rx="3"
+          fill="var(--color-primary)"
+          opacity="0.8"
+        />
+        <rect
+          x="156"
+          y="90"
+          width="48"
+          height="6"
+          rx="3"
+          fill="var(--color-background)"
+          opacity="0.2"
+        />
 
-        <rect x="36" y="106" width="90" height="6" rx="3" fill="var(--color-primary)" opacity="0.65" />
-        <rect x="136" y="106" width="68" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+        <rect
+          x="36"
+          y="106"
+          width="90"
+          height="6"
+          rx="3"
+          fill="var(--color-primary)"
+          opacity="0.65"
+        />
+        <rect
+          x="136"
+          y="106"
+          width="68"
+          height="6"
+          rx="3"
+          fill="var(--color-background)"
+          opacity="0.2"
+        />
 
-        <rect x="36" y="122" width="130" height="6" rx="3" fill="var(--color-primary)" opacity="0.75" />
-        <rect x="176" y="122" width="28" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+        <rect
+          x="36"
+          y="122"
+          width="130"
+          height="6"
+          rx="3"
+          fill="var(--color-primary)"
+          opacity="0.75"
+        />
+        <rect
+          x="176"
+          y="122"
+          width="28"
+          height="6"
+          rx="3"
+          fill="var(--color-background)"
+          opacity="0.2"
+        />
 
-        <rect x="36" y="138" width="75" height="6" rx="3" fill="var(--color-primary)" opacity="0.55" />
-        <rect x="121" y="138" width="83" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+        <rect
+          x="36"
+          y="138"
+          width="75"
+          height="6"
+          rx="3"
+          fill="var(--color-primary)"
+          opacity="0.55"
+        />
+        <rect
+          x="121"
+          y="138"
+          width="83"
+          height="6"
+          rx="3"
+          fill="var(--color-background)"
+          opacity="0.2"
+        />
 
-        <rect x="36" y="154" width="105" height="6" rx="3" fill="var(--color-primary)" opacity="0.7" />
-        <rect x="151" y="154" width="53" height="6" rx="3" fill="var(--color-background)" opacity="0.2" />
+        <rect
+          x="36"
+          y="154"
+          width="105"
+          height="6"
+          rx="3"
+          fill="var(--color-primary)"
+          opacity="0.7"
+        />
+        <rect
+          x="151"
+          y="154"
+          width="53"
+          height="6"
+          rx="3"
+          fill="var(--color-background)"
+          opacity="0.2"
+        />
       </g>
 
       {/* ===== Center: Recommendation flow arrow ===== */}
@@ -169,7 +256,15 @@ function DecisionSupportVisual() {
           opacity="0.85"
         />
 
-        <rect x="245" y="94" width="72" height="18" rx="4" fill="var(--color-background)" opacity="0.1" />
+        <rect
+          x="245"
+          y="94"
+          width="72"
+          height="18"
+          rx="4"
+          fill="var(--color-background)"
+          opacity="0.1"
+        />
         <text
           x="281"
           y="107"
@@ -198,7 +293,15 @@ function DecisionSupportVisual() {
         />
 
         {/* Header bar */}
-        <rect x="350" y="50" width="210" height="28" rx="6" fill="var(--color-background)" opacity="0.12" />
+        <rect
+          x="350"
+          y="50"
+          width="210"
+          height="28"
+          rx="6"
+          fill="var(--color-background)"
+          opacity="0.12"
+        />
         <text
           x="455"
           y="68"
@@ -212,19 +315,71 @@ function DecisionSupportVisual() {
         </text>
 
         {/* Human review card item 1 */}
-        <rect x="366" y="88" width="130" height="24" rx="4" fill="var(--color-background)" opacity="0.1" />
-        <rect x="374" y="96" width="60" height="8" rx="2" fill="var(--color-background)" opacity="0.6" />
+        <rect
+          x="366"
+          y="88"
+          width="130"
+          height="24"
+          rx="4"
+          fill="var(--color-background)"
+          opacity="0.1"
+        />
+        <rect
+          x="374"
+          y="96"
+          width="60"
+          height="8"
+          rx="2"
+          fill="var(--color-background)"
+          opacity="0.6"
+        />
         <circle cx="512" cy="100" r="8" fill="var(--color-primary)" opacity="0.9" />
-        <path d="M508 100 L511 103 L516 97" stroke="var(--color-primary-foreground)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M508 100 L511 103 L516 97"
+          stroke="var(--color-primary-foreground)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
 
         {/* Human review card item 2 */}
-        <rect x="366" y="118" width="130" height="24" rx="4" fill="var(--color-background)" opacity="0.1" />
-        <rect x="374" y="126" width="75" height="8" rx="2" fill="var(--color-background)" opacity="0.6" />
+        <rect
+          x="366"
+          y="118"
+          width="130"
+          height="24"
+          rx="4"
+          fill="var(--color-background)"
+          opacity="0.1"
+        />
+        <rect
+          x="374"
+          y="126"
+          width="75"
+          height="8"
+          rx="2"
+          fill="var(--color-background)"
+          opacity="0.6"
+        />
         <circle cx="512" cy="130" r="8" fill="var(--color-primary)" opacity="0.9" />
-        <path d="M508 130 L511 133 L516 127" stroke="var(--color-primary-foreground)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M508 130 L511 133 L516 127"
+          stroke="var(--color-primary-foreground)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
 
         {/* Verification badge */}
-        <rect x="366" y="150" width="178" height="18" rx="3" fill="var(--color-primary)" opacity="0.15" />
+        <rect
+          x="366"
+          y="150"
+          width="178"
+          height="18"
+          rx="3"
+          fill="var(--color-primary)"
+          opacity="0.15"
+        />
         <text
           x="455"
           y="163"

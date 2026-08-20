@@ -1,13 +1,12 @@
 ﻿"use client";
 
 import React from "react";
-import {
-  IconLoader,
-  IconCheck,
-  IconSearch,
-  IconMapPin,
-} from "@tabler/icons-react";
-import type { LocationSuggestion, RegisterBeneficiaryState, RegisterBeneficiaryActions } from "@/features/beneficiaries/hooks/useRegisterBeneficiary";
+import { IconLoader, IconCheck, IconSearch, IconMapPin } from "@tabler/icons-react";
+import type {
+  LocationSuggestion,
+  RegisterBeneficiaryState,
+  RegisterBeneficiaryActions,
+} from "@/features/beneficiaries/hooks/useRegisterBeneficiary";
 
 interface BeneficiaryRegistrationFormProps {
   state: RegisterBeneficiaryState;
@@ -21,26 +20,52 @@ export function BeneficiaryRegistrationForm({
   onClose,
 }: BeneficiaryRegistrationFormProps): React.JSX.Element {
   const {
-    fullName, dateOfBirth, gender, phone, householdSize, notes,
-    address, searchQuery, suggestions, isSearchingLocation, showDropdown,
-    dropdownRef, isSubmitting, latitude, longitude,
+    fullName,
+    dateOfBirth,
+    gender,
+    phone,
+    householdSize,
+    notes,
+    address,
+    searchQuery,
+    suggestions,
+    isSearchingLocation,
+    showDropdown,
+    dropdownRef,
+    isSubmitting,
+    latitude,
+    longitude,
   } = state;
 
   const {
-    setFullName, setDateOfBirth, setGender, setPhone,
-    setHouseholdSize, setNotes, setAddress,
-    setSearchQuery, setShowDropdown, setSuggestions,
-    selectLocation, submitPayload,
+    setFullName,
+    setDateOfBirth,
+    setGender,
+    setPhone,
+    setHouseholdSize,
+    setNotes,
+    setAddress,
+    setSearchQuery,
+    setShowDropdown,
+    setSuggestions,
+    selectLocation,
+    submitPayload,
   } = actions;
 
   return (
     <form
-      onSubmit={(e) => { e.preventDefault(); submitPayload(false); }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        submitPayload(false);
+      }}
       className="flex flex-col gap-4"
     >
       {/* Full Name */}
       <div className="flex flex-col gap-1">
-        <label htmlFor="beneName" className="font-heading text-xs font-medium text-foreground">
+        <label
+          htmlFor="beneName"
+          className="font-heading text-xs font-medium text-foreground"
+        >
           Full Name <span className="text-destructive">*</span>
         </label>
         <input
@@ -58,7 +83,10 @@ export function BeneficiaryRegistrationForm({
       {/* Date of Birth & Gender */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label htmlFor="beneDob" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="beneDob"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Date of Birth / Age Info
           </label>
           <input
@@ -71,7 +99,10 @@ export function BeneficiaryRegistrationForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="beneGender" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="beneGender"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Gender
           </label>
           <select
@@ -92,7 +123,10 @@ export function BeneficiaryRegistrationForm({
       {/* Phone & Household Size */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label htmlFor="benePhone" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="benePhone"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Contact Phone Number
           </label>
           <input
@@ -106,7 +140,10 @@ export function BeneficiaryRegistrationForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="beneHousehold" className="font-heading text-xs font-medium text-foreground">
+          <label
+            htmlFor="beneHousehold"
+            className="font-heading text-xs font-medium text-foreground"
+          >
             Household / Family Size
           </label>
           <input
@@ -145,7 +182,10 @@ export function BeneficiaryRegistrationForm({
               onChange={(e) => {
                 const val = e.target.value;
                 setSearchQuery(val);
-                if (val.trim().length < 3) { setSuggestions([]); setShowDropdown(false); }
+                if (val.trim().length < 3) {
+                  setSuggestions([]);
+                  setShowDropdown(false);
+                }
               }}
               placeholder="Search colony, area, or city..."
               className="h-10 w-full rounded-md border border-border bg-card pl-9 pr-8 text-xs text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-ring"
@@ -175,7 +215,10 @@ export function BeneficiaryRegistrationForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label htmlFor="beneAddress" className="font-heading text-xs font-medium text-muted-foreground">
+          <label
+            htmlFor="beneAddress"
+            className="font-heading text-xs font-medium text-muted-foreground"
+          >
             Address Details
           </label>
           <input
@@ -191,7 +234,10 @@ export function BeneficiaryRegistrationForm({
 
       {/* Notes */}
       <div className="flex flex-col gap-1">
-        <label htmlFor="beneNotes" className="font-heading text-xs font-medium text-foreground">
+        <label
+          htmlFor="beneNotes"
+          className="font-heading text-xs font-medium text-foreground"
+        >
           Assistance Notes / Vulnerabilities
         </label>
         <textarea

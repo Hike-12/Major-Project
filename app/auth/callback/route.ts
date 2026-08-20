@@ -31,9 +31,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.redirect(targetUrl);
     }
     console.error("Error exchanging code for session:", exchangeError.message);
-    return NextResponse.redirect(
-      `${origin}/reset-password?error=expired_or_invalid`,
-    );
+    return NextResponse.redirect(`${origin}/reset-password?error=expired_or_invalid`);
   }
 
   return NextResponse.redirect(`${origin}/login`);

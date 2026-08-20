@@ -1,9 +1,5 @@
 import Image from "next/image";
-import {
-  IconSearch,
-  IconClipboardCheck,
-  IconArrowRight,
-} from "@tabler/icons-react";
+import { IconSearch, IconClipboardCheck, IconArrowRight } from "@tabler/icons-react";
 
 export function VolunteerSection(): React.JSX.Element {
   return (
@@ -14,11 +10,9 @@ export function VolunteerSection(): React.JSX.Element {
     >
       <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         <div className="grid items-center gap-16 lg:grid-cols-2">
-          
           {/* Left: Clean Photographic Composition */}
           <div className="order-last relative flex justify-center lg:order-first lg:justify-start">
             <div className="relative w-full max-w-[500px]">
-              
               {/* Background accent layer */}
               <div className="absolute -inset-4 rounded-md bg-muted/30 sm:-inset-6 -z-10" />
 
@@ -32,7 +26,6 @@ export function VolunteerSection(): React.JSX.Element {
                   sizes="(max-width: 1024px) 100vw, 500px"
                 />
               </div>
-
             </div>
           </div>
 
@@ -43,7 +36,8 @@ export function VolunteerSection(): React.JSX.Element {
                 Show up, lend a hand, see the real impact.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Volunteers make ground relief possible. Connect directly with verified NGOs that need hands right now, without complicated onboarding.
+                Volunteers make ground relief possible. Connect directly with verified
+                NGOs that need hands right now, without complicated onboarding.
               </p>
             </div>
 
@@ -67,7 +61,8 @@ export function VolunteerSection(): React.JSX.Element {
                   One-Tap Signup
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Register for an activity and get clear instructions on timings instantly.
+                  Register for an activity and get clear instructions on timings
+                  instantly.
                 </p>
               </div>
             </div>
@@ -82,7 +77,6 @@ export function VolunteerSection(): React.JSX.Element {
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </section>

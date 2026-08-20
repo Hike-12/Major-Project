@@ -1,7 +1,12 @@
 "use client";
 
 import React from "react";
-import { IconUser, IconBuildingCommunity, IconFileText, IconCheck } from "@tabler/icons-react";
+import {
+  IconUser,
+  IconBuildingCommunity,
+  IconFileText,
+  IconCheck,
+} from "@tabler/icons-react";
 
 interface StepReviewProps {
   authUser: { email?: string } | null;
@@ -39,7 +44,8 @@ export function StepReview({
           Review &amp; Submit Registration
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Please review your submitted information before submitting for platform admin review.
+          Please review your submitted information before submitting for platform admin
+          review.
         </p>
       </div>
 
@@ -53,11 +59,15 @@ export function StepReview({
           <div className="grid grid-cols-2 gap-2 text-muted-foreground">
             <div>
               <span>Admin Name:</span>
-              <strong className="block text-foreground font-medium">{authUser ? "Signed In User" : fullName}</strong>
+              <strong className="block text-foreground font-medium">
+                {authUser ? "Signed In User" : fullName}
+              </strong>
             </div>
             <div>
               <span>Login Email:</span>
-              <strong className="block text-foreground font-medium">{authUser?.email || email}</strong>
+              <strong className="block text-foreground font-medium">
+                {authUser?.email || email}
+              </strong>
             </div>
           </div>
         </div>
@@ -80,11 +90,15 @@ export function StepReview({
             <div className="grid grid-cols-2 gap-2">
               <div>
                 <span>Contact Email:</span>
-                <strong className="block text-foreground font-medium">{contactEmail}</strong>
+                <strong className="block text-foreground font-medium">
+                  {contactEmail}
+                </strong>
               </div>
               <div>
                 <span>Contact Phone:</span>
-                <strong className="block text-foreground font-medium">{contactPhone}</strong>
+                <strong className="block text-foreground font-medium">
+                  {contactPhone}
+                </strong>
               </div>
             </div>
             <div>

@@ -2,7 +2,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError, NotFoundError, ValidationError } from "@/lib/services/errors";
 import type { Database } from "@/lib/database.types";
 
-export type NgoVerificationStatus = Database["public"]["Enums"]["ngo_verification_status"];
+export type NgoVerificationStatus =
+  Database["public"]["Enums"]["ngo_verification_status"];
 
 export interface AdminNgoItem {
   id: string;
@@ -78,10 +79,14 @@ export async function listNgosForAdmin(filter: ListNgosFilter = {}): Promise<{
 
   if (filter.search && filter.search.trim()) {
     const term = `%${filter.search.trim()}%`;
-    query = query.or(`name.ilike.${term},email.ilike.${term},phone.ilike.${term},address.ilike.${term}`);
+    query = query.or(
+      `name.ilike.${term},email.ilike.${term},phone.ilike.${term},address.ilike.${term}`,
+    );
   }
 
-  query = query.order("created_at", { ascending: false }).range(offset, offset + limit - 1);
+  query = query
+    .order("created_at", { ascending: false })
+    .range(offset, offset + limit - 1);
 
   const { data: rows, count, error } = await query;
   if (error) {
@@ -104,7 +109,8 @@ export async function listNgosForAdmin(filter: ListNgosFilter = {}): Promise<{
         role: Database["public"]["Enums"]["ngo_role"];
         profiles: { id: string; full_name: string } | null;
       }
-      const members = ((row as unknown as { ngo_members?: MemberJoin[] }).ngo_members) || [];
+      const members =
+        (row as unknown as { ngo_members?: MemberJoin[] }).ngo_members || [];
       const adminMember = members.find((m) => m.role === "NGO_ADMIN");
       const adminProfile = adminMember?.profiles;
 
@@ -176,7 +182,10 @@ export async function updateNgoVerification(
     verification_status: status,
     verification_reviewed_by: adminUserId,
     verification_reviewed_at: new Date().toISOString(),
-    verification_rejection_reason: status === "REJECTED" || status === "SUSPENDED" ? (rejectionReason?.trim() || null) : null,
+    verification_rejection_reason:
+      status === "REJECTED" || status === "SUSPENDED"
+        ? rejectionReason?.trim() || null
+        : null,
     updated_at: new Date().toISOString(),
   };
 

@@ -22,10 +22,7 @@ const actionLinks: FooterLink[] = [
 
 export function Footer(): React.JSX.Element {
   return (
-    <footer
-      className="w-full border-t border-border/40 bg-card"
-      role="contentinfo"
-    >
+    <footer className="w-full border-t border-border/40 bg-card" role="contentinfo">
       <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand column */}
@@ -37,15 +34,14 @@ export function Footer(): React.JSX.Element {
               ResourceBridge
             </a>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-              A centralized platform connecting grassroots NGOs, volunteers, local donors, and beneficiaries for transparent community relief.
+              A centralized platform connecting grassroots NGOs, volunteers, local donors,
+              and beneficiaries for transparent community relief.
             </p>
           </div>
 
           {/* Platform links */}
           <div className="flex flex-col gap-3">
-            <h3 className="font-heading text-sm font-bold text-foreground">
-              Platform
-            </h3>
+            <h3 className="font-heading text-sm font-bold text-foreground">Platform</h3>
             <ul className="flex flex-col gap-2.5">
               {platformLinks.map((link) => (
                 <li key={link.href}>
@@ -81,9 +77,7 @@ export function Footer(): React.JSX.Element {
 
           {/* Contact / external */}
           <div className="flex flex-col gap-3">
-            <h3 className="font-heading text-sm font-bold text-foreground">
-              Contact
-            </h3>
+            <h3 className="font-heading text-sm font-bold text-foreground">Contact</h3>
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
@@ -112,7 +106,8 @@ export function Footer(): React.JSX.Element {
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} ResourceBridge. Built for community relief and NGO coordination.
+            &copy; {new Date().getFullYear()} ResourceBridge. Built for community relief
+            and NGO coordination.
           </p>
           <div className="flex items-center gap-6">
             <a

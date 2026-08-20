@@ -47,8 +47,7 @@ export function ForgotPasswordForm(): React.JSX.Element {
 
     try {
       const supabase = createClient();
-      const origin =
-        typeof window !== "undefined" ? window.location.origin : "";
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
       const redirectTo = `${origin}/auth/callback?next=/reset-password`;
 
       const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
@@ -84,7 +83,9 @@ export function ForgotPasswordForm(): React.JSX.Element {
           Check your email
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          If an account exists for <strong className="text-foreground">{getValues("email")}</strong>, you will receive a password reset link shortly.
+          If an account exists for{" "}
+          <strong className="text-foreground">{getValues("email")}</strong>, you will
+          receive a password reset link shortly.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 w-full">
@@ -125,7 +126,8 @@ export function ForgotPasswordForm(): React.JSX.Element {
       ) : null}
 
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Enter the email address associated with your account and we will send you a link to reset your password.
+        Enter the email address associated with your account and we will send you a link
+        to reset your password.
       </p>
 
       {/* Email Input */}
@@ -149,7 +151,9 @@ export function ForgotPasswordForm(): React.JSX.Element {
             disabled={isSubmitting}
             placeholder="you@organization.org"
             className={`h-11 w-full rounded-md border bg-card pl-10 pr-3.5 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:opacity-50 ${
-              errors.email ? "border-destructive focus-visible:outline-destructive" : "border-border"
+              errors.email
+                ? "border-destructive focus-visible:outline-destructive"
+                : "border-border"
             }`}
             {...register("email", {
               required: "Email is required.",

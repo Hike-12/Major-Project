@@ -12,11 +12,7 @@ export const metadata = {
   description: "NGO Resource Coordination Workspace",
 };
 
-export default async function NgoLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function NgoLayout({ children }: { children: React.ReactNode }) {
   let auth;
   try {
     auth = await getAuthContext();
@@ -32,7 +28,7 @@ export default async function NgoLayout({
   // If NGO user, check NGO membership and verification state
   if (isNgoUser(auth.profile)) {
     const ngo = await getNgoContext(auth.supabase, auth.user.id);
-    
+
     // Incomplete onboarding
     if (!ngo) {
       redirect("/ngo-onboarding");

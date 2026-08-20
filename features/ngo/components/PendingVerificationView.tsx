@@ -37,7 +37,15 @@ export function PendingVerificationView(): React.JSX.Element {
       else if (isRejectedNgo || isSuspendedNgo) router.replace("/rejected-verification");
       else if (isIncompleteNgo) router.replace("/ngo-onboarding");
     }
-  }, [isLoading, isVerifiedNgo, isPlatformAdmin, isRejectedNgo, isSuspendedNgo, isIncompleteNgo, router]);
+  }, [
+    isLoading,
+    isVerifiedNgo,
+    isPlatformAdmin,
+    isRejectedNgo,
+    isSuspendedNgo,
+    isIncompleteNgo,
+    router,
+  ]);
 
   const handleRefreshStatus = async () => {
     const result = await refetch();
@@ -111,20 +119,30 @@ export function PendingVerificationView(): React.JSX.Element {
                 <strong className="text-foreground font-medium">
                   {ngo?.name || "your NGO"}
                 </strong>
-                . Platform Admins are currently reviewing your organization&apos;s details and documentation.
+                . Platform Admins are currently reviewing your organization&apos;s details
+                and documentation.
               </p>
             </div>
 
             {/* Explanatory Box */}
             <div className="mt-6 rounded-md border border-border/80 bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground flex flex-col gap-2.5">
               <div className="flex items-start gap-2 text-foreground font-medium">
-                <IconAlertCircle size={16} className="text-primary shrink-0 mt-0.5" aria-hidden />
+                <IconAlertCircle
+                  size={16}
+                  className="text-primary shrink-0 mt-0.5"
+                  aria-hidden
+                />
                 <span>What happens next?</span>
               </div>
               <ul className="list-disc list-inside space-y-1.5 pl-1">
                 <li>You cannot access the core NGO coordination tools until verified.</li>
-                <li>Once approved, you will have immediate full access to live food inventory and dispatch rosters.</li>
-                <li>Verifications are usually processed within 24 to 48 business hours.</li>
+                <li>
+                  Once approved, you will have immediate full access to live food
+                  inventory and dispatch rosters.
+                </li>
+                <li>
+                  Verifications are usually processed within 24 to 48 business hours.
+                </li>
               </ul>
             </div>
 

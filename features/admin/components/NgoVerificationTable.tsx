@@ -14,7 +14,10 @@ import {
   IconMail,
   IconPhone,
 } from "@tabler/icons-react";
-import type { AdminNgoItem, NgoVerificationStatus } from "@/features/admin/services/admin-ngo.service";
+import type {
+  AdminNgoItem,
+  NgoVerificationStatus,
+} from "@/features/admin/services/admin-ngo.service";
 
 interface NgoVerificationTableProps {
   ngos: AdminNgoItem[];
@@ -44,7 +47,9 @@ export function NgoVerificationTable({
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground mb-3">
           <IconBuildingCommunity size={24} />
         </div>
-        <h3 className="font-heading text-sm font-bold text-foreground">No organizations found</h3>
+        <h3 className="font-heading text-sm font-bold text-foreground">
+          No organizations found
+        </h3>
         <p className="text-xs text-muted-foreground mt-1 max-w-sm">
           No NGO registration records match the current filter criteria.
         </p>
@@ -164,7 +169,10 @@ export function NgoVerificationTable({
                 <div className="flex flex-col gap-1">
                   {renderStatusBadge(ngo.verification_status)}
                   {ngo.verification_rejection_reason ? (
-                    <span className="text-[10px] text-destructive truncate max-w-[160px]" title={ngo.verification_rejection_reason}>
+                    <span
+                      className="text-[10px] text-destructive truncate max-w-[160px]"
+                      title={ngo.verification_rejection_reason}
+                    >
                       Reason: {ngo.verification_rejection_reason}
                     </span>
                   ) : null}

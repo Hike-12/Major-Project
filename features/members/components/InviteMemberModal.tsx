@@ -79,7 +79,10 @@ export function InviteMemberModal({
               <IconMailPlus size={20} aria-hidden />
             </div>
             <div>
-              <h2 id="invite-modal-title" className="font-heading text-lg font-bold text-foreground">
+              <h2
+                id="invite-modal-title"
+                className="font-heading text-lg font-bold text-foreground"
+              >
                 Invite Team Member
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -110,7 +113,10 @@ export function InviteMemberModal({
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="inviteEmail" className="font-heading text-xs font-medium text-foreground">
+            <label
+              htmlFor="inviteEmail"
+              className="font-heading text-xs font-medium text-foreground"
+            >
               Member Email Address <span className="text-destructive">*</span>
             </label>
             <input
@@ -130,7 +136,8 @@ export function InviteMemberModal({
             <div>
               <span className="font-semibold text-foreground">Role: NGO Member</span>
               <p className="mt-0.5 leading-snug">
-                Invited members receive coordination access within your organization. Invitations are valid for 7 days.
+                Invited members receive coordination access within your organization.
+                Invitations are valid for 7 days.
               </p>
             </div>
           </div>

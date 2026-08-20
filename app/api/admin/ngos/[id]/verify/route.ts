@@ -1,7 +1,10 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
 import { requirePlatformAdmin } from "@/lib/services/auth.service";
-import { updateNgoVerification, type NgoVerificationStatus } from "@/features/admin/services/admin-ngo.service";
+import {
+  updateNgoVerification,
+  type NgoVerificationStatus,
+} from "@/features/admin/services/admin-ngo.service";
 import { ValidationError } from "@/lib/services/errors";
 
 export const runtime = "nodejs";
@@ -19,11 +22,15 @@ export async function POST(
     const reason = body.reason as string | undefined;
 
     if (!status || !["VERIFIED", "REJECTED", "SUSPENDED", "PENDING"].includes(status)) {
-      throw new ValidationError("A valid verification status is required ('VERIFIED', 'REJECTED', 'SUSPENDED').");
+      throw new ValidationError(
+        "A valid verification status is required ('VERIFIED', 'REJECTED', 'SUSPENDED').",
+      );
     }
 
     if (status === "REJECTED" && (!reason || !reason.trim())) {
-      throw new ValidationError("A reason is required when rejecting an NGO application.");
+      throw new ValidationError(
+        "A reason is required when rejecting an NGO application.",
+      );
     }
 
     const updated = await updateNgoVerification(user.id, id, status, reason);

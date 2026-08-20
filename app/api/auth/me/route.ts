@@ -18,9 +18,7 @@ export async function GET() {
   try {
     const { user, profile, supabase } = await getAuthContext();
 
-    const ngo = isNgoUser(profile)
-      ? await getNgoContext(supabase, user.id)
-      : null;
+    const ngo = isNgoUser(profile) ? await getNgoContext(supabase, user.id) : null;
 
     return NextResponse.json({
       data: {

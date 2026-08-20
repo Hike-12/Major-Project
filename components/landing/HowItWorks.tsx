@@ -7,7 +7,11 @@ import {
 } from "@tabler/icons-react";
 
 interface Step {
-  icon: React.ComponentType<{ size?: number; className?: string; "aria-hidden"?: boolean }>;
+  icon: React.ComponentType<{
+    size?: number;
+    className?: string;
+    "aria-hidden"?: boolean;
+  }>;
   label: string;
   description: string;
 }
@@ -59,7 +63,8 @@ export function HowItWorks(): React.JSX.Element {
             How the entire loop works
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            From donor pickup to community distribution. A single clean workflow that keeps everyone on the same page.
+            From donor pickup to community distribution. A single clean workflow that
+            keeps everyone on the same page.
           </p>
         </div>
 
@@ -105,10 +110,7 @@ function HorizontalFlow() {
       {/* 5-step grid layout allows much better text wrapping and spacing */}
       <div className="relative grid grid-cols-5 gap-6">
         {steps.map((step, i) => (
-          <div
-            key={step.label}
-            className="flex flex-col items-center gap-5 text-center"
-          >
+          <div key={step.label} className="flex flex-col items-center gap-5 text-center">
             {/* Clean Icon circle sitting on the line */}
             <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary transition-transform hover:scale-105">
               <step.icon size={28} aria-hidden />

@@ -54,7 +54,16 @@ export function Navbar(): React.JSX.Element {
           className="group flex items-center gap-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded bg-foreground text-background transition-transform group-hover:scale-105">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M4 12v-3a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v3" />
               <path d="M4 12v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-3" />
               <path d="M12 7v10" />
@@ -117,7 +126,9 @@ export function Navbar(): React.JSX.Element {
       <div
         id="mobile-menu"
         className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-          mobileOpen ? "max-h-[500px] opacity-100 border-b border-border" : "max-h-0 opacity-0"
+          mobileOpen
+            ? "max-h-[500px] opacity-100 border-b border-border"
+            : "max-h-0 opacity-0"
         }`}
       >
         <div className="bg-background px-6 py-4 shadow-xl">

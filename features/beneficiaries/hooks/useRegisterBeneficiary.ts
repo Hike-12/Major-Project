@@ -2,7 +2,10 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { toast } from "@/lib/toast";
-import type { BeneficiaryRow, DuplicateMatch } from "@/features/beneficiaries/services/beneficiary.service";
+import type {
+  BeneficiaryRow,
+  DuplicateMatch,
+} from "@/features/beneficiaries/services/beneficiary.service";
 
 export interface LocationSuggestion {
   id: string;
@@ -94,7 +97,9 @@ export function useRegisterBeneficiary(
     const timer = setTimeout(async () => {
       setIsSearchingLocation(true);
       try {
-        const res = await fetch(`/api/locations/search?q=${encodeURIComponent(searchQuery)}`);
+        const res = await fetch(
+          `/api/locations/search?q=${encodeURIComponent(searchQuery)}`,
+        );
         if (res.ok) {
           const json = await res.json();
           setSuggestions(json.data || []);
@@ -121,72 +126,132 @@ export function useRegisterBeneficiary(
   }, []);
 
   const resetForm = useCallback(() => {
-    setFullName(""); setDateOfBirth(""); setGender(""); setPhone("");
-    setAddress(""); setCity(""); setState(""); setCountry("");
-    setLatitude(null); setLongitude(null); setHouseholdSize(1); setNotes("");
-    setPotentialMatches(null); setErrorMsg(null);
-    setSearchQuery(""); setSuggestions([]);
+    setFullName("");
+    setDateOfBirth("");
+    setGender("");
+    setPhone("");
+    setAddress("");
+    setCity("");
+    setState("");
+    setCountry("");
+    setLatitude(null);
+    setLongitude(null);
+    setHouseholdSize(1);
+    setNotes("");
+    setPotentialMatches(null);
+    setErrorMsg(null);
+    setSearchQuery("");
+    setSuggestions([]);
   }, []);
 
-  const submitPayload = useCallback(async (overrideDuplicate = false) => {
-    setErrorMsg(null);
-    if (!fullName.trim()) {
-      setErrorMsg("Beneficiary full name is required.");
-      return;
-    }
-    setIsSubmitting(true);
-    try {
-      const res = await fetch("/api/ngo/beneficiaries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: fullName.trim(), dateOfBirth: dateOfBirth || null,
-          gender: gender || null, phone: phone.trim() || null,
-          address: address.trim() || null, city: city.trim() || null,
-          state: state.trim() || null, country: country.trim() || null,
-          latitude, longitude,
-          householdSize: Number(householdSize) || 1,
-          notes: notes.trim() || null, overrideDuplicate,
-        }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(json.error?.message || "Failed to register beneficiary.");
-      }
-      if (json.data?.duplicateDetected && !overrideDuplicate) {
-        setPotentialMatches(json.data.potentialMatches);
-        toast.info("Potential duplicate beneficiary detected. Please review before proceeding.");
+  const submitPayload = useCallback(
+    async (overrideDuplicate = false) => {
+      setErrorMsg(null);
+      if (!fullName.trim()) {
+        setErrorMsg("Beneficiary full name is required.");
         return;
       }
-      toast.success(`Beneficiary ${fullName.trim()} registered successfully!`);
-      resetForm();
-      onSuccess(json.data.beneficiary);
-      onClose();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Registration failed.";
-      setErrorMsg(msg);
-      toast.error(msg);
-    } finally {
-      setIsSubmitting(false);
-    }
-  }, [
-    fullName, dateOfBirth, gender, phone, address, city, state,
-    country, latitude, longitude, householdSize, notes,
-    resetForm, onSuccess, onClose,
-  ]);
+      setIsSubmitting(true);
+      try {
+        const res = await fetch("/api/ngo/beneficiaries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            fullName: fullName.trim(),
+            dateOfBirth: dateOfBirth || null,
+            gender: gender || null,
+            phone: phone.trim() || null,
+            address: address.trim() || null,
+            city: city.trim() || null,
+            state: state.trim() || null,
+            country: country.trim() || null,
+            latitude,
+            longitude,
+            householdSize: Number(householdSize) || 1,
+            notes: notes.trim() || null,
+            overrideDuplicate,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(json.error?.message || "Failed to register beneficiary.");
+        }
+        if (json.data?.duplicateDetected && !overrideDuplicate) {
+          setPotentialMatches(json.data.potentialMatches);
+          toast.info(
+            "Potential duplicate beneficiary detected. Please review before proceeding.",
+          );
+          return;
+        }
+        toast.success(`Beneficiary ${fullName.trim()} registered successfully!`);
+        resetForm();
+        onSuccess(json.data.beneficiary);
+        onClose();
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Registration failed.";
+        setErrorMsg(msg);
+        toast.error(msg);
+      } finally {
+        setIsSubmitting(false);
+      }
+    },
+    [
+      fullName,
+      dateOfBirth,
+      gender,
+      phone,
+      address,
+      city,
+      state,
+      country,
+      latitude,
+      longitude,
+      householdSize,
+      notes,
+      resetForm,
+      onSuccess,
+      onClose,
+    ],
+  );
 
   return {
     state: {
-      fullName, dateOfBirth, gender, phone, address, city, state,
-      country, latitude, longitude, householdSize, notes,
-      searchQuery, suggestions, isSearchingLocation, showDropdown, dropdownRef,
-      isSubmitting, errorMsg, potentialMatches,
+      fullName,
+      dateOfBirth,
+      gender,
+      phone,
+      address,
+      city,
+      state,
+      country,
+      latitude,
+      longitude,
+      householdSize,
+      notes,
+      searchQuery,
+      suggestions,
+      isSearchingLocation,
+      showDropdown,
+      dropdownRef,
+      isSubmitting,
+      errorMsg,
+      potentialMatches,
     },
     actions: {
-      setFullName, setDateOfBirth, setGender, setPhone, setAddress,
-      setHouseholdSize, setNotes, setSearchQuery, setShowDropdown, setSuggestions,
-      selectLocation, clearPotentialMatches: () => setPotentialMatches(null),
-      submitPayload, resetForm,
+      setFullName,
+      setDateOfBirth,
+      setGender,
+      setPhone,
+      setAddress,
+      setHouseholdSize,
+      setNotes,
+      setSearchQuery,
+      setShowDropdown,
+      setSuggestions,
+      selectLocation,
+      clearPotentialMatches: () => setPotentialMatches(null),
+      submitPayload,
+      resetForm,
     },
   };
 }
