@@ -6,28 +6,31 @@ This document establishes the authoritative design tokens, visual aesthetics, co
 
 ## 1. Design System Philosophy & Aesthetic Vision
 
-The platform is designed to deliver a dignified, high-clarity, and accessible user experience suited for enterprise workflows, mission-critical operations, and dense data environments.
+The platform is designed to deliver a dignified, high-clarity, and accessible user experience suited for enterprise workflows, while retaining a human, organic, and editorial feel for its community-driven logistics.
 
 ```
 +-------------------------------------------------------------------------+
 |                        DESIGN SYSTEM PILLARS                            |
 +-----------------------------------+-------------------------------------+
-| 1. High-Contrast Legibility       | 2. Controlled Geometric Radius      |
-|    - Ghost White background with  |    - Strict maximum 6px radius      |
-|      crisp, high-contrast text.   |      (`rounded-md`) everywhere.     |
+| 1. Two-Tone Background & Texture  | 2. Hierarchical Radius Scale        |
+|    - Root canvas is #F7F9FC with  |    - Radius scales from 8px up to   |
+|      subtle grain; surfaces are   |      20px for large editorial blocks|
+|      #FFFFFF for optical depth.   |      No strict 6px lock.            |
 |                                   |                                     |
-| 3. Dignified Simplicity           | 4. Iconographic Consistency         |
-|    - Zero frivolous decorative    |    - Tabler Icons standard across   |
-|      elements or noisy gradients. |      all buttons, badges, and cards.|
+| 3. Dignified, Organic Rhythm      | 4. Iconographic Consistency         |
+|    - Alternate quiet typography   |    - Tabler Icons standard across   |
+|      moments with image-heavy and |      all buttons, badges, and cards.|
+|      dark sections to break grids.|                                     |
 +-------------------+---------------+-------------------------------------+
 ```
 
 ### 1.1 Non-Negotiable Visual Rules
 
-- **Background Standard:** `#F8F8FF` (Ghost White) must be applied across all application root views and layout canvases.
-- **Card Surfaces:** `#FFFFFF` (`bg-card`) with a subtle border (`border-border`) must be used for containers, dialogs, and data cards.
-- **Maximum Border Radius Lock:** No UI element in the platform may exceed `rounded-md` (`0.375rem` / `6px`).
-- **Iconography Standard:** `@tabler/icons-react` is the sole approved icon library. Never import Lucide, Heroicons, or FontAwesome.
+- **Background System:** `#F7F9FC` must be applied across application root views, accompanied by a subtle SVG noise layer (2-4% opacity) for texture.
+- **Content Surfaces:** Important content areas use `#FFFFFF` (`bg-card`) with minimal or absent borders to reduce visual confinement.
+- **Radius Hierarchy:** Apply rounded corners based on the established scale (e.g., buttons 8px, cards 14px, editorial blocks 20px). Do not default to `rounded-md` everywhere.
+- **Iconography Standard:** `@tabler/icons-react` is the sole approved icon library.
+- **Semantic Green:** Use green actively to represent flow, connection, successful matches, and movement of resources, not just as a generic accent.
 
 ---
 
@@ -84,28 +87,30 @@ The typography scale uses a clean sans-serif typeface (`Inter` / system font sta
 
 ---
 
-## 5. Geometric Border Radius Lock Specification
+## 5. Hierarchical Border Radius Scale
 
-All interactive and structural components are compile-locked to `rounded-md` (maximum 6px):
+Components use a hierarchical radius system mapped to CSS variables to distinguish element scale. Do not apply a single radius lock universally.
+
+```
++-------------------------------------------------------------------------+
+|                        RADIUS HIERARCHY MATRIX                          |
++-------------------+---------------------+-------------------------------+
+| UI Element Role   | Tailwind Class      | Target Pixel Scale            |
++-------------------+---------------------+-------------------------------+
+| Buttons           | `rounded-md`        | 8px                           |
+| Inputs & Icons    | `rounded-lg`        | 10px                          |
+| Standard Cards    | `rounded-xl`        | 14px                          |
+| Feature Panels    | `rounded-2xl`       | 16px                          |
+| Hero Images       | `rounded-3xl`       | 18px                          |
+| Editorial Blocks  | `rounded-4xl`       | 20px                          |
+| Section Background| `rounded-none`      | 0px (Continuous canvas)       |
++-------------------+---------------------+-------------------------------+
+```
 
 ```css
-/* Compile-Locked in globals.css */
+/* Scaled properly in globals.css */
 :root {
-  --radius: 0.375rem; /* 6px maximum */
-}
-
-.rounded-lg,
-.rounded-xl,
-.rounded-2xl,
-.rounded-3xl,
-.rounded-full {
-  border-radius: var(--radius) !important;
-}
-
-/* Explicit Exception for Circular Avatars and Badges */
-.rounded-avatar,
-.rounded-pill {
-  border-radius: 9999px !important;
+  --radius: 0.5rem; /* Base radius mapped to 8px */
 }
 ```
 
@@ -489,8 +494,8 @@ export function ErrorBanner({
 
 ## 39. Core Design System Commandments
 
-1. Always apply `#F8F8FF` (Ghost White) as the application root background.
-2. Never exceed the compile-locked 6px maximum border radius (`rounded-md`).
+1. Always apply `#F7F9FC` with a subtle noise layer as the application root background.
+2. Observe the hierarchical radius scale (e.g., buttons 8px, cards 14px, editorial blocks 20px).
 3. Use `@tabler/icons-react` exclusively for all interface iconography.
 4. Always handle all 5 component states across asynchronous UI views.
 5. Maintain minimum 4.5:1 text contrast for full accessibility compliance.
@@ -499,13 +504,13 @@ export function ErrorBanner({
 
 ## 40. Component Audit & UI Review Checklist
 
-| Inspection Item       | Standard Specification  | Automated Verification |
-| :-------------------- | :---------------------- | :--------------------- |
-| **Canvas Background** | `#F8F8FF` token applied | CSS style linter       |
-| **Border Radius**     | Max 6px (`rounded-md`)  | Tailwind config lock   |
-| **Icon Standard**     | Tabler Icons only       | Import AST linter      |
-| **State Handling**    | 5 states implemented    | Component code review  |
-| **Contrast Ratio**    | WCAG AA 4.5:1 ratio     | Automated a11y audit   |
+| Inspection Item       | Standard Specification        | Automated Verification |
+| :-------------------- | :---------------------------- | :--------------------- |
+| **Canvas Background** | `#F7F9FC` token applied       | CSS style linter       |
+| **Border Radius**     | Follows hierarchical UI scale | Tailwind config lock   |
+| **Icon Standard**     | Tabler Icons only             | Import AST linter      |
+| **State Handling**    | 5 states implemented          | Component code review  |
+| **Contrast Ratio**    | WCAG AA 4.5:1 ratio           | Automated a11y audit   |
 
 ---
 
@@ -513,8 +518,8 @@ export function ErrorBanner({
 
 | Decision ID | Design Area        | Adopted Standard                     |
 | :---------- | :----------------- | :----------------------------------- |
-| **DDR-001** | Background Palette | Ghost White (`#F8F8FF`) root canvas  |
-| **DDR-002** | Geometric Radius   | Compile-locked to 6px (`rounded-md`) |
+| **DDR-001** | Background Palette | Light blue-gray (`#F7F9FC`) + noise  |
+| **DDR-002** | Geometric Radius   | Hierarchical scale (8px to 20px)     |
 | **DDR-003** | Iconography        | Tabler Icons exclusively             |
 | **DDR-004** | State Handling     | Mandatory 5-state lifecycle coverage |
 

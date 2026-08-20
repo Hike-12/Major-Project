@@ -5,10 +5,10 @@ export function Hero(): React.JSX.Element {
   return (
     <section
       aria-label="Hero"
-      className="relative w-full bg-background pt-[55vh] sm:pt-[60vh] lg:pt-[70vh] pb-16 lg:pb-24"
+      className="relative w-full bg-transparent pt-[55vh] sm:pt-[60vh] lg:pt-[70vh] pb-16 lg:pb-24"
     >
       {/* Full Bleed Background Image */}
-      <div className="absolute top-0 left-0 w-full h-[65vh] sm:h-[70vh] lg:h-[85vh] z-0">
+      <div className="absolute top-0 left-0 w-full h-[65vh] sm:h-[70vh] lg:h-[85vh] z-[10000]">
         <Image
           src="/images/hero-community.jpg"
           alt="Community volunteers packing food resources"
@@ -18,13 +18,13 @@ export function Hero(): React.JSX.Element {
           sizes="100vw"
         />
         {/* Subtle dark gradient at the bottom edge to help the overlapping card pop */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent" />
       </div>
 
       {/* Content Container (The Overlapping Card) */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        {/* Solid white card overlapping the photograph, matching the classic NGO layout */}
-        <div className="mx-auto w-full max-w-6xl bg-card border border-border shadow-xl rounded-md p-8 sm:p-10 lg:p-16">
+      <div className="relative z-[10001] mx-auto max-w-7xl px-6">
+        {/* Solid white card overlapping the photograph */}
+        <div className="mx-auto w-full max-w-6xl bg-card border border-border shadow-2xl shadow-black/5 rounded-4xl p-8 sm:p-10 lg:p-16">
           <span className="font-heading text-sm font-bold tracking-wider text-muted-foreground uppercase mb-4 block">
             Give Help. Get Help.
           </span>
@@ -42,14 +42,14 @@ export function Hero(): React.JSX.Element {
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
             <a
               href="/ngo-onboarding"
-              className="flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-primary px-8 text-[16px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="flex h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-8 text-[16px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Get Started
               <IconArrowRight size={20} aria-hidden="true" />
             </a>
             <a
               href="#how-it-works"
-              className="flex h-12 w-full sm:w-auto items-center justify-center rounded-md border border-border/50 bg-background px-8 text-[16px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="flex h-14 w-full sm:w-auto items-center justify-center rounded-xl border border-border/50 bg-background px-8 text-[16px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Explore platform
             </a>

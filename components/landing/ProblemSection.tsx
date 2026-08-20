@@ -1,6 +1,9 @@
 export function ProblemSection(): React.JSX.Element {
   return (
-    <section aria-label="The problem" className="w-full bg-card border-t border-border">
+    <section
+      aria-label="The problem"
+      className="w-full bg-card border-t border-border/40"
+    >
       <div className="mx-auto max-w-3xl px-6 py-20 lg:py-24">
         {/* Centered editorial layout */}
         <div className="flex flex-col items-center gap-6 text-center lg:gap-8">

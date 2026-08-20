@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
-  const { supabaseResponse, user } = await updateSession(request);
+  const { supabaseResponse, user, supabase } = await updateSession(request);
   const { pathname } = request.nextUrl;
 
   const isProtectedPath =
@@ -23,9 +23,27 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // If user is authenticated and visits /login or /forgot-password or /reset-password,
-  // let them visit or let the client-side/server-side destination resolution take over
-  // (We don't hard-redirect here so that password reset recovery flows work smoothly).
+  // If user is authenticated and visits auth pages, redirect them to their dashboard
+  if (
+    user &&
+    (pathname === "/login" ||
+      pathname === "/forgot-password" ||
+      pathname === "/reset-password")
+  ) {
+    if (supabase) {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .single();
+
+      if (profile?.role === "PLATFORM_ADMIN") {
+        return NextResponse.redirect(new URL("/admin", request.url));
+      } else {
+        return NextResponse.redirect(new URL("/ngo", request.url));
+      }
+    }
+  }
 
   return supabaseResponse;
 }

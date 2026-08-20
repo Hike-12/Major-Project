@@ -5,9 +5,10 @@ import { IconMenu2, IconX } from "@tabler/icons-react";
 
 const NAV_LINKS = [
   { href: "#how-it-works", label: "How it works" },
+  { href: "#platform", label: "Platform" },
   { href: "#ngos", label: "NGOs" },
   { href: "#volunteers", label: "Volunteers" },
-  { href: "#platform", label: "Platform" },
+  { href: "#about", label: "AI Agents" },
 ] as const;
 
 export function Navbar(): React.JSX.Element {
@@ -38,7 +39,7 @@ export function Navbar(): React.JSX.Element {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-200 ${
+      className={`fixed top-0 z-[10005] w-full transition-all duration-200 ${
         scrolled
           ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm"
           : "bg-background border-b border-transparent"

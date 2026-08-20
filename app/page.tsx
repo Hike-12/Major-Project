@@ -8,14 +8,16 @@ import { VolunteerSection } from "@/components/landing/VolunteerSection";
 import { AiSection } from "@/components/landing/AiSection";
 import { CtaSection } from "@/components/landing/CtaSection";
 import { Footer } from "@/components/landing/Footer";
+import { QuietMoment } from "@/components/landing/QuietMoment";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="bg-[#FAF9F6]">
+      <main className="bg-transparent">
         <Hero />
         <ProblemSection />
+        <QuietMoment />
         <HowItWorks />
         <PlatformCapabilities />
         <NgoSection />

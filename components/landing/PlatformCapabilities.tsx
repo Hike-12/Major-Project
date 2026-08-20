@@ -114,7 +114,7 @@ export function PlatformCapabilities(): React.JSX.Element {
             <div className="flex flex-col gap-6 pt-2">
               {coordinationCapabilities.map((cap) => (
                 <div key={cap.title} className="flex items-start gap-5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border/60 bg-card shadow-sm text-primary">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-card shadow-sm text-primary">
                     <cap.icon size={22} aria-hidden />
                   </div>
                   <div className="flex flex-col gap-1.5 pt-0.5">
@@ -140,44 +140,38 @@ export function PlatformCapabilities(): React.JSX.Element {
         </div>
 
         {/* ================================================================ */}
-        {/* Block 2 — Restrained card row (3 cards, not a grid)              */}
+        {/* Block 2 — Restrained open row layout (No cards, just dividers)   */}
         {/* ================================================================ */}
-        <div className="mt-24 border-t border-border/40 pt-20 lg:pt-28">
-          <div className="flex flex-col gap-3">
+        <div className="mt-24 pt-20 lg:pt-28">
+          <div className="flex flex-col gap-3 text-center sm:text-left">
             <h3 className="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
               Resource Logistics &amp; Inventory
             </h3>
-            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg max-w-2xl">
               From single food parcels to bulk community donations, manage inventory
               transparently and share surplus with nearby partner groups.
             </p>
           </div>
 
-          {/* Three restrained cards in a row */}
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {resourceCapabilities.map((cap) => (
-              <div
-                key={cap.title}
-                className="flex flex-col gap-4 rounded-md border border-border bg-card p-6 shadow-sm"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-muted text-foreground">
-                  <cap.icon size={22} aria-hidden />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <span className="font-heading text-base font-semibold leading-tight text-foreground">
+              <div key={cap.title} className="flex flex-col gap-4">
+                <div className="flex items-center gap-3 border-b border-border/60 pb-4">
+                  <cap.icon className="text-primary" size={24} aria-hidden />
+                  <span className="font-heading text-lg font-semibold leading-tight text-foreground">
                     {cap.title}
                   </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {cap.description}
-                  </p>
                 </div>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {cap.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
         {/* ================================================================ */}
-        {/* Block 3 — Icon-led list with alternating background              */}
+        {/* Block 3 — Icon-led list with no backgrounds                      */}
         {/* ================================================================ */}
         <div className="mt-24 border-t border-border/40 pt-20 lg:pt-28">
           <div className="flex flex-col gap-3">
@@ -190,18 +184,17 @@ export function PlatformCapabilities(): React.JSX.Element {
             </p>
           </div>
 
-          {/* Icon-led list: two items side by side on desktop */}
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          <div className="mt-12 grid gap-10 sm:grid-cols-2">
             {smartCapabilities.map((cap) => (
-              <div key={cap.title} className="flex gap-5 rounded-md bg-muted/50 p-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <cap.icon size={24} aria-hidden />
+              <div key={cap.title} className="flex gap-5">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-card shadow-sm text-primary">
+                  <cap.icon size={26} aria-hidden />
                 </div>
                 <div className="flex flex-col gap-2 pt-1">
-                  <span className="font-heading text-base font-semibold leading-tight text-foreground">
+                  <span className="font-heading text-lg font-semibold leading-tight text-foreground">
                     {cap.title}
                   </span>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="text-base leading-relaxed text-muted-foreground">
                     {cap.description}
                   </p>
                 </div>

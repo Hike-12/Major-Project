@@ -198,7 +198,7 @@ When implementing frontend components, agents must enforce:
 
 1. **Background Standard:** Maintain the designated application background token across all root views.
 2. **Card Surfaces:** Render containers, dialogs, and data cards on clean white surfaces with subtle border dividers.
-3. **Geometric Radius Lock:** Never exceed the project maximum border radius lock (`rounded-md` / 6px).
+3. **Hierarchical Radius Scale:** Utilize the established radius scale (8px for buttons, up to 20px for large editorial blocks). Do not lock every component to `rounded-md`.
 4. **Iconography Standard:** Use the single approved icon package exclusively. Do not import mixed icon libraries.
 5. **State Completeness:** Every interactive or asynchronous view must explicitly render all 5 component states:
    - **Loading:** Subtle skeletons or spinner indicators.
