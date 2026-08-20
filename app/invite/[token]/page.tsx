@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { AcceptInvitationForm } from "@/components/auth/AcceptInvitationForm";
+import { AcceptInvitationForm } from "@/features/auth/components/AcceptInvitationForm";
 
 export const metadata = {
   title: "Accept NGO Invitation — ResourceBridge",

@@ -1,7 +1,7 @@
 import type { User, SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 import { createClient as createServerClient } from "@/lib/supabase/server";
-import { ForbiddenError, UnauthorizedError } from "@/lib/services/errors";
+import { ForbiddenError, UnauthorizedError } from "@/lib/errors";
 
 type ServerClient = SupabaseClient<Database>;
 type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];

@@ -4,9 +4,9 @@ import {
   resubmitNgo,
   type FileUploadPayload,
   type ResubmitNgoInput,
-} from "@/lib/services/ngo.service";
-import { requireNgoAdmin } from "@/lib/services/auth.service";
-import { ValidationError } from "@/lib/services/errors";
+} from "@/features/ngo/services/ngo.service";
+import { requireNgoAdmin } from "@/features/auth/services/auth.service";
+import { ValidationError } from "@/lib/errors";
 
 export const runtime = "nodejs";
 

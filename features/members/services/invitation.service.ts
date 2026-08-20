@@ -1,11 +1,6 @@
 import crypto from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
-import {
-  AppError,
-  ForbiddenError,
-  NotFoundError,
-  ValidationError,
-} from "@/lib/services/errors";
+import { AppError, ForbiddenError, NotFoundError, ValidationError } from "@/lib/errors";
 import { sendNgoInvitationEmail } from "./email.service";
 
 export interface InviteMemberInput {

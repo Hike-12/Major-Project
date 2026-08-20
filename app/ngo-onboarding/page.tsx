@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { NgoOnboardingWizard } from "@/components/onboarding/NgoOnboardingWizard";
+import { NgoOnboardingWizard } from "@/features/ngo/components/NgoOnboardingWizard";
 
 export const metadata = {
   title: "NGO Registration & Onboarding — ResourceBridge",

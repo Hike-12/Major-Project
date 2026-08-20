@@ -4,7 +4,7 @@ import {
   getNgoContext,
   isPlatformAdmin,
   isNgoUser,
-} from "@/lib/services/auth.service";
+} from "@/features/auth/services/auth.service";
 
 export const metadata = {
   title: "Platform Admin — ResourceBridge",

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import {
@@ -9,7 +9,7 @@ import {
   IconUserHeart,
   IconUsers,
 } from "@tabler/icons-react";
-import { useAuth } from "@/lib/auth/use-auth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { NgoMembersView } from "@/features/members/components/NgoMembersView";
 import { BeneficiaryListView } from "@/features/beneficiaries/components/BeneficiaryListView";
 

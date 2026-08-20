@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
+import { ResetPasswordForm } from "@/features/auth/components/ResetPasswordForm";
 
 export const metadata = {
   title: "Set New Password — ResourceBridge",

@@ -1,11 +1,11 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { requireVerifiedNgoUser } from "@/lib/services/auth.service";
+import { requireVerifiedNgoUser } from "@/features/auth/services/auth.service";
 import {
   getBeneficiaryById,
   updateBeneficiary,
   type UpdateBeneficiaryInput,
-} from "@/lib/services/beneficiary.service";
+} from "@/features/beneficiaries/services/beneficiary.service";
 
 export const runtime = "nodejs";
 

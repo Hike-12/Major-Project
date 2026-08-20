@@ -1,6 +1,9 @@
 import { handleApiError, ok } from "@/lib/api/response";
-import { requireNgoUser, isNgoAdmin } from "@/lib/services/auth.service";
-import { listNgoMembers, listNgoInvitations } from "@/lib/services/invitation.service";
+import { requireNgoUser, isNgoAdmin } from "@/features/auth/services/auth.service";
+import {
+  listNgoMembers,
+  listNgoInvitations,
+} from "@/features/members/services/invitation.service";
 
 export const runtime = "nodejs";
 

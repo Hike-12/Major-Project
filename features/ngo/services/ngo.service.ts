@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { AppError, ForbiddenError, ValidationError } from "@/lib/services/errors";
+import { AppError, ForbiddenError, ValidationError } from "@/lib/errors";
 import type { Database } from "@/lib/database.types";
 
 export interface RegisterNgoInput {

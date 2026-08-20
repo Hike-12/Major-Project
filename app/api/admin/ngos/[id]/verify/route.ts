@@ -1,11 +1,11 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { requirePlatformAdmin } from "@/lib/services/auth.service";
+import { requirePlatformAdmin } from "@/features/auth/services/auth.service";
 import {
   updateNgoVerification,
   type NgoVerificationStatus,
 } from "@/features/admin/services/admin-ngo.service";
-import { ValidationError } from "@/lib/services/errors";
+import { ValidationError } from "@/lib/errors";
 
 export const runtime = "nodejs";
 

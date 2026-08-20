@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ValidationError } from "@/lib/services/errors";
+import { ValidationError } from "@/lib/errors";
 
 /**
  * Parse and validate a JSON request body against a Zod schema.

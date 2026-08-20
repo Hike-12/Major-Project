@@ -4,7 +4,7 @@ import { createClient as createServerClient } from "@/lib/supabase/server";
 import {
   acceptInvitationForExistingUser,
   registerAndAcceptInvitation,
-} from "@/lib/services/invitation.service";
+} from "@/features/members/services/invitation.service";
 
 export const runtime = "nodejs";
 

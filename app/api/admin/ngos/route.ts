@@ -1,6 +1,6 @@
-﻿import { type NextRequest } from "next/server";
+import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { requirePlatformAdmin } from "@/lib/services/auth.service";
+import { requirePlatformAdmin } from "@/features/auth/services/auth.service";
 import {
   listNgosForAdmin,
   type NgoVerificationStatus,

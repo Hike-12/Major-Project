@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { getInvitationByToken } from "@/lib/services/invitation.service";
+import { getInvitationByToken } from "@/features/members/services/invitation.service";
 
 export const runtime = "nodejs";
 

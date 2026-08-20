@@ -1,5 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
-import { AppError, NotFoundError, ValidationError } from "@/lib/services/errors";
+import { AppError, NotFoundError, ValidationError } from "@/lib/errors";
 import type { Database } from "@/lib/database.types";
 
 export type NgoVerificationStatus =

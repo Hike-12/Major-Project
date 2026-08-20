@@ -1,8 +1,8 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
-import { requireNgoAdmin } from "@/lib/services/auth.service";
-import { createNgoInvitation } from "@/lib/services/invitation.service";
-import { ValidationError } from "@/lib/services/errors";
+import { requireNgoAdmin } from "@/features/auth/services/auth.service";
+import { createNgoInvitation } from "@/features/members/services/invitation.service";
+import { ValidationError } from "@/lib/errors";
 
 export const runtime = "nodejs";
 

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Application error hierarchy.
  *
  * Route handlers catch these and map them to the platform's API response

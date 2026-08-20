@@ -4,9 +4,9 @@ import {
   registerNgo,
   type FileUploadPayload,
   type RegisterNgoInput,
-} from "@/lib/services/ngo.service";
+} from "@/features/ngo/services/ngo.service";
 import { createClient as createServerClient } from "@/lib/supabase/server";
-import { ValidationError } from "@/lib/services/errors";
+import { ValidationError } from "@/lib/errors";
 
 export const runtime = "nodejs";
 

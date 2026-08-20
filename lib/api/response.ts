@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AppError } from "@/lib/services/errors";
+import { AppError } from "@/lib/errors";
 
 /**
  * Platform API response contract.

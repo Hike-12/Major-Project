@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,7 +10,7 @@ import {
   IconBuildingCommunity,
   IconEdit,
 } from "@tabler/icons-react";
-import { useAuth } from "@/lib/auth/use-auth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 import { toast } from "@/lib/toast";
 import { NgoResubmitModal } from "@/features/ngo/components/NgoResubmitModal";
 

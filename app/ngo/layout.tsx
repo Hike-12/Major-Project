@@ -5,7 +5,7 @@ import {
   isPlatformAdmin,
   isNgoUser,
   isNgoVerified,
-} from "@/lib/services/auth.service";
+} from "@/features/auth/services/auth.service";
 
 export const metadata = {
   title: "NGO Workspace — ResourceBridge",

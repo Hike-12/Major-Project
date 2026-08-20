@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { LoginForm } from "@/components/auth/LoginForm";
+import { LoginForm } from "@/features/auth/components/LoginForm";
 
 export const metadata = {
   title: "Log in — ResourceBridge",
