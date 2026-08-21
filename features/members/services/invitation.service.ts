@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError, ForbiddenError, NotFoundError, ValidationError } from "@/lib/errors";
 import { sendNgoInvitationEmail } from "./email.service";
+import { recordAuditEvent, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from "@/features/audit";
 
 export interface InviteMemberInput {
   email: string;
@@ -207,6 +208,18 @@ export async function createNgoInvitation(
     invitationToken: token,
   });
 
+  await recordAuditEvent({
+    actorUserId: inviterUserId,
+    organizationId: inviterNgoId,
+    action: AUDIT_ACTIONS.MEMBER_INVITED,
+    entityType: AUDIT_ENTITY_TYPES.NGO_INVITATION,
+    entityId: invite.id,
+    metadata: {
+      invitedEmail: email,
+      role: invite.role,
+    },
+  });
+
   return {
     id: invite.id,
     email: invite.email,
@@ -220,12 +233,16 @@ export async function createNgoInvitation(
 /**
  * Cancel a pending invitation.
  */
-export async function cancelNgoInvitation(inviterNgoId: string, invitationId: string) {
+export async function cancelNgoInvitation(
+  inviterNgoId: string,
+  invitationId: string,
+  actorUserId?: string,
+) {
   const admin = createAdminClient();
 
   const { data: invite } = await admin
     .from("ngo_invitations")
-    .select("id, ngo_id, status")
+    .select("id, ngo_id, status, email")
     .eq("id", invitationId)
     .maybeSingle();
 
@@ -244,6 +261,19 @@ export async function cancelNgoInvitation(inviterNgoId: string, invitationId: st
 
   if (error) {
     throw new AppError("DATABASE_ERROR", error.message, 500);
+  }
+
+  if (actorUserId) {
+    await recordAuditEvent({
+      actorUserId,
+      organizationId: inviterNgoId,
+      action: AUDIT_ACTIONS.MEMBER_INVITATION_CANCELLED,
+      entityType: AUDIT_ENTITY_TYPES.NGO_INVITATION,
+      entityId: invitationId,
+      metadata: {
+        cancelledEmail: invite.email,
+      },
+    });
   }
 
   return { success: true };
@@ -303,6 +333,17 @@ export async function resendNgoInvitation(
     inviterName: inviterProfile?.full_name || "An NGO Administrator",
     ngoName: ngo?.name || "the NGO",
     invitationToken: newToken,
+  });
+
+  await recordAuditEvent({
+    actorUserId: inviterUserId,
+    organizationId: inviterNgoId,
+    action: AUDIT_ACTIONS.MEMBER_INVITATION_RESENT,
+    entityType: AUDIT_ENTITY_TYPES.NGO_INVITATION,
+    entityId: invitationId,
+    metadata: {
+      invitedEmail: invite.email,
+    },
   });
 
   return { success: true, expiresAt: newExpiresAt };
@@ -399,6 +440,20 @@ export async function acceptInvitationForExistingUser(
     throw new AppError("ACCEPTANCE_FAILED", error.message, 400);
   }
 
+  const acceptedResult = result as { ngo_id?: string; ngo_name?: string } | null;
+
+  await recordAuditEvent({
+    actorUserId: userId,
+    organizationId: acceptedResult?.ngo_id || null,
+    action: AUDIT_ACTIONS.MEMBER_INVITATION_ACCEPTED,
+    entityType: AUDIT_ENTITY_TYPES.NGO_MEMBER,
+    entityId: userId,
+    metadata: {
+      email: authEmail,
+      ngoName: acceptedResult?.ngo_name || null,
+    },
+  });
+
   return result;
 }
 
@@ -481,6 +536,20 @@ export async function registerAndAcceptInvitation(
     if (acceptError) {
       throw new AppError("DATABASE_ERROR", acceptError.message, 500);
     }
+
+    const acceptedResult = result as { ngo_name?: string } | null;
+
+    await recordAuditEvent({
+      actorUserId: createdUserId,
+      organizationId: invite.ngo_id,
+      action: AUDIT_ACTIONS.MEMBER_INVITATION_ACCEPTED,
+      entityType: AUDIT_ENTITY_TYPES.NGO_MEMBER,
+      entityId: createdUserId,
+      metadata: {
+        email: invite.email,
+        ngoName: acceptedResult?.ngo_name || null,
+      },
+    });
 
     return {
       success: true,

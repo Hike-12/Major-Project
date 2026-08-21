@@ -13,7 +13,7 @@ export async function DELETE(
     const ctx = await requireNgoAdmin();
     const { id } = await params;
 
-    const result = await cancelNgoInvitation(ctx.ngo.ngo.id, id);
+    const result = await cancelNgoInvitation(ctx.ngo.ngo.id, id, ctx.user.id);
 
     return ok(result);
   } catch (error) {

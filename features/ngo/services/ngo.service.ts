@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError, ForbiddenError, ValidationError } from "@/lib/errors";
 import type { Database } from "@/lib/database.types";
+import { recordAuditEvent, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from "@/features/audit";
 
 export interface RegisterNgoInput {
   fullName?: string;
@@ -199,6 +200,18 @@ export async function registerNgo(
       );
     }
 
+    await recordAuditEvent({
+      actorUserId: userId,
+      organizationId: ngo.id,
+      action: AUDIT_ACTIONS.NGO_CREATED,
+      entityType: AUDIT_ENTITY_TYPES.NGO,
+      entityId: ngo.id,
+      metadata: {
+        ngoName: ngo.name,
+        contactEmail: ngo.email,
+      },
+    });
+
     return {
       userId,
       ngoId: ngo.id,
@@ -294,6 +307,17 @@ export async function resubmitNgo(
     throw new AppError("DATABASE_ERROR", error.message, 500);
   }
 
+  await recordAuditEvent({
+    actorUserId: userId,
+    organizationId: input.ngoId,
+    action: AUDIT_ACTIONS.NGO_RESUBMITTED,
+    entityType: AUDIT_ENTITY_TYPES.NGO,
+    entityId: input.ngoId,
+    metadata: {
+      ngoName: input.name,
+    },
+  });
+
   return updatedNgo;
 }
 
@@ -356,6 +380,17 @@ export async function updatePendingNgoDetails(
   if (error) {
     throw new AppError("DATABASE_ERROR", error.message, 500);
   }
+
+  await recordAuditEvent({
+    actorUserId: userId,
+    organizationId: ngoId,
+    action: AUDIT_ACTIONS.NGO_UPDATED,
+    entityType: AUDIT_ENTITY_TYPES.NGO,
+    entityId: ngoId,
+    metadata: {
+      ngoName: updated.name,
+    },
+  });
 
   return updated;
 }

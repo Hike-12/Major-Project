@@ -8,6 +8,39 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      audit_logs: {
+        Row: {
+          id: string;
+          actor_user_id: string;
+          organization_id: string | null;
+          action: string;
+          entity_type: string;
+          entity_id: string | null;
+          metadata: Json;
+          created_at: string;
+        }
+        Insert: {
+          id?: string;
+          actor_user_id: string;
+          organization_id?: string | null;
+          action: string;
+          entity_type: string;
+          entity_id?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        }
+        Update: {
+          id?: string;
+          actor_user_id?: string;
+          organization_id?: string | null;
+          action?: string;
+          entity_type?: string;
+          entity_id?: string | null;
+          metadata?: Json;
+          created_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"audit_logs_actor_user_id_fkey","columns":["actor_user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"audit_logs_organization_id_fkey","columns":["organization_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
+      }
       beneficiaries: {
         Row: {
           id: string;
@@ -237,6 +270,10 @@ export type Database = {
       is_platform_admin: {
         Args: {  }
         Returns: boolean
+      }
+      prevent_audit_logs_mutation: {
+        Args: {  }
+        Returns: unknown
       }
       resubmit_ngo_verification: {
         Args: { p_ngo_id: string; p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }

@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError, NotFoundError, ValidationError } from "@/lib/errors";
 import type { Database } from "@/lib/database.types";
+import { recordAuditEvent, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from "@/features/audit";
 
 export type BeneficiaryRow = Database["public"]["Tables"]["beneficiaries"]["Row"];
 
@@ -303,6 +304,19 @@ export async function createBeneficiary(
     );
   }
 
+  await recordAuditEvent({
+    actorUserId: creatorUserId,
+    organizationId: ngoId,
+    action: AUDIT_ACTIONS.BENEFICIARY_CREATED,
+    entityType: AUDIT_ENTITY_TYPES.BENEFICIARY,
+    entityId: beneficiary.id,
+    metadata: {
+      fullName: beneficiary.full_name,
+      city: beneficiary.city,
+      status: beneficiary.status,
+    },
+  });
+
   return {
     duplicateDetected: false,
     beneficiary,
@@ -316,12 +330,13 @@ export async function updateBeneficiary(
   ngoId: string,
   beneficiaryId: string,
   input: UpdateBeneficiaryInput,
+  actorUserId?: string,
 ) {
   const admin = createAdminClient();
 
   const { data: existing } = await admin
     .from("beneficiaries")
-    .select("id")
+    .select("id, created_by")
     .eq("id", beneficiaryId)
     .eq("ngo_id", ngoId)
     .maybeSingle();
@@ -368,6 +383,21 @@ export async function updateBeneficiary(
     );
   }
 
+  const effectiveActorId = actorUserId || existing.created_by;
+  if (effectiveActorId) {
+    await recordAuditEvent({
+      actorUserId: effectiveActorId,
+      organizationId: ngoId,
+      action: AUDIT_ACTIONS.BENEFICIARY_UPDATED,
+      entityType: AUDIT_ENTITY_TYPES.BENEFICIARY,
+      entityId: beneficiaryId,
+      metadata: {
+        fullName: updated.full_name,
+        updatedFields: Object.keys(input),
+      },
+    });
+  }
+
   return updated;
 }
 
@@ -378,12 +408,13 @@ export async function setBeneficiaryStatus(
   ngoId: string,
   beneficiaryId: string,
   status: "ACTIVE" | "INACTIVE",
+  actorUserId?: string,
 ) {
   const admin = createAdminClient();
 
   const { data: existing } = await admin
     .from("beneficiaries")
-    .select("id, status")
+    .select("id, status, created_by")
     .eq("id", beneficiaryId)
     .eq("ngo_id", ngoId)
     .maybeSingle();
@@ -412,6 +443,24 @@ export async function setBeneficiaryStatus(
       error?.message || "Failed to update beneficiary status.",
       500,
     );
+  }
+
+  const effectiveActorId = actorUserId || existing.created_by;
+  if (effectiveActorId) {
+    await recordAuditEvent({
+      actorUserId: effectiveActorId,
+      organizationId: ngoId,
+      action:
+        status === "INACTIVE"
+          ? AUDIT_ACTIONS.BENEFICIARY_DEACTIVATED
+          : AUDIT_ACTIONS.BENEFICIARY_REACTIVATED,
+      entityType: AUDIT_ENTITY_TYPES.BENEFICIARY,
+      entityId: beneficiaryId,
+      metadata: {
+        previousStatus: existing.status,
+        newStatus: status,
+      },
+    });
   }
 
   return updated;

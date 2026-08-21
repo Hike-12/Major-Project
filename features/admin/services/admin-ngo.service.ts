@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError, NotFoundError, ValidationError } from "@/lib/errors";
 import type { Database } from "@/lib/database.types";
+import { recordAuditEvent, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from "@/features/audit";
 
 export type NgoVerificationStatus =
   Database["public"]["Enums"]["ngo_verification_status"];
@@ -167,7 +168,7 @@ export async function updateNgoVerification(
 
   const { data: existing, error: findErr } = await admin
     .from("ngos")
-    .select("id, name")
+    .select("id, name, verification_status")
     .eq("id", ngoId)
     .maybeSingle();
 
@@ -199,6 +200,29 @@ export async function updateNgoVerification(
   if (updateErr) {
     throw new AppError("DATABASE_ERROR", updateErr.message, 500);
   }
+
+  const auditAction =
+    status === "VERIFIED"
+      ? AUDIT_ACTIONS.NGO_VERIFICATION_APPROVED
+      : status === "REJECTED"
+        ? AUDIT_ACTIONS.NGO_VERIFICATION_REJECTED
+        : status === "SUSPENDED"
+          ? AUDIT_ACTIONS.NGO_VERIFICATION_SUSPENDED
+          : AUDIT_ACTIONS.NGO_VERIFICATION_SUBMITTED;
+
+  await recordAuditEvent({
+    actorUserId: adminUserId,
+    organizationId: ngoId,
+    action: auditAction,
+    entityType: AUDIT_ENTITY_TYPES.NGO,
+    entityId: ngoId,
+    metadata: {
+      ngoName: updated.name,
+      previousStatus: existing.verification_status,
+      newStatus: status,
+      rejectionReason: updatePayload.verification_rejection_reason,
+    },
+  });
 
   return {
     id: updated.id,

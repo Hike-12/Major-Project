@@ -29,7 +29,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const { ngo } = await requireVerifiedNgoUser();
+    const { ngo, user } = await requireVerifiedNgoUser();
     const { id } = await params;
 
     const body = await request.json().catch(() => ({}));
@@ -48,7 +48,7 @@ export async function PATCH(
       notes: body.notes,
     };
 
-    const updated = await updateBeneficiary(ngo.ngo.id, id, input);
+    const updated = await updateBeneficiary(ngo.ngo.id, id, input, user.id);
     return ok(updated);
   } catch (error) {
     return handleApiError(error);
