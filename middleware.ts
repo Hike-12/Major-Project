@@ -29,6 +29,7 @@ export async function middleware(request: NextRequest) {
   if (
     user &&
     (pathname === "/login" ||
+      pathname === "/signup" ||
       pathname === "/forgot-password" ||
       pathname === "/reset-password")
   ) {

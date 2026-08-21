@@ -122,7 +122,7 @@ export function LoginForm(): React.JSX.Element {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-4"
       aria-label="Log in to ResourceBridge"
     >
       {serverError ? (

@@ -42,12 +42,12 @@ export default function LoginPage(): React.JSX.Element {
             Welcome back
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Sign in to access your NGO workspace or Platform Admin portal.
+            Sign in to access your NGO workspace or community dashboard.
           </p>
         </div>
 
         {/* Card Container */}
-        <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
+        <div className="rounded-xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           <Suspense
             fallback={
               <div className="h-48 flex items-center justify-center text-sm text-muted-foreground">
@@ -60,14 +60,23 @@ export default function LoginPage(): React.JSX.Element {
         </div>
 
         {/* Bottom helper text */}
-        <div className="mt-6 text-center text-xs text-muted-foreground">
+        <div className="mt-6 flex flex-col items-center gap-2 text-center text-xs text-muted-foreground">
           <p>
-            Looking to register your NGO?{" "}
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/signup"
+              className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
+            >
+              Sign up
+            </Link>
+          </p>
+          <p>
+            Looking to register an organization?{" "}
             <Link
               href="/ngo-onboarding"
               className="font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
             >
-              Get started here
+              Onboard your NGO
             </Link>
           </p>
         </div>
