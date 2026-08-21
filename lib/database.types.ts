@@ -252,7 +252,7 @@ export type Database = {
       ngo_invitation_status: "PENDING" | "ACCEPTED" | "EXPIRED" | "CANCELLED"
       ngo_role: "NGO_ADMIN" | "NGO_MEMBER"
       ngo_verification_status: "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED"
-      user_platform_role: "NGO" | "PLATFORM_ADMIN"
+      user_platform_role: "USER" | "PLATFORM_ADMIN"
     }
     CompositeTypes: {}
   }

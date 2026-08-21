@@ -10,6 +10,8 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/admin/") ||
     pathname === "/ngo" ||
     pathname.startsWith("/ngo/") ||
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/") ||
     pathname === "/pending-verification" ||
     pathname.startsWith("/pending-verification/") ||
     pathname === "/rejected-verification" ||
@@ -39,9 +41,38 @@ export async function middleware(request: NextRequest) {
 
       if (profile?.role === "PLATFORM_ADMIN") {
         return NextResponse.redirect(new URL("/admin", request.url));
-      } else {
-        return NextResponse.redirect(new URL("/ngo", request.url));
       }
+
+      const { data: member } = await supabase
+        .from("ngo_members")
+        .select("ngo_id, ngos(verification_status)")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (member) {
+        interface JoinedNgo {
+          verification_status: string;
+        }
+        const ngo = Array.isArray(member.ngos)
+          ? (member.ngos[0] as unknown as JoinedNgo)
+          : (member.ngos as unknown as JoinedNgo);
+
+        if (ngo?.verification_status === "VERIFIED") {
+          return NextResponse.redirect(new URL("/ngo", request.url));
+        }
+        if (ngo?.verification_status === "PENDING") {
+          return NextResponse.redirect(new URL("/pending-verification", request.url));
+        }
+        if (
+          ngo?.verification_status === "REJECTED" ||
+          ngo?.verification_status === "SUSPENDED"
+        ) {
+          return NextResponse.redirect(new URL("/rejected-verification", request.url));
+        }
+      }
+
+      // General authenticated user without NGO membership
+      return NextResponse.redirect(new URL("/dashboard", request.url));
     }
   }
 

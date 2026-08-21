@@ -91,7 +91,6 @@ export function LoginForm(): React.JSX.Element {
           return;
         }
         if (
-          authData.profile.role === "NGO" &&
           authData.ngo?.verification_status === "VERIFIED" &&
           (redirectTo === "/ngo" || redirectTo.startsWith("/ngo/"))
         ) {
@@ -100,8 +99,8 @@ export function LoginForm(): React.JSX.Element {
           return;
         }
         if (
-          authData.profile.role === "NGO" &&
-          !authData.ngo &&
+          redirectTo === "/dashboard" ||
+          redirectTo.startsWith("/dashboard/") ||
           redirectTo.startsWith("/ngo-onboarding")
         ) {
           router.push(redirectTo);

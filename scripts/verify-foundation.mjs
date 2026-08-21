@@ -104,8 +104,8 @@ async function main() {
     .eq("id", userA.id)
     .single();
   check(
-    "signup auto-creates profile (role NGO)",
-    !profileAErr && profileA?.role === "NGO",
+    "signup auto-creates profile (role USER)",
+    !profileAErr && profileA?.role === "USER",
     profileAErr?.message,
   );
 

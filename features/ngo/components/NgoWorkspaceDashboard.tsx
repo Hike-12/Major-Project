@@ -9,15 +9,20 @@ import {
   IconUserHeart,
   IconUsers,
 } from "@tabler/icons-react";
+import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { NgoMembersView } from "@/features/members/components/NgoMembersView";
 import { BeneficiaryListView } from "@/features/beneficiaries/components/BeneficiaryListView";
 
 export function NgoWorkspaceDashboard(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<"beneficiaries" | "members">(
-    "beneficiaries",
+  const searchParams = useSearchParams();
+  const [internalTab, setInternalTab] = useState<"beneficiaries" | "members" | null>(
+    null,
   );
+
+  const tabParam = searchParams.get("tab");
+  const activeTab = internalTab ?? (tabParam === "members" ? "members" : "beneficiaries");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -68,7 +73,7 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
         <div className="flex items-center gap-2 mb-6 border-b border-border">
           <button
             type="button"
-            onClick={() => setActiveTab("beneficiaries")}
+            onClick={() => setInternalTab("beneficiaries")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
               activeTab === "beneficiaries"
                 ? "border-primary text-primary"
@@ -81,7 +86,7 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
 
           <button
             type="button"
-            onClick={() => setActiveTab("members")}
+            onClick={() => setInternalTab("members")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
               activeTab === "members"
                 ? "border-primary text-primary"

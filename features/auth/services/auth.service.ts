@@ -59,8 +59,8 @@ export function isPlatformAdmin(profile: ProfileRow): boolean {
   return profile.role === "PLATFORM_ADMIN";
 }
 
-export function isNgoUser(profile: ProfileRow): boolean {
-  return profile.role === "NGO";
+export function isNgoUser(ngo: NgoMembership | null | undefined): boolean {
+  return Boolean(ngo);
 }
 
 export function isNgoAdmin(membership: NgoMemberRow): boolean {
@@ -73,7 +73,7 @@ export function isNgoVerified(ngo: NgoRow): boolean {
 
 /**
  * Resolve the current user's NGO membership, or null if none exists.
- * Safe for platform admins (who never hold an NGO membership).
+ * Safe for platform admins and general users (who do not hold an NGO membership).
  */
 export async function getNgoContext(
   supabase: ServerClient,
@@ -115,14 +115,11 @@ export async function requirePlatformAdmin(): Promise<AuthContext> {
 }
 
 /**
- * Require the signed-in user to be an NGO user who is a member of an NGO.
+ * Require the signed-in user to be a member of an NGO.
  * Attaches the NGO membership + NGO row to the context.
  */
 export async function requireNgoUser(): Promise<NgoUserContext> {
   const ctx = await getAuthContext();
-  if (!isNgoUser(ctx.profile)) {
-    throw new ForbiddenError("An NGO account is required for this action.");
-  }
   const ngo = await getNgoContext(ctx.supabase, ctx.user.id);
   if (!ngo) {
     throw new ForbiddenError("User is not a member of any NGO.");

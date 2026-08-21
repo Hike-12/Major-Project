@@ -74,16 +74,13 @@ async function signIn(email, password = PASSWORD) {
 function resolveDestination(profile, ngo) {
   if (!profile) return "/login";
   if (profile.role === "PLATFORM_ADMIN") return "/admin";
-  if (profile.role === "NGO") {
-    if (!ngo) return "/ngo-onboarding";
-    if (ngo.verification_status === "VERIFIED") return "/ngo";
-    if (ngo.ngo?.verification_status === "VERIFIED") return "/ngo";
-    if (ngo.verification_status === "PENDING") return "/pending-verification";
-    if (ngo.ngo?.verification_status === "PENDING") return "/pending-verification";
-    if (ngo.verification_status === "REJECTED") return "/rejected-verification";
-    if (ngo.ngo?.verification_status === "REJECTED") return "/rejected-verification";
+  if (ngo) {
+    const status = ngo.verification_status || ngo.ngo?.verification_status;
+    if (status === "VERIFIED") return "/ngo";
+    if (status === "PENDING") return "/pending-verification";
+    if (status === "REJECTED" || status === "SUSPENDED") return "/rejected-verification";
   }
-  return "/login";
+  return "/dashboard";
 }
 
 async function main() {
@@ -312,7 +309,7 @@ async function main() {
   check(
     13,
     "Session persistence resolves user & profile across requests",
-    refreshedUser?.user?.id === ngoAdminUser.id && refreshedProfile?.role === "NGO",
+    refreshedUser?.user?.id === ngoAdminUser.id && refreshedProfile?.role === "USER",
   );
 
   // Test 14: Logout followed by protected-route access
@@ -352,7 +349,7 @@ async function main() {
     Boolean(resetSession?.properties?.action_link),
   );
 
-  // Test 17: Incomplete NGO onboarding state routing
+  // Test 17: General user without NGO membership routed to /dashboard
   const { data: incompleteProfile } = await admin
     .from("profiles")
     .select("*")
@@ -361,8 +358,8 @@ async function main() {
   const incompleteDest = resolveDestination(incompleteProfile, null);
   check(
     17,
-    "Incomplete NGO user routed to /ngo-onboarding",
-    incompleteDest === "/ngo-onboarding",
+    "General authenticated user without NGO membership routed to /dashboard",
+    incompleteDest === "/dashboard",
     `Dest: ${incompleteDest}`,
   );
 

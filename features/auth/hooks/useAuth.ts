@@ -14,7 +14,7 @@ export interface AuthMeData {
   profile: {
     id: string;
     full_name: string;
-    role: "NGO" | "PLATFORM_ADMIN";
+    role: "USER" | "PLATFORM_ADMIN";
   };
   ngo: {
     id: string;
@@ -37,8 +37,7 @@ export function resolveDestination(data: AuthMeData | null | undefined): string 
   if (!data) return "/login";
   if (data.profile.role === "PLATFORM_ADMIN") return "/admin";
 
-  if (data.profile.role === "NGO") {
-    if (!data.ngo) return "/ngo-onboarding";
+  if (data.ngo) {
     if (data.ngo.verification_status === "VERIFIED") return "/ngo";
     if (data.ngo.verification_status === "PENDING") return "/pending-verification";
     if (
@@ -49,7 +48,8 @@ export function resolveDestination(data: AuthMeData | null | undefined): string 
     }
   }
 
-  return "/login";
+  // General authenticated user without an NGO membership
+  return "/dashboard";
 }
 
 async function fetchAuthMe(): Promise<AuthMeData | null> {
@@ -97,18 +97,13 @@ export function useAuth() {
 
   const isAuthenticated = Boolean(data?.user);
   const isPlatformAdmin = data?.profile?.role === "PLATFORM_ADMIN";
-  const isNgoUser = data?.profile?.role === "NGO";
-  const isVerifiedNgo = Boolean(
-    isNgoUser && data?.ngo?.verification_status === "VERIFIED",
-  );
-  const isPendingNgo = Boolean(isNgoUser && data?.ngo?.verification_status === "PENDING");
-  const isRejectedNgo = Boolean(
-    isNgoUser && data?.ngo?.verification_status === "REJECTED",
-  );
-  const isSuspendedNgo = Boolean(
-    isNgoUser && data?.ngo?.verification_status === "SUSPENDED",
-  );
-  const isIncompleteNgo = Boolean(isNgoUser && !data?.ngo);
+  const isNgoUser = Boolean(data?.ngo);
+  const isGeneralUser = Boolean(isAuthenticated && !isPlatformAdmin && !data?.ngo);
+  const isVerifiedNgo = Boolean(data?.ngo?.verification_status === "VERIFIED");
+  const isPendingNgo = Boolean(data?.ngo?.verification_status === "PENDING");
+  const isRejectedNgo = Boolean(data?.ngo?.verification_status === "REJECTED");
+  const isSuspendedNgo = Boolean(data?.ngo?.verification_status === "SUSPENDED");
+  const isIncompleteNgo = Boolean(!data?.ngo);
   const destination = resolveDestination(data);
 
   const logout = useCallback(
@@ -141,6 +136,7 @@ export function useAuth() {
     isAuthenticated,
     isPlatformAdmin,
     isNgoUser,
+    isGeneralUser,
     isVerifiedNgo,
     isPendingNgo,
     isRejectedNgo,

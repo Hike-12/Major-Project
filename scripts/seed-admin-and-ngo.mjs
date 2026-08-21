@@ -1,4 +1,4 @@
-﻿import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -92,7 +92,7 @@ async function main() {
   const { error: ngoProfErr } = await admin
     .from("profiles")
     .update({
-      role: "NGO",
+      role: "USER",
       full_name: "NGO Representative",
     })
     .eq("id", ngoId);
@@ -100,7 +100,7 @@ async function main() {
   if (ngoProfErr) {
     throw new Error(`Failed to update NGO profile: ${ngoProfErr.message}`);
   }
-  console.log("NGO profile role updated to NGO.");
+  console.log("NGO profile role updated to USER.");
 
   console.log("\n4. Verifying sign-in authentication via GoTrue client...");
   const authClient = createClient(url, pubKey);

@@ -3,7 +3,6 @@ import {
   getAuthContext,
   getNgoContext,
   isNgoAdmin,
-  isNgoUser,
   isNgoVerified,
 } from "@/features/auth/services/auth.service";
 import { handleApiError } from "@/lib/api/response";
@@ -18,7 +17,7 @@ export async function GET() {
   try {
     const { user, profile, supabase } = await getAuthContext();
 
-    const ngo = isNgoUser(profile) ? await getNgoContext(supabase, user.id) : null;
+    const ngo = await getNgoContext(supabase, user.id);
 
     return NextResponse.json({
       data: {

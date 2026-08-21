@@ -3,7 +3,6 @@ import {
   getAuthContext,
   getNgoContext,
   isPlatformAdmin,
-  isNgoUser,
   isNgoVerified,
 } from "@/features/auth/services/auth.service";
 
@@ -25,30 +24,30 @@ export default async function NgoLayout({ children }: { children: React.ReactNod
     redirect("/admin");
   }
 
-  // If NGO user, check NGO membership and verification state
-  if (isNgoUser(auth.profile)) {
-    const ngo = await getNgoContext(auth.supabase, auth.user.id);
+  const ngo = await getNgoContext(auth.supabase, auth.user.id);
 
-    // Incomplete onboarding
-    if (!ngo) {
-      redirect("/ngo-onboarding");
-    }
-
-    // Pending verification
-    if (ngo.ngo.verification_status === "PENDING") {
-      redirect("/pending-verification");
-    }
-
-    // Rejected verification
-    if (ngo.ngo.verification_status === "REJECTED") {
-      redirect("/rejected-verification");
-    }
-
-    // Verified NGO
-    if (isNgoVerified(ngo.ngo)) {
-      return <>{children}</>;
-    }
+  // General user without NGO membership
+  if (!ngo) {
+    redirect("/dashboard");
   }
 
-  redirect("/login");
+  // Pending verification
+  if (ngo.ngo.verification_status === "PENDING") {
+    redirect("/pending-verification");
+  }
+
+  // Rejected or suspended verification
+  if (
+    ngo.ngo.verification_status === "REJECTED" ||
+    ngo.ngo.verification_status === "SUSPENDED"
+  ) {
+    redirect("/rejected-verification");
+  }
+
+  // Verified NGO
+  if (isNgoVerified(ngo.ngo)) {
+    return <>{children}</>;
+  }
+
+  redirect("/dashboard");
 }

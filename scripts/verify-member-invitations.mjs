@@ -52,7 +52,7 @@ function check(testNum, name, ok, detail = "") {
   if (!ok) failures += 1;
 }
 
-async function createUser(email, fullName = "Test User", role = "NGO") {
+async function createUser(email, fullName = "Test User", role = "USER") {
   const { data, error } = await admin.auth.admin.createUser({
     email,
     password: PASSWORD,

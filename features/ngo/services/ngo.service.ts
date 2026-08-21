@@ -116,7 +116,7 @@ export async function registerNgo(
       await admin.from("profiles").upsert({
         id: userId,
         full_name: input.fullName.trim(),
-        role: "NGO",
+        role: "USER",
       });
     } else {
       const { data: existingMembership } = await admin

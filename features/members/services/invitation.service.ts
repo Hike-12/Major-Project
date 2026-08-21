@@ -467,7 +467,7 @@ export async function registerAndAcceptInvitation(
     await admin.from("profiles").upsert({
       id: createdUserId,
       full_name: input.fullName.trim(),
-      role: "NGO",
+      role: "USER",
     });
 
     const { data: result, error: acceptError } = await admin.rpc(

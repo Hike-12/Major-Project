@@ -196,8 +196,8 @@ async function main() {
     .single();
   check(
     13,
-    "Authenticated pending user correctly identifies as NGO role",
-    userProfile?.role === "NGO",
+    "Authenticated pending user correctly identifies as USER platform role",
+    userProfile?.role === "USER",
   );
 
   // Test 15: Pending NGO cannot manipulate verification status directly
