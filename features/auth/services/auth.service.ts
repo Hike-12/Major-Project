@@ -146,7 +146,9 @@ export async function requireVerifiedNgoUser(): Promise<NgoUserContext> {
     throw new ForbiddenError(
       ctx.ngo.ngo.verification_status === "PENDING"
         ? "NGO verification is pending review."
-        : "NGO verification was rejected.",
+        : ctx.ngo.ngo.verification_status === "SUSPENDED"
+          ? "NGO organization is currently suspended."
+          : "NGO verification was rejected.",
     );
   }
   return ctx;

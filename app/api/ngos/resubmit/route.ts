@@ -15,10 +15,9 @@ export async function POST(request: NextRequest) {
     // Use requireNgoAdmin to get the authenticated user context including the
     // supabase client — this is critical because resubmit_ngo_verification()
     // depends on auth.uid() inside the RPC.
-    const { user, supabase } = await requireNgoAdmin();
+    const { user, supabase, ngo } = await requireNgoAdmin();
 
     const formData = await request.formData();
-    const ngoId = formData.get("ngoId") as string | null;
     const name = formData.get("name") as string | null;
     const description = formData.get("description") as string | null;
     const contactEmail = formData.get("contactEmail") as string | null;
@@ -32,9 +31,6 @@ export async function POST(request: NextRequest) {
 
     const file = formData.get("proof") as File | null;
 
-    if (!ngoId) {
-      throw new ValidationError("NGO ID is required.");
-    }
     if (!name || name.trim().length === 0) {
       throw new ValidationError("NGO name is required.");
     }
@@ -51,7 +47,7 @@ export async function POST(request: NextRequest) {
     }
 
     const input: ResubmitNgoInput = {
-      ngoId,
+      ngoId: ngo.ngo.id,
       name,
       description: description || undefined,
       contactEmail: contactEmail || undefined,
