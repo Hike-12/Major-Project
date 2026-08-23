@@ -109,9 +109,12 @@ export function useAuth() {
   const logout = useCallback(
     async (options?: { silent?: boolean }) => {
       try {
-        await supabase.auth.signOut();
         // Clear SSR session cookies
-        await fetch("/api/auth/logout", { method: "POST" });
+        const response = await fetch("/api/auth/logout", { method: "POST" });
+        if (!response.ok) {
+          throw new Error("Unable to record logout audit event.");
+        }
+        await supabase.auth.signOut();
         queryClient.setQueryData(["auth", "me"], null);
         queryClient.invalidateQueries();
         if (!options?.silent) {

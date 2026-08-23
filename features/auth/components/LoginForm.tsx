@@ -69,6 +69,11 @@ export function LoginForm(): React.JSX.Element {
         return;
       }
 
+      const auditResponse = await fetch("/api/auth/audit-login", { method: "POST" });
+      if (!auditResponse.ok) {
+        throw new Error("Unable to record login audit event.");
+      }
+
       // Fetch user profile and NGO context to resolve destination
       const res = await fetch("/api/auth/me");
       if (!res.ok) {

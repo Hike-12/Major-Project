@@ -57,6 +57,11 @@ Audit logs must only capture **meaningful state-changing business operations**:
    - Beneficiary record updates (`BENEFICIARY_UPDATED`).
    - Beneficiary deactivation / soft-archival (`BENEFICIARY_DEACTIVATED`).
    - Beneficiary reactivation (`BENEFICIARY_REACTIVATED`).
+5. **Donation Operations:**
+
+- Donation creation (`DONATION_CREATED`).
+- Donation cancellation (`DONATION_CANCELLED`).
+- Automatic donation expiry (`DONATION_EXPIRED`).
 
 ---
 
@@ -120,6 +125,9 @@ Actions follow the strict `DOMAIN_VERB` format:
 - `BENEFICIARY_UPDATED`
 - `BENEFICIARY_DEACTIVATED`
 - `BENEFICIARY_REACTIVATED`
+- `DONATION_CREATED`
+- `DONATION_CANCELLED`
+- `DONATION_EXPIRED`
 
 ### 5.2 Entity Naming Convention
 
@@ -128,6 +136,7 @@ Actions follow the strict `DOMAIN_VERB` format:
 - `NGO_MEMBER`
 - `NGO_INVITATION`
 - `BENEFICIARY`
+- `DONATION`
 
 ---
 
