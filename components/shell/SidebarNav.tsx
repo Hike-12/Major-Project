@@ -15,6 +15,7 @@ import {
   IconShieldLock,
   IconFileCheck,
   IconHistory,
+  IconBoxSeam,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -83,6 +84,11 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
           icon: IconUserHeart,
         },
         {
+          label: "Available Donations",
+          href: "/ngo?tab=donations",
+          icon: IconBoxSeam,
+        },
+        {
           label: "Team & Members",
           href: "/ngo?tab=members",
           icon: IconUsers,
@@ -115,9 +121,8 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
       },
       {
         label: "My Donations",
-        href: "/dashboard#donations",
+        href: "/dashboard/donations",
         icon: IconCoin,
-        badge: "Explore",
       },
       {
         label: "Profile & Account",

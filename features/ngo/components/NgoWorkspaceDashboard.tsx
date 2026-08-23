@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import {
   IconBuildingCommunity,
+  IconBoxSeam,
   IconLogout,
   IconShieldCheck,
   IconUser,
@@ -13,16 +14,19 @@ import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { NgoMembersView } from "@/features/members/components/NgoMembersView";
 import { BeneficiaryListView } from "@/features/beneficiaries/components/BeneficiaryListView";
+import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
 
 export function NgoWorkspaceDashboard(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
   const searchParams = useSearchParams();
-  const [internalTab, setInternalTab] = useState<"beneficiaries" | "members" | null>(
-    null,
-  );
+  const [internalTab, setInternalTab] = useState<
+    "beneficiaries" | "members" | "donations" | null
+  >(null);
 
   const tabParam = searchParams.get("tab");
-  const activeTab = internalTab ?? (tabParam === "members" ? "members" : "beneficiaries");
+  const activeTab =
+    internalTab ??
+    (tabParam === "members" || tabParam === "donations" ? tabParam : "beneficiaries");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -86,6 +90,19 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
 
           <button
             type="button"
+            onClick={() => setInternalTab("donations")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+              activeTab === "donations"
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <IconBoxSeam size={18} />
+            <span>Available Donations</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setInternalTab("members")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
               activeTab === "members"
@@ -100,7 +117,13 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
 
         {/* Tab Views */}
         <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
-          {activeTab === "beneficiaries" ? <BeneficiaryListView /> : <NgoMembersView />}
+          {activeTab === "beneficiaries" ? (
+            <BeneficiaryListView />
+          ) : activeTab === "members" ? (
+            <NgoMembersView />
+          ) : (
+            <NgoAvailableDonationsView />
+          )}
         </div>
       </main>
     </div>

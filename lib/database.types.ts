@@ -107,6 +107,75 @@ export type Database = {
         }
         Relationships: [{"foreignKeyName":"beneficiaries_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"beneficiaries_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
       }
+      donations: {
+        Row: {
+          id: string;
+          created_by: string;
+          donation_type: Database["public"]["Enums"]["donation_type"];
+          title: string;
+          description: string | null;
+          quantity: number;
+          unit: string;
+          donor_type: string;
+          address: string;
+          latitude: number;
+          longitude: number;
+          available_from: string;
+          available_until: string;
+          expiry_at: string | null;
+          images: string[];
+          special_instructions: string | null;
+          details: Json;
+          status: Database["public"]["Enums"]["donation_status"];
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          created_by: string;
+          donation_type: Database["public"]["Enums"]["donation_type"];
+          title: string;
+          description?: string | null;
+          quantity: number;
+          unit: string;
+          donor_type?: string;
+          address: string;
+          latitude: number;
+          longitude: number;
+          available_from?: string;
+          available_until: string;
+          expiry_at?: string | null;
+          images?: string[];
+          special_instructions?: string | null;
+          details?: Json;
+          status?: Database["public"]["Enums"]["donation_status"];
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          created_by?: string;
+          donation_type?: Database["public"]["Enums"]["donation_type"];
+          title?: string;
+          description?: string | null;
+          quantity?: number;
+          unit?: string;
+          donor_type?: string;
+          address?: string;
+          latitude?: number;
+          longitude?: number;
+          available_from?: string;
+          available_until?: string;
+          expiry_at?: string | null;
+          images?: string[];
+          special_instructions?: string | null;
+          details?: Json;
+          status?: Database["public"]["Enums"]["donation_status"];
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"donations_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
       ngo_invitations: {
         Row: {
           id: string;
@@ -271,6 +340,10 @@ export type Database = {
         Args: {  }
         Returns: boolean
       }
+      is_donation_nearby: {
+        Args: { p_latitude: number; p_longitude: number; p_radius_km?: number }
+        Returns: boolean
+      }
       prevent_audit_logs_mutation: {
         Args: {  }
         Returns: unknown
@@ -286,6 +359,8 @@ export type Database = {
     }
     Enums: {
       beneficiary_status: "ACTIVE" | "INACTIVE"
+      donation_status: "ACTIVE" | "EXPIRED" | "CANCELLED"
+      donation_type: "FOOD" | "CLOTHES" | "MEDICINES" | "BOOKS" | "ELECTRONICS" | "HOUSEHOLD_ITEMS" | "OTHER"
       ngo_invitation_status: "PENDING" | "ACCEPTED" | "EXPIRED" | "CANCELLED"
       ngo_role: "NGO_ADMIN" | "NGO_MEMBER"
       ngo_verification_status: "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED"
