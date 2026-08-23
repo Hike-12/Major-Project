@@ -1,8 +1,12 @@
 import crypto from "crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { Database } from "@/lib/database.types";
 import { AppError, ForbiddenError, NotFoundError, ValidationError } from "@/lib/errors";
 import { sendNgoInvitationEmail } from "./email.service";
 import { recordAuditEvent, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from "@/features/audit";
+
+type ServerClient = SupabaseClient<Database>;
 
 export interface InviteMemberInput {
   email: string;
@@ -13,10 +17,45 @@ export interface AcceptNewUserInviteInput {
   password: string;
 }
 
+export interface NgoMemberItem {
+  userId: string;
+  fullName: string;
+  email: string;
+  role: "NGO_ADMIN" | "NGO_MEMBER" | "VOLUNTEER";
+  createdAt: string;
+  volunteerDetails?: {
+    relationshipId: string;
+    phone: string;
+    location: string;
+    skills: string[];
+    interests: string[];
+    availability: string;
+    commitment: string;
+  };
+}
+
+export interface NgoVolunteerGroupItem {
+  id: string;
+  groupName: string;
+  joinedAt: string;
+  members: Array<{
+    id: string;
+    fullName: string;
+    emailOrPhone: string;
+    ageGroup: string;
+    role: string;
+  }>;
+}
+
+export interface NgoMembersResult {
+  members: NgoMemberItem[];
+  groups: NgoVolunteerGroupItem[];
+}
+
 /**
  * List active members for an NGO.
  */
-export async function listNgoMembers(ngoId: string) {
+export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
   const admin = createAdminClient();
 
   const { data: members, error } = await admin
@@ -43,7 +82,7 @@ export async function listNgoMembers(ngoId: string) {
   const { data: usersData } = await admin.auth.admin.listUsers();
   const emailMap = new Map((usersData?.users || []).map((u) => [u.id, u.email]));
 
-  return (members || []).map((m) => {
+  const teamMembers: NgoMemberItem[] = (members || []).map((m) => {
     const profile = Array.isArray(m.profiles) ? m.profiles[0] : m.profiles;
     return {
       userId: m.user_id,
@@ -53,6 +92,137 @@ export async function listNgoMembers(ngoId: string) {
       createdAt: m.created_at,
     };
   });
+
+  const { data: volunteerRelationships, error: volunteerError } = await admin
+    .from("volunteer_ngo_relationships")
+    .select(
+      `
+      joined_at,
+      id,
+      volunteer_profiles!inner (
+        user_id,
+        full_name,
+        email,
+        phone,
+        city,
+        state_region,
+        country,
+        profile_data
+      )
+    `,
+    )
+    .eq("ngo_id", ngoId)
+    .eq("status", "ACTIVE")
+    .order("joined_at", { ascending: true });
+
+  if (volunteerError) {
+    throw new AppError("DATABASE_ERROR", volunteerError.message, 500);
+  }
+
+  const volunteers: NgoMemberItem[] = (volunteerRelationships || []).map(
+    (relationship) => {
+      const profile = Array.isArray(relationship.volunteer_profiles)
+        ? relationship.volunteer_profiles[0]
+        : relationship.volunteer_profiles;
+      const details = profile?.profile_data;
+      const readStringArray = (key: string): string[] => {
+        const value =
+          details && typeof details === "object" && !Array.isArray(details)
+            ? details[key]
+            : undefined;
+        return Array.isArray(value)
+          ? value.filter((item): item is string => typeof item === "string")
+          : [];
+      };
+      const readString = (key: string): string => {
+        const value =
+          details && typeof details === "object" && !Array.isArray(details)
+            ? details[key]
+            : undefined;
+        return typeof value === "string" ? value : "Not provided";
+      };
+
+      return {
+        userId: profile?.user_id || "",
+        fullName: profile?.full_name || "Volunteer",
+        email: profile?.email || "—",
+        role: "VOLUNTEER",
+        createdAt: relationship.joined_at,
+        volunteerDetails: {
+          relationshipId: relationship.id,
+          phone: profile?.phone || "—",
+          location: [profile?.city, profile?.state_region, profile?.country]
+            .filter(Boolean)
+            .join(", "),
+          skills: readStringArray("skills"),
+          interests: readStringArray("interests"),
+          availability: `${readString("frequency")} · ${readStringArray("preferred_days").join(", ") || "Days not provided"}`,
+          commitment: readString("commitment"),
+        },
+      };
+    },
+  );
+
+  const { data: groups, error: groupsError } = await admin
+    .from("volunteer_groups")
+    .select(
+      `
+      id,
+      group_name,
+      joined_at,
+      volunteer_group_members (
+        id,
+        full_name,
+        email_or_phone,
+        age_group,
+        role
+      )
+    `,
+    )
+    .eq("ngo_id", ngoId)
+    .eq("status", "ACTIVE")
+    .order("joined_at", { ascending: true });
+
+  if (groupsError) {
+    throw new AppError("DATABASE_ERROR", groupsError.message, 500);
+  }
+
+  return {
+    members: [...teamMembers, ...volunteers],
+    groups: (groups || []).map((group) => ({
+      id: group.id,
+      groupName: group.group_name,
+      joinedAt: group.joined_at,
+      members: (Array.isArray(group.volunteer_group_members)
+        ? group.volunteer_group_members
+        : []
+      ).map((member) => ({
+        id: member.id,
+        fullName: member.full_name,
+        emailOrPhone: member.email_or_phone,
+        ageGroup: member.age_group,
+        role: member.role,
+      })),
+    })),
+  };
+}
+
+export async function removeVolunteerConnection(
+  client: ServerClient,
+  relationshipId: string,
+) {
+  const { data, error } = await client.rpc("remove_volunteer_connection", {
+    p_relationship_id: relationshipId,
+  });
+  if (error) {
+    const status = error.code === "42501" ? 403 : error.code === "P0001" ? 409 : 500;
+    throw new AppError(
+      status === 403 ? "FORBIDDEN" : status === 409 ? "CONFLICT" : "DATABASE_ERROR",
+      error.message,
+      status,
+    );
+  }
+  return data;
 }
 
 /**

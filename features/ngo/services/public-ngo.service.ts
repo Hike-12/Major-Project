@@ -17,6 +17,7 @@ export interface PublicNgoItem {
   address: string | null;
   latitude: number | null;
   longitude: number | null;
+  applicationStatus?: "ACTIVE" | "PENDING" | "CHANGES_REQUESTED" | "REJECTED";
 }
 
 export interface ListPublicNgosFilter {
@@ -74,8 +75,39 @@ export async function listVerifiedNgos(
     throw new AppError("DATABASE_ERROR", error.message, 500);
   }
 
+  const { data: statusData, error: statusError } = await client.rpc(
+    "my_ngo_application_statuses",
+  );
+
+  if (statusError) {
+    throw new AppError(
+      "DATABASE_ERROR",
+      "Unable to load your NGO application status.",
+      500,
+    );
+  }
+
+  const statusByNgo = new Map<string, PublicNgoItem["applicationStatus"]>();
+  if (Array.isArray(statusData)) {
+    for (const status of statusData) {
+      if (typeof status !== "object" || status === null || Array.isArray(status))
+        continue;
+      const ngoId = status.ngo_id;
+      const applicationStatus = status.status;
+      if (typeof ngoId === "string" && typeof applicationStatus === "string") {
+        if (applicationStatus === "ACTIVE") statusByNgo.set(ngoId, "ACTIVE");
+        else if (!statusByNgo.has(ngoId)) {
+          statusByNgo.set(ngoId, applicationStatus as PublicNgoItem["applicationStatus"]);
+        }
+      }
+    }
+  }
+
   return {
-    ngos: (data ?? []).map(toPublicNgo),
+    ngos: (data ?? []).map((ngo) => ({
+      ...toPublicNgo(ngo),
+      applicationStatus: statusByNgo.get(ngo.id),
+    })),
     total: count ?? 0,
   };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   IconAlertCircle,
   IconArrowLeft,
@@ -136,6 +137,8 @@ const initialDraft: SoloApplicationDraft = {
   preferredTimes: [],
   volunteeringMode: "On-site",
   commitment: "Ongoing",
+  durationValue: "1",
+  durationUnit: "MONTHS",
   confirmsAccuracy: false,
   agreesToGuidelines: false,
   understandsReview: false,
@@ -271,6 +274,7 @@ export function SoloVolunteerWizard(): React.JSX.Element {
         issuingOrganization: cert.issuingOrganization,
         year: Number(cert.year),
       })),
+      durationValue: draft.durationValue ? Number(draft.durationValue) : undefined,
     };
     const parsed = SoloVolunteerApplicationSchema.safeParse(payload);
     if (!parsed.success) {
@@ -332,6 +336,12 @@ export function SoloVolunteerWizard(): React.JSX.Element {
                 : "Tell an NGO how you would like to contribute. Your application will be reviewed before any volunteer relationship is created."}
             </p>
           </div>
+          <Link
+            href="/group-volunteer-onboarding"
+            className="shrink-0 text-xs font-semibold text-primary hover:underline"
+          >
+            Apply as a group
+          </Link>
         </div>
       </header>
       {step > 0 ? (
@@ -529,14 +539,26 @@ function NgoStep({
                   </div>
                 ) : null}
               </div>
-              <button
-                type="button"
-                onClick={() => onSelect(ngo)}
-                className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-              >
-                {selectedId === ngo.id ? <IconCheck size={16} /> : null}
-                {selectedId === ngo.id ? "Selected NGO" : "Choose NGO"}
-              </button>
+              <div className="mt-5 flex justify-end border-t border-border pt-4">
+                {ngo.applicationStatus ? (
+                  <span
+                    className={`inline-flex h-9 items-center rounded-md px-3 text-xs font-semibold ${ngo.applicationStatus === "ACTIVE" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}
+                  >
+                    {ngo.applicationStatus === "ACTIVE"
+                      ? "Already connected"
+                      : "Application pending"}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onSelect(ngo)}
+                    className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-primary px-3 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
+                  >
+                    {selectedId === ngo.id ? <IconCheck size={15} /> : null}
+                    {selectedId === ngo.id ? "Selected" : "Apply Now"}
+                  </button>
+                )}
+              </div>
             </article>
           ))}
         </div>
@@ -940,6 +962,29 @@ function AvailabilityStep({
             <option>Short-term</option>
             <option>Long-term</option>
             <option>Ongoing</option>
+          </select>
+        </label>
+        <Field
+          label="Volunteer duration"
+          value={draft.durationValue}
+          onChange={(value) => update("durationValue", value)}
+          type="number"
+          required
+        />
+        <label className="space-y-1.5 text-sm font-medium">
+          <span>Duration unit</span>
+          <select
+            value={draft.durationUnit}
+            onChange={(event) =>
+              update(
+                "durationUnit",
+                event.target.value as SoloApplicationDraft["durationUnit"],
+              )
+            }
+            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
+          >
+            <option value="MONTHS">Months</option>
+            <option value="YEARS">Years</option>
           </select>
         </label>
       </div>

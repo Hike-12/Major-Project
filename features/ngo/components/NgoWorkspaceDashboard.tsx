@@ -10,19 +10,21 @@ import {
   IconUserHeart,
   IconUsers,
   IconClipboardCheck,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { NgoMembersView } from "@/features/members/components/NgoMembersView";
 import { BeneficiaryListView } from "@/features/beneficiaries/components/BeneficiaryListView";
 import { NgoVolunteerApplicationsView } from "@/features/volunteers/components/NgoVolunteerApplicationsView";
+import { NgoGroupApplicationsView } from "@/features/volunteers/components/NgoGroupApplicationsView";
 import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
 
 export function NgoWorkspaceDashboard(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
   const searchParams = useSearchParams();
   const [internalTab, setInternalTab] = useState<
-    "beneficiaries" | "members" | "volunteers" | "donations" | null
+    "beneficiaries" | "members" | "volunteers" | "group-volunteers" | "donations" | null
   >(null);
 
   const tabParam = searchParams.get("tab");
@@ -32,9 +34,11 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
       ? "members"
       : tabParam === "volunteers"
         ? "volunteers"
-        : tabParam === "donations"
-          ? "donations"
-          : "beneficiaries");
+        : tabParam === "group-volunteers"
+          ? "group-volunteers"
+          : tabParam === "donations"
+            ? "donations"
+            : "beneficiaries");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -111,6 +115,21 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
             </button>
           ) : null}
 
+          {ngo?.role === "NGO_ADMIN" ? (
+            <button
+              type="button"
+              onClick={() => setInternalTab("group-volunteers")}
+              className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+                activeTab === "group-volunteers"
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <IconUsersGroup size={18} />
+              <span>Group Applications</span>
+            </button>
+          ) : null}
+
           <button
             type="button"
             onClick={() => setInternalTab("donations")}
@@ -146,6 +165,8 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
             <NgoMembersView />
           ) : activeTab === "donations" ? (
             <NgoAvailableDonationsView />
+          ) : activeTab === "group-volunteers" ? (
+            <NgoGroupApplicationsView />
           ) : (
             <NgoVolunteerApplicationsView />
           )}

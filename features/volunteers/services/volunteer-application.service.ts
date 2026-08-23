@@ -58,6 +58,8 @@ export async function submitSoloVolunteerApplication(
       preferred_times: input.preferredTimes,
       volunteering_mode: input.volunteeringMode,
       commitment: input.commitment,
+      duration_value: input.durationValue,
+      duration_unit: input.durationUnit,
       confirms_accuracy: input.confirmsAccuracy,
       agrees_to_guidelines: input.agreesToGuidelines,
       understands_review: input.understandsReview,

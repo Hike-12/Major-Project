@@ -59,6 +59,8 @@ export const SoloVolunteerApplicationSchema = z.object({
   preferredTimes: z.array(z.string().trim().min(1)).min(1).max(4),
   volunteeringMode: z.enum(["On-site", "Remote", "Hybrid"]),
   commitment: z.enum(["One-time", "Short-term", "Long-term", "Ongoing"]),
+  durationValue: z.number().positive().max(120),
+  durationUnit: z.enum(["MONTHS", "YEARS"]),
   confirmsAccuracy: z.literal(true),
   agreesToGuidelines: z.literal(true),
   understandsReview: z.literal(true),

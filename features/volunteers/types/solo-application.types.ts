@@ -41,6 +41,8 @@ export interface SoloApplicationDraft {
   preferredTimes: string[];
   volunteeringMode: "On-site" | "Remote" | "Hybrid";
   commitment: "One-time" | "Short-term" | "Long-term" | "Ongoing";
+  durationValue: string;
+  durationUnit: "MONTHS" | "YEARS";
   confirmsAccuracy: boolean;
   agreesToGuidelines: boolean;
   understandsReview: boolean;

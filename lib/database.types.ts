@@ -123,7 +123,7 @@ export type Database = {
           available_from: string;
           available_until: string;
           expiry_at: string | null;
-          images: string[];
+          images: unknown;
           special_instructions: string | null;
           details: Json;
           status: Database["public"]["Enums"]["donation_status"];
@@ -145,7 +145,7 @@ export type Database = {
           available_from?: string;
           available_until: string;
           expiry_at?: string | null;
-          images?: string[];
+          images?: unknown;
           special_instructions?: string | null;
           details?: Json;
           status?: Database["public"]["Enums"]["donation_status"];
@@ -167,7 +167,7 @@ export type Database = {
           available_from?: string;
           available_until?: string;
           expiry_at?: string | null;
-          images?: string[];
+          images?: unknown;
           special_instructions?: string | null;
           details?: Json;
           status?: Database["public"]["Enums"]["donation_status"];
@@ -364,6 +364,8 @@ export type Database = {
           review_notes: string | null;
           created_at: string;
           updated_at: string;
+          duration_value: number | null;
+          duration_unit: string | null;
         }
         Insert: {
           id?: string;
@@ -411,6 +413,8 @@ export type Database = {
           review_notes?: string | null;
           created_at?: string;
           updated_at?: string;
+          duration_value?: number | null;
+          duration_unit?: string | null;
         }
         Update: {
           id?: string;
@@ -458,8 +462,214 @@ export type Database = {
           review_notes?: string | null;
           created_at?: string;
           updated_at?: string;
+          duration_value?: number | null;
+          duration_unit?: string | null;
         }
         Relationships: [{"foreignKeyName":"volunteer_applications_applicant_user_id_fkey","columns":["applicant_user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"volunteer_applications_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"volunteer_applications_reviewed_by_fkey","columns":["reviewed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
+      volunteer_group_applications: {
+        Row: {
+          id: string;
+          submitted_by: string;
+          ngo_id: string;
+          status: string;
+          group_name: string;
+          group_type: string;
+          group_size: number;
+          city: string;
+          description: string;
+          group_logo_path: string | null;
+          coordinator_full_name: string;
+          coordinator_email: string;
+          coordinator_phone: string;
+          coordinator_role: string;
+          coordinator_communication_preference: string;
+          purpose: string;
+          main_activities: string;
+          duration_existing: string;
+          previous_volunteering: boolean;
+          previous_organization: string | null;
+          previous_activity_type: string | null;
+          previous_duration: string | null;
+          previous_description: string | null;
+          skills: unknown;
+          interests: unknown;
+          motivation: string;
+          members: Json;
+          preferred_days: unknown;
+          preferred_times: unknown;
+          volunteering_mode: string;
+          commitment: string;
+          confirms_authority: boolean;
+          confirms_accuracy: boolean;
+          agrees_to_guidelines: boolean;
+          review_notes: string | null;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          created_at: string;
+          updated_at: string;
+          duration_value: number | null;
+          duration_unit: string | null;
+        }
+        Insert: {
+          id?: string;
+          submitted_by: string;
+          ngo_id: string;
+          status?: string;
+          group_name: string;
+          group_type: string;
+          group_size: number;
+          city: string;
+          description: string;
+          group_logo_path?: string | null;
+          coordinator_full_name: string;
+          coordinator_email: string;
+          coordinator_phone: string;
+          coordinator_role: string;
+          coordinator_communication_preference: string;
+          purpose: string;
+          main_activities: string;
+          duration_existing: string;
+          previous_volunteering?: boolean;
+          previous_organization?: string | null;
+          previous_activity_type?: string | null;
+          previous_duration?: string | null;
+          previous_description?: string | null;
+          skills: unknown;
+          interests: unknown;
+          motivation: string;
+          members?: Json;
+          preferred_days: unknown;
+          preferred_times: unknown;
+          volunteering_mode: string;
+          commitment: string;
+          confirms_authority?: boolean;
+          confirms_accuracy?: boolean;
+          agrees_to_guidelines?: boolean;
+          review_notes?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          duration_value?: number | null;
+          duration_unit?: string | null;
+        }
+        Update: {
+          id?: string;
+          submitted_by?: string;
+          ngo_id?: string;
+          status?: string;
+          group_name?: string;
+          group_type?: string;
+          group_size?: number;
+          city?: string;
+          description?: string;
+          group_logo_path?: string | null;
+          coordinator_full_name?: string;
+          coordinator_email?: string;
+          coordinator_phone?: string;
+          coordinator_role?: string;
+          coordinator_communication_preference?: string;
+          purpose?: string;
+          main_activities?: string;
+          duration_existing?: string;
+          previous_volunteering?: boolean;
+          previous_organization?: string | null;
+          previous_activity_type?: string | null;
+          previous_duration?: string | null;
+          previous_description?: string | null;
+          skills?: unknown;
+          interests?: unknown;
+          motivation?: string;
+          members?: Json;
+          preferred_days?: unknown;
+          preferred_times?: unknown;
+          volunteering_mode?: string;
+          commitment?: string;
+          confirms_authority?: boolean;
+          confirms_accuracy?: boolean;
+          agrees_to_guidelines?: boolean;
+          review_notes?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          duration_value?: number | null;
+          duration_unit?: string | null;
+        }
+        Relationships: [{"foreignKeyName":"volunteer_group_applications_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"volunteer_group_applications_reviewed_by_fkey","columns":["reviewed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"volunteer_group_applications_submitted_by_fkey","columns":["submitted_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
+      volunteer_group_members: {
+        Row: {
+          id: string;
+          group_id: string;
+          user_id: string | null;
+          full_name: string;
+          email_or_phone: string;
+          age_group: string;
+          role: string;
+          status: string;
+          joined_at: string;
+        }
+        Insert: {
+          id?: string;
+          group_id: string;
+          user_id?: string | null;
+          full_name: string;
+          email_or_phone: string;
+          age_group: string;
+          role: string;
+          status?: string;
+          joined_at?: string;
+        }
+        Update: {
+          id?: string;
+          group_id?: string;
+          user_id?: string | null;
+          full_name?: string;
+          email_or_phone?: string;
+          age_group?: string;
+          role?: string;
+          status?: string;
+          joined_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"volunteer_group_members_group_id_fkey","columns":["group_id"],"isOneToOne":false,"referencedRelation":"volunteer_groups","referencedColumns":["id"]},{"foreignKeyName":"volunteer_group_members_user_id_fkey","columns":["user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
+      volunteer_groups: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          application_id: string;
+          group_name: string;
+          coordinator_user_id: string;
+          status: string;
+          joined_at: string;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          application_id: string;
+          group_name: string;
+          coordinator_user_id: string;
+          status?: string;
+          joined_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          application_id?: string;
+          group_name?: string;
+          coordinator_user_id?: string;
+          status?: string;
+          joined_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"volunteer_groups_application_id_fkey","columns":["application_id"],"isOneToOne":false,"referencedRelation":"volunteer_group_applications","referencedColumns":["id"]},{"foreignKeyName":"volunteer_groups_coordinator_user_id_fkey","columns":["coordinator_user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"volunteer_groups_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
       }
       volunteer_ngo_relationships: {
         Row: {
@@ -560,13 +770,25 @@ export type Database = {
         Args: {  }
         Returns: boolean
       }
+      my_ngo_application_statuses: {
+        Args: {  }
+        Returns: Json
+      }
       prevent_audit_logs_mutation: {
         Args: {  }
         Returns: unknown
       }
+      remove_volunteer_connection: {
+        Args: { p_relationship_id: string }
+        Returns: Json
+      }
       resubmit_ngo_verification: {
         Args: { p_ngo_id: string; p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
+      }
+      review_group_volunteer_application: {
+        Args: { p_application_id: string; p_decision: string; p_review_notes?: string }
+        Returns: Json
       }
       review_solo_volunteer_application: {
         Args: { p_application_id: string; p_decision: string; p_review_notes?: string }
