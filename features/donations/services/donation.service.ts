@@ -1,5 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AppError, NotFoundError, ValidationError } from "@/lib/errors";
+import { recordAuditEvent, AUDIT_ACTIONS, AUDIT_ENTITY_TYPES } from "@/features/audit";
 import type { Database } from "@/lib/database.types";
 import type { CreateDonationInput } from "../schemas";
 
@@ -26,12 +27,28 @@ function distanceInKm(
 async function expireDonations(): Promise<void> {
   const admin = createAdminClient();
   const now = new Date().toISOString();
-  const { error } = await admin
+  const { data: expired, error } = await admin
     .from("donations")
     .update({ status: "EXPIRED" })
     .eq("status", "ACTIVE")
-    .or(`available_until.lte.${now},expiry_at.lte.${now}`);
+    .or(`available_until.lte.${now},expiry_at.lte.${now}`)
+    .select("id, created_by, title");
   if (error) throw new AppError("DATABASE_ERROR", error.message, 500);
+
+  await Promise.all(
+    (expired || []).map((donation) =>
+      recordAuditEvent({
+        actorUserId: donation.created_by,
+        action: AUDIT_ACTIONS.DONATION_EXPIRED,
+        entityType: AUDIT_ENTITY_TYPES.DONATION,
+        entityId: donation.id,
+        metadata: {
+          title: donation.title,
+          automated: true,
+        },
+      }),
+    ),
+  );
 }
 
 function assertDates(input: CreateDonationInput): void {
@@ -81,6 +98,21 @@ export async function createDonation(
       error?.message || "Donation could not be created.",
       500,
     );
+
+  await recordAuditEvent({
+    actorUserId: creatorId,
+    action: AUDIT_ACTIONS.DONATION_CREATED,
+    entityType: AUDIT_ENTITY_TYPES.DONATION,
+    entityId: data.id,
+    metadata: {
+      title: data.title,
+      donationType: data.donation_type,
+      quantity: data.quantity,
+      unit: data.unit,
+      status: data.status,
+    },
+  });
+
   return data;
 }
 
@@ -112,6 +144,19 @@ export async function cancelDonation(
     .maybeSingle();
   if (error) throw new AppError("DATABASE_ERROR", error.message, 500);
   if (!data) throw new NotFoundError("Active donation not found.");
+
+  await recordAuditEvent({
+    actorUserId: creatorId,
+    action: AUDIT_ACTIONS.DONATION_CANCELLED,
+    entityType: AUDIT_ENTITY_TYPES.DONATION,
+    entityId: data.id,
+    metadata: {
+      title: data.title,
+      previousStatus: "ACTIVE",
+      newStatus: data.status,
+    },
+  });
+
   return data;
 }
 
