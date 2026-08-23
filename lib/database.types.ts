@@ -123,7 +123,7 @@ export type Database = {
           available_from: string;
           available_until: string;
           expiry_at: string | null;
-          images: unknown;
+          images: string[];
           special_instructions: string | null;
           details: Json;
           status: Database["public"]["Enums"]["donation_status"];
@@ -145,7 +145,7 @@ export type Database = {
           available_from?: string;
           available_until: string;
           expiry_at?: string | null;
-          images?: unknown;
+          images?: string[];
           special_instructions?: string | null;
           details?: Json;
           status?: Database["public"]["Enums"]["donation_status"];
@@ -167,7 +167,7 @@ export type Database = {
           available_from?: string;
           available_until?: string;
           expiry_at?: string | null;
-          images?: unknown;
+          images?: string[];
           special_instructions?: string | null;
           details?: Json;
           status?: Database["public"]["Enums"]["donation_status"];

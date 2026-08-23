@@ -127,7 +127,12 @@ export default function DashboardPage(): React.JSX.Element {
               <IconShieldCheck size={14} />
               <span>Contributions: 0</span>
             </span>
-            <span className="text-[11px] font-medium text-primary">Direct impact</span>
+            <Link
+              href="/dashboard/donations"
+              className="text-[11px] font-medium text-primary hover:underline"
+            >
+              Create donation
+            </Link>
           </div>
         </div>
 

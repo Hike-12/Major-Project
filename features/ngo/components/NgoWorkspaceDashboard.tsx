@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import {
   IconBuildingCommunity,
+  IconBoxSeam,
   IconLogout,
   IconShieldCheck,
   IconUser,
@@ -15,12 +16,13 @@ import { useAuth } from "@/features/auth/hooks/useAuth";
 import { NgoMembersView } from "@/features/members/components/NgoMembersView";
 import { BeneficiaryListView } from "@/features/beneficiaries/components/BeneficiaryListView";
 import { NgoVolunteerApplicationsView } from "@/features/volunteers/components/NgoVolunteerApplicationsView";
+import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
 
 export function NgoWorkspaceDashboard(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
   const searchParams = useSearchParams();
   const [internalTab, setInternalTab] = useState<
-    "beneficiaries" | "members" | "volunteers" | null
+    "beneficiaries" | "members" | "volunteers" | "donations" | null
   >(null);
 
   const tabParam = searchParams.get("tab");
@@ -30,7 +32,9 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
       ? "members"
       : tabParam === "volunteers"
         ? "volunteers"
-        : "beneficiaries");
+        : tabParam === "donations"
+          ? "donations"
+          : "beneficiaries");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -109,6 +113,19 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
 
           <button
             type="button"
+            onClick={() => setInternalTab("donations")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+              activeTab === "donations"
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <IconBoxSeam size={18} />
+            <span>Available Donations</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setInternalTab("members")}
             className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
               activeTab === "members"
@@ -127,6 +144,8 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
             <BeneficiaryListView />
           ) : activeTab === "members" ? (
             <NgoMembersView />
+          ) : activeTab === "donations" ? (
+            <NgoAvailableDonationsView />
           ) : (
             <NgoVolunteerApplicationsView />
           )}
