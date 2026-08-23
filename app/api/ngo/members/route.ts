@@ -41,11 +41,20 @@ export async function GET() {
 export async function DELETE(request: NextRequest) {
   try {
     const { supabase } = await requireNgoAdmin();
-    const relationshipId = new URL(request.url).searchParams.get("relationshipId");
-    if (!relationshipId) throw new Error("relationshipId is required");
-    const { removeVolunteerConnection } =
+    const searchParams = new URL(request.url).searchParams;
+    const relationshipId = searchParams.get("relationshipId");
+    const groupId = searchParams.get("groupId");
+    const { removeVolunteerConnection, removeVolunteerGroupConnection } =
       await import("@/features/members/services/invitation.service");
-    return ok(await removeVolunteerConnection(supabase, relationshipId));
+
+    if (relationshipId) {
+      return ok(await removeVolunteerConnection(supabase, relationshipId));
+    }
+    if (groupId) {
+      return ok(await removeVolunteerGroupConnection(supabase, groupId));
+    }
+
+    throw new Error("relationshipId or groupId is required");
   } catch (error) {
     return handleApiError(error);
   }

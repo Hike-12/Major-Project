@@ -782,6 +782,10 @@ export type Database = {
         Args: { p_relationship_id: string }
         Returns: Json
       }
+      remove_volunteer_group_connection: {
+        Args: { p_group_id: string }
+        Returns: Json
+      }
       resubmit_ngo_verification: {
         Args: { p_ngo_id: string; p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }

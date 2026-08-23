@@ -31,6 +31,7 @@ export interface NgoMemberItem {
     interests: string[];
     availability: string;
     commitment: string;
+    application: Record<string, unknown>;
   };
 }
 
@@ -38,6 +39,7 @@ export interface NgoVolunteerGroupItem {
   id: string;
   groupName: string;
   joinedAt: string;
+  details: Record<string, unknown>;
   members: Array<{
     id: string;
     fullName: string;
@@ -50,6 +52,24 @@ export interface NgoVolunteerGroupItem {
 export interface NgoMembersResult {
   members: NgoMemberItem[];
   groups: NgoVolunteerGroupItem[];
+}
+
+function toRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function readStringArray(source: Record<string, unknown>, key: string): string[] {
+  const value = source[key];
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
+}
+
+function readString(source: Record<string, unknown>, key: string): string {
+  const value = source[key];
+  return typeof value === "string" && value.trim() ? value : "Not provided";
 }
 
 /**
@@ -99,6 +119,48 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
       `
       joined_at,
       id,
+      application_id,
+      volunteer_applications (
+        id,
+        status,
+        full_name,
+        email,
+        phone,
+        city,
+        state_region,
+        country,
+        date_of_birth,
+        gender,
+        profile_photo_path,
+        education_level,
+        field_of_study,
+        institution_name,
+        currently_studying,
+        current_course,
+        occupation,
+        organization_name,
+        years_of_experience,
+        languages,
+        certifications,
+        previous_volunteering,
+        previous_organization_name,
+        previous_role,
+        previous_duration,
+        previous_responsibilities,
+        skills,
+        interests,
+        motivation,
+        frequency,
+        preferred_days,
+        preferred_times,
+        volunteering_mode,
+        commitment,
+        duration_value,
+        duration_unit,
+        reviewed_at,
+        review_notes,
+        created_at
+      ),
       volunteer_profiles!inner (
         user_id,
         full_name,
@@ -124,23 +186,15 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
       const profile = Array.isArray(relationship.volunteer_profiles)
         ? relationship.volunteer_profiles[0]
         : relationship.volunteer_profiles;
-      const details = profile?.profile_data;
-      const readStringArray = (key: string): string[] => {
-        const value =
-          details && typeof details === "object" && !Array.isArray(details)
-            ? details[key]
-            : undefined;
-        return Array.isArray(value)
-          ? value.filter((item): item is string => typeof item === "string")
-          : [];
+      const profileDetails = toRecord(profile?.profile_data);
+      const application = Array.isArray(relationship.volunteer_applications)
+        ? relationship.volunteer_applications[0]
+        : relationship.volunteer_applications;
+      const applicationDetails = {
+        ...profileDetails,
+        ...toRecord(application),
       };
-      const readString = (key: string): string => {
-        const value =
-          details && typeof details === "object" && !Array.isArray(details)
-            ? details[key]
-            : undefined;
-        return typeof value === "string" ? value : "Not provided";
-      };
+      const preferredDays = readStringArray(applicationDetails, "preferred_days");
 
       return {
         userId: profile?.user_id || "",
@@ -154,10 +208,11 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
           location: [profile?.city, profile?.state_region, profile?.country]
             .filter(Boolean)
             .join(", "),
-          skills: readStringArray("skills"),
-          interests: readStringArray("interests"),
-          availability: `${readString("frequency")} · ${readStringArray("preferred_days").join(", ") || "Days not provided"}`,
-          commitment: readString("commitment"),
+          skills: readStringArray(applicationDetails, "skills"),
+          interests: readStringArray(applicationDetails, "interests"),
+          availability: `${readString(applicationDetails, "frequency")} - ${preferredDays.join(", ") || "Days not provided"}`,
+          commitment: readString(applicationDetails, "commitment"),
+          application: applicationDetails,
         },
       };
     },
@@ -170,6 +225,42 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
       id,
       group_name,
       joined_at,
+      volunteer_group_applications (
+        id,
+        status,
+        group_name,
+        group_type,
+        group_size,
+        city,
+        description,
+        group_logo_path,
+        coordinator_full_name,
+        coordinator_email,
+        coordinator_phone,
+        coordinator_role,
+        coordinator_communication_preference,
+        purpose,
+        main_activities,
+        duration_existing,
+        previous_volunteering,
+        previous_organization,
+        previous_activity_type,
+        previous_duration,
+        previous_description,
+        skills,
+        interests,
+        motivation,
+        members,
+        preferred_days,
+        preferred_times,
+        volunteering_mode,
+        commitment,
+        duration_value,
+        duration_unit,
+        reviewed_at,
+        review_notes,
+        created_at
+      ),
       volunteer_group_members (
         id,
         full_name,
@@ -193,6 +284,11 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
       id: group.id,
       groupName: group.group_name,
       joinedAt: group.joined_at,
+      details: toRecord(
+        Array.isArray(group.volunteer_group_applications)
+          ? group.volunteer_group_applications[0]
+          : group.volunteer_group_applications,
+      ),
       members: (Array.isArray(group.volunteer_group_members)
         ? group.volunteer_group_members
         : []
@@ -213,6 +309,24 @@ export async function removeVolunteerConnection(
 ) {
   const { data, error } = await client.rpc("remove_volunteer_connection", {
     p_relationship_id: relationshipId,
+  });
+  if (error) {
+    const status = error.code === "42501" ? 403 : error.code === "P0001" ? 409 : 500;
+    throw new AppError(
+      status === 403 ? "FORBIDDEN" : status === 409 ? "CONFLICT" : "DATABASE_ERROR",
+      error.message,
+      status,
+    );
+  }
+  return data;
+}
+
+export async function removeVolunteerGroupConnection(
+  client: ServerClient,
+  groupId: string,
+) {
+  const { data, error } = await client.rpc("remove_volunteer_group_connection", {
+    p_group_id: groupId,
   });
   if (error) {
     const status = error.code === "42501" ? 403 : error.code === "P0001" ? 409 : 500;
