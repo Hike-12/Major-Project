@@ -317,6 +317,222 @@ export type Database = {
         }
         Relationships: []
       }
+      volunteer_applications: {
+        Row: {
+          id: string;
+          applicant_user_id: string;
+          ngo_id: string;
+          application_type: string;
+          status: string;
+          full_name: string;
+          email: string;
+          phone: string;
+          city: string;
+          state_region: string;
+          country: string;
+          date_of_birth: string | null;
+          gender: string | null;
+          profile_photo_path: string | null;
+          education_level: string;
+          field_of_study: string | null;
+          institution_name: string | null;
+          currently_studying: boolean;
+          current_course: string | null;
+          occupation: string;
+          organization_name: string | null;
+          years_of_experience: number | null;
+          languages: unknown;
+          certifications: Json;
+          previous_volunteering: boolean;
+          previous_organization_name: string | null;
+          previous_role: string | null;
+          previous_duration: string | null;
+          previous_responsibilities: string | null;
+          skills: unknown;
+          interests: unknown;
+          motivation: string;
+          frequency: string;
+          preferred_days: unknown;
+          preferred_times: unknown;
+          volunteering_mode: string;
+          commitment: string;
+          confirms_accuracy: boolean;
+          agrees_to_guidelines: boolean;
+          understands_review: boolean;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          review_notes: string | null;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          applicant_user_id: string;
+          ngo_id: string;
+          application_type?: string;
+          status?: string;
+          full_name: string;
+          email: string;
+          phone: string;
+          city: string;
+          state_region: string;
+          country: string;
+          date_of_birth?: string | null;
+          gender?: string | null;
+          profile_photo_path?: string | null;
+          education_level: string;
+          field_of_study?: string | null;
+          institution_name?: string | null;
+          currently_studying?: boolean;
+          current_course?: string | null;
+          occupation: string;
+          organization_name?: string | null;
+          years_of_experience?: number | null;
+          languages?: unknown;
+          certifications?: Json;
+          previous_volunteering?: boolean;
+          previous_organization_name?: string | null;
+          previous_role?: string | null;
+          previous_duration?: string | null;
+          previous_responsibilities?: string | null;
+          skills: unknown;
+          interests: unknown;
+          motivation: string;
+          frequency: string;
+          preferred_days: unknown;
+          preferred_times: unknown;
+          volunteering_mode: string;
+          commitment: string;
+          confirms_accuracy?: boolean;
+          agrees_to_guidelines?: boolean;
+          understands_review?: boolean;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          applicant_user_id?: string;
+          ngo_id?: string;
+          application_type?: string;
+          status?: string;
+          full_name?: string;
+          email?: string;
+          phone?: string;
+          city?: string;
+          state_region?: string;
+          country?: string;
+          date_of_birth?: string | null;
+          gender?: string | null;
+          profile_photo_path?: string | null;
+          education_level?: string;
+          field_of_study?: string | null;
+          institution_name?: string | null;
+          currently_studying?: boolean;
+          current_course?: string | null;
+          occupation?: string;
+          organization_name?: string | null;
+          years_of_experience?: number | null;
+          languages?: unknown;
+          certifications?: Json;
+          previous_volunteering?: boolean;
+          previous_organization_name?: string | null;
+          previous_role?: string | null;
+          previous_duration?: string | null;
+          previous_responsibilities?: string | null;
+          skills?: unknown;
+          interests?: unknown;
+          motivation?: string;
+          frequency?: string;
+          preferred_days?: unknown;
+          preferred_times?: unknown;
+          volunteering_mode?: string;
+          commitment?: string;
+          confirms_accuracy?: boolean;
+          agrees_to_guidelines?: boolean;
+          understands_review?: boolean;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"volunteer_applications_applicant_user_id_fkey","columns":["applicant_user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"volunteer_applications_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"volunteer_applications_reviewed_by_fkey","columns":["reviewed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
+      volunteer_ngo_relationships: {
+        Row: {
+          id: string;
+          volunteer_profile_id: string;
+          ngo_id: string;
+          application_id: string;
+          status: string;
+          joined_at: string;
+          created_at: string;
+        }
+        Insert: {
+          id?: string;
+          volunteer_profile_id: string;
+          ngo_id: string;
+          application_id: string;
+          status?: string;
+          joined_at?: string;
+          created_at?: string;
+        }
+        Update: {
+          id?: string;
+          volunteer_profile_id?: string;
+          ngo_id?: string;
+          application_id?: string;
+          status?: string;
+          joined_at?: string;
+          created_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"volunteer_ngo_relationships_application_id_fkey","columns":["application_id"],"isOneToOne":false,"referencedRelation":"volunteer_applications","referencedColumns":["id"]},{"foreignKeyName":"volunteer_ngo_relationships_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"volunteer_ngo_relationships_volunteer_profile_id_fkey","columns":["volunteer_profile_id"],"isOneToOne":false,"referencedRelation":"volunteer_profiles","referencedColumns":["id"]}]
+      }
+      volunteer_profiles: {
+        Row: {
+          id: string;
+          user_id: string;
+          full_name: string;
+          email: string;
+          phone: string;
+          city: string;
+          state_region: string;
+          country: string;
+          profile_data: Json;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          user_id: string;
+          full_name: string;
+          email: string;
+          phone: string;
+          city: string;
+          state_region: string;
+          country: string;
+          profile_data?: Json;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          user_id?: string;
+          full_name?: string;
+          email?: string;
+          phone?: string;
+          city?: string;
+          state_region?: string;
+          country?: string;
+          profile_data?: Json;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"volunteer_profiles_user_id_fkey","columns":["user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
     }
     Views: {}
     Functions: {
@@ -327,6 +543,10 @@ export type Database = {
       create_ngo: {
         Args: { p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
+      }
+      is_donation_nearby: {
+        Args: { p_latitude: number; p_longitude: number; p_radius_km?: number }
+        Returns: boolean
       }
       is_ngo_admin: {
         Args: { p_ngo_id: string }
@@ -340,10 +560,6 @@ export type Database = {
         Args: {  }
         Returns: boolean
       }
-      is_donation_nearby: {
-        Args: { p_latitude: number; p_longitude: number; p_radius_km?: number }
-        Returns: boolean
-      }
       prevent_audit_logs_mutation: {
         Args: {  }
         Returns: unknown
@@ -351,6 +567,10 @@ export type Database = {
       resubmit_ngo_verification: {
         Args: { p_ngo_id: string; p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
+      }
+      review_solo_volunteer_application: {
+        Args: { p_application_id: string; p_decision: string; p_review_notes?: string }
+        Returns: Json
       }
       user_ngo_id: {
         Args: {  }

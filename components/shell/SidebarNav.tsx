@@ -115,7 +115,7 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
       },
       {
         label: "My Volunteering",
-        href: "/dashboard#volunteering",
+        href: "/volunteer-onboarding",
         icon: IconHeartHandshake,
         badge: "Explore",
       },

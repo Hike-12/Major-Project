@@ -173,10 +173,10 @@ export default function DashboardPage(): React.JSX.Element {
               <>
                 <span className="text-muted-foreground">No NGO affiliated</span>
                 <Link
-                  href="/ngo-onboarding"
+                  href="/volunteer-onboarding"
                   className="text-primary font-medium hover:underline"
                 >
-                  Onboard &rarr;
+                  Find an NGO &rarr;
                 </Link>
               </>
             )}
