@@ -63,6 +63,14 @@ Audit logs must only capture **meaningful state-changing business operations**:
 - Donation cancellation (`DONATION_CANCELLED`).
 - Automatic donation expiry (`DONATION_EXPIRED`).
 
+6. **Drive Operations:**
+
+- Drive creation (`DRIVE_CREATED`).
+- Drive status changes (`DRIVE_STATUS_UPDATED`).
+- Volunteer registration (`DRIVE_REGISTRATION_CREATED`).
+- Volunteer registration cancellation (`DRIVE_REGISTRATION_CANCELLED`).
+- Attendance and volunteer-hour updates (`DRIVE_ATTENDANCE_UPDATED`).
+
 ---
 
 ## 3. What Does NOT Qualify (Prohibited Logging)
@@ -128,6 +136,11 @@ Actions follow the strict `DOMAIN_VERB` format:
 - `DONATION_CREATED`
 - `DONATION_CANCELLED`
 - `DONATION_EXPIRED`
+- `DRIVE_CREATED`
+- `DRIVE_STATUS_UPDATED`
+- `DRIVE_REGISTRATION_CREATED`
+- `DRIVE_REGISTRATION_CANCELLED`
+- `DRIVE_ATTENDANCE_UPDATED`
 
 ### 5.2 Entity Naming Convention
 
@@ -137,6 +150,8 @@ Actions follow the strict `DOMAIN_VERB` format:
 - `NGO_INVITATION`
 - `BENEFICIARY`
 - `DONATION`
+- `DRIVE`
+- `DRIVE_REGISTRATION`
 
 ---
 

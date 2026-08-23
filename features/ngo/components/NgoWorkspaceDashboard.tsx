@@ -11,6 +11,7 @@ import {
   IconUsers,
   IconClipboardCheck,
   IconUsersGroup,
+  IconWorld,
 } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
@@ -19,12 +20,19 @@ import { BeneficiaryListView } from "@/features/beneficiaries/components/Benefic
 import { NgoVolunteerApplicationsView } from "@/features/volunteers/components/NgoVolunteerApplicationsView";
 import { NgoGroupApplicationsView } from "@/features/volunteers/components/NgoGroupApplicationsView";
 import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
+import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
 
 export function NgoWorkspaceDashboard(): React.JSX.Element {
   const { user, ngo, logout } = useAuth();
   const searchParams = useSearchParams();
   const [internalTab, setInternalTab] = useState<
-    "beneficiaries" | "members" | "volunteers" | "group-volunteers" | "donations" | null
+    | "beneficiaries"
+    | "members"
+    | "volunteers"
+    | "group-volunteers"
+    | "donations"
+    | "drives"
+    | null
   >(null);
 
   const tabParam = searchParams.get("tab");
@@ -38,7 +46,9 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
           ? "group-volunteers"
           : tabParam === "donations"
             ? "donations"
-            : "beneficiaries");
+            : tabParam === "drives"
+              ? "drives"
+              : "beneficiaries");
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -98,6 +108,19 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
           >
             <IconUserHeart size={18} />
             <span>Beneficiaries</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setInternalTab("drives")}
+            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+              activeTab === "drives"
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <IconWorld size={18} />
+            <span>Drives</span>
           </button>
 
           {ngo?.role === "NGO_ADMIN" ? (
@@ -163,6 +186,8 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
             <BeneficiaryListView />
           ) : activeTab === "members" ? (
             <NgoMembersView />
+          ) : activeTab === "drives" ? (
+            <NgoDrivesView />
           ) : activeTab === "donations" ? (
             <NgoAvailableDonationsView />
           ) : activeTab === "group-volunteers" ? (

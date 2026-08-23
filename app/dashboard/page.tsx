@@ -13,9 +13,31 @@ import {
   IconInfoCircle,
 } from "@tabler/icons-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
 
 export default function DashboardPage(): React.JSX.Element {
   const { profile, ngo, isPlatformAdmin, isNgoUser } = useAuth();
+  const stats = useQuery({
+    queryKey: ["volunteer-drive-stats"],
+    queryFn: async (): Promise<{
+      activeDrives: number;
+      drivesParticipated: number;
+      totalVolunteerHours: number;
+      communitiesServed: number;
+    }> => {
+      const response = await fetch("/api/volunteer/drives/stats");
+      if (!response.ok) throw new Error("Volunteer stats unavailable.");
+      const payload = (await response.json()) as {
+        data: {
+          activeDrives: number;
+          drivesParticipated: number;
+          totalVolunteerHours: number;
+          communitiesServed: number;
+        };
+      };
+      return payload.data;
+    },
+  });
 
   return (
     <div className="space-y-6">
@@ -94,7 +116,7 @@ export default function DashboardPage(): React.JSX.Element {
           <div className="mt-6 pt-4 border-t border-border/80 flex items-center justify-between text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1">
               <IconClock size={14} />
-              <span>Active missions: 0</span>
+              <span>Active drives: {stats.data?.activeDrives ?? 0}</span>
             </span>
             <span className="text-[11px] font-medium text-primary">Ready to enroll</span>
           </div>
@@ -125,7 +147,7 @@ export default function DashboardPage(): React.JSX.Element {
           <div className="mt-6 pt-4 border-t border-border/80 flex items-center justify-between text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1">
               <IconShieldCheck size={14} />
-              <span>Contributions: 0</span>
+              <span>Drives participated: {stats.data?.drivesParticipated ?? 0}</span>
             </span>
             <Link
               href="/dashboard/donations"
