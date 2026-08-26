@@ -10,8 +10,8 @@ export function Hero(): React.JSX.Element {
       {/* Full Bleed Background Image */}
       <div className="absolute top-0 left-0 w-full h-[65vh] sm:h-[70vh] lg:h-[85vh] z-[10000]">
         <Image
-          src="/images/hero-community.jpg"
-          alt="Community volunteers packing food resources"
+          src="/images/hero-sketch-final.jpg"
+          alt="Resource distribution network sketch"
           fill
           priority
           className="object-cover object-center"
