@@ -5,6 +5,8 @@ import {
   isPlatformAdmin,
 } from "@/features/auth/services/auth.service";
 
+import { AppShell } from "@/components/shell";
+
 export const metadata = {
   title: "Platform Admin — ResourceBridge",
   description: "Platform Administration Portal",
@@ -34,5 +36,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect("/dashboard");
   }
 
-  return <>{children}</>;
+  return <AppShell>{children}</AppShell>;
 }

@@ -6,6 +6,7 @@ import type {
   AuditLogEntry,
   AuditMetadata,
   GetAuditLogsOptions,
+  AuditLogStats,
 } from "../types/audit.types";
 
 const SENSITIVE_KEYS = new Set([
@@ -200,19 +201,54 @@ export async function getOrganizationAuditLogs(
 export async function getPlatformAuditLogs(
   options: GetAuditLogsOptions = {},
 ): Promise<{ logs: AuditLogEntry[]; total: number }> {
-  const { limit = 50, offset = 0, action, entityType, entityId, actorUserId } = options;
+  const {
+    limit = 50,
+    offset = 0,
+    action,
+    entityType,
+    entityId,
+    actorUserId,
+    search,
+  } = options;
   const admin = createAdminClient();
 
   let query = admin
     .from("audit_logs")
-    .select("*", { count: "exact" })
-    .order("created_at", { ascending: false })
-    .range(offset, offset + limit - 1);
+    .select(
+      `
+      id,
+      actor_user_id,
+      organization_id,
+      action,
+      entity_type,
+      entity_id,
+      metadata,
+      created_at,
+      actor:profiles!audit_logs_actor_user_id_fkey(
+        id,
+        full_name,
+        role
+      ),
+      organization:ngos!audit_logs_organization_id_fkey(
+        id,
+        name
+      )
+    `,
+      { count: "exact" },
+    )
+    .order("created_at", { ascending: false });
 
   if (action) query = query.eq("action", action);
   if (entityType) query = query.eq("entity_type", entityType);
   if (entityId) query = query.eq("entity_id", entityId);
   if (actorUserId) query = query.eq("actor_user_id", actorUserId);
+
+  if (search && search.trim()) {
+    const s = `%${search.trim()}%`;
+    query = query.or(`action.ilike.${s},entity_type.ilike.${s},entity_id.ilike.${s}`);
+  }
+
+  query = query.range(offset, offset + limit - 1);
 
   const { data, count, error } = await query;
 
@@ -220,10 +256,46 @@ export async function getPlatformAuditLogs(
     throw new AppError("DATABASE_ERROR", error.message, 500);
   }
 
-  const logs: AuditLogEntry[] = (data || []).map((r) => ({
+  interface JoinedAuditRow {
+    id: string;
+    actor_user_id: string;
+    organization_id: string | null;
+    action: string;
+    entity_type: string;
+    entity_id: string | null;
+    metadata: Json;
+    created_at: string;
+    actor: {
+      id: string;
+      full_name: string | null;
+      role: string | null;
+    } | null;
+    organization: {
+      id: string;
+      name: string;
+    } | null;
+  }
+
+  const rawRows = (data || []) as unknown as JoinedAuditRow[];
+
+  const logs: AuditLogEntry[] = rawRows.map((r) => ({
     id: r.id,
     actorUserId: r.actor_user_id,
+    actor: r.actor
+      ? {
+          id: r.actor.id,
+          fullName: r.actor.full_name,
+          email: null,
+          role: r.actor.role,
+        }
+      : null,
     organizationId: r.organization_id,
+    organization: r.organization
+      ? {
+          id: r.organization.id,
+          name: r.organization.name,
+        }
+      : null,
     action: r.action,
     entityType: r.entity_type,
     entityId: r.entity_id,
@@ -235,10 +307,46 @@ export async function getPlatformAuditLogs(
 }
 
 /**
+ * Fetch platform-wide audit counts for dashboard metrics cards.
+ */
+export async function getPlatformAuditStats(): Promise<AuditLogStats> {
+  const admin = createAdminClient();
+
+  const [totalRes, authRes, ngoRes, driveRes, donationRes] = await Promise.all([
+    admin.from("audit_logs").select("*", { count: "exact", head: true }),
+    admin
+      .from("audit_logs")
+      .select("*", { count: "exact", head: true })
+      .in("action", ["USER_LOGIN", "USER_LOGOUT"]),
+    admin
+      .from("audit_logs")
+      .select("*", { count: "exact", head: true })
+      .like("action", "NGO_%"),
+    admin
+      .from("audit_logs")
+      .select("*", { count: "exact", head: true })
+      .like("action", "DRIVE_%"),
+    admin
+      .from("audit_logs")
+      .select("*", { count: "exact", head: true })
+      .like("action", "DONATION_%"),
+  ]);
+
+  return {
+    total: totalRes.count || 0,
+    authCount: authRes.count || 0,
+    ngoCount: ngoRes.count || 0,
+    driveCount: driveRes.count || 0,
+    donationCount: donationRes.count || 0,
+  };
+}
+
+/**
  * Centralized auditService singleton export for developer convenience.
  */
 export const auditService = {
   log: recordAuditEvent,
   getOrganizationLogs: getOrganizationAuditLogs,
   getPlatformLogs: getPlatformAuditLogs,
+  getPlatformStats: getPlatformAuditStats,
 };

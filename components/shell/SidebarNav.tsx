@@ -12,7 +12,6 @@ import {
   IconUsers,
   IconUserHeart,
   IconSettings,
-  IconShieldLock,
   IconFileCheck,
   IconHistory,
   IconBoxSeam,
@@ -30,6 +29,7 @@ export interface NavItem {
 
 interface SidebarNavProps {
   authData: AuthMeData | null;
+  isCollapsed?: boolean;
   onNavigate?: () => void;
 }
 
@@ -53,16 +53,9 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
           exact: true,
         },
         {
-          label: "Governance & Policies",
-          href: "/admin#governance",
-          icon: IconShieldLock,
-          badge: "Admin",
-        },
-        {
           label: "Platform Audit",
-          href: "/admin#audit",
+          href: "/admin/audit",
           icon: IconHistory,
-          badge: "Upcoming",
         },
       ],
     };
@@ -149,7 +142,11 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
   };
 }
 
-export function SidebarNav({ authData, onNavigate }: SidebarNavProps): React.JSX.Element {
+export function SidebarNav({
+  authData,
+  isCollapsed = false,
+  onNavigate,
+}: SidebarNavProps): React.JSX.Element {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab");
@@ -157,28 +154,80 @@ export function SidebarNav({ authData, onNavigate }: SidebarNavProps): React.JSX
   const { sectionTitle, items } = getNavItemsForContext(authData);
 
   const isItemActive = (item: NavItem): boolean => {
+    // 1. Tab query parameter matching
     if (item.href.includes("?tab=")) {
-      const targetTab = item.href.split("?tab=")[1];
-      return pathname === "/ngo" && currentTab === targetTab;
+      const [basePath, query] = item.href.split("?");
+      const targetTab = new URLSearchParams(query).get("tab");
+      return pathname === basePath && currentTab === targetTab;
     }
+
+    // 2. Hash anchor matching
+    if (item.href.includes("#")) {
+      const [basePath, targetHash] = item.href.split("#");
+      if (pathname !== basePath) return false;
+      if (typeof window !== "undefined" && window.location.hash) {
+        return window.location.hash === `#${targetHash}`;
+      }
+      return false;
+    }
+
+    // 3. Exact matching
     if (item.exact) {
       if (item.href === "/ngo") {
         return pathname === "/ngo" && !currentTab;
       }
       return pathname === item.href;
     }
-    return pathname.startsWith(item.href.split("#")[0]);
+
+    // 4. Sub-route matching (e.g. /volunteer/drives or /admin/audit)
+    return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
 
   return (
-    <nav className="flex flex-col gap-1 px-3 py-2" aria-label="Sidebar navigation">
-      <div className="px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80">
-        {sectionTitle}
-      </div>
+    <nav
+      className={`flex flex-col gap-1 ${isCollapsed ? "px-2 py-2" : "px-3 py-2"}`}
+      aria-label="Sidebar navigation"
+    >
+      {isCollapsed ? (
+        <div className="my-1.5 mx-auto w-6 border-t border-border" />
+      ) : (
+        <div className="px-3 pb-2 pt-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 truncate">
+          {sectionTitle}
+        </div>
+      )}
 
       {items.map((item) => {
         const Icon = item.icon;
         const active = isItemActive(item);
+
+        if (isCollapsed) {
+          return (
+            <Link
+              key={item.href + item.label}
+              href={item.href}
+              onClick={onNavigate}
+              title={item.label}
+              aria-label={item.label}
+              className={`group relative flex h-10 w-10 mx-auto items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-ring ${
+                active
+                  ? "bg-primary/10 text-primary font-semibold shadow-2xs"
+                  : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+              }`}
+            >
+              <Icon
+                size={20}
+                className={
+                  active
+                    ? "text-primary"
+                    : "text-muted-foreground group-hover:text-foreground"
+                }
+              />
+              {item.badge && (
+                <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-primary" />
+              )}
+            </Link>
+          );
+        }
 
         return (
           <Link
@@ -187,8 +236,8 @@ export function SidebarNav({ authData, onNavigate }: SidebarNavProps): React.JSX
             onClick={onNavigate}
             className={`group flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring ${
               active
-                ? "bg-primary/10 text-primary font-semibold"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                ? "bg-primary/10 text-primary font-semibold shadow-2xs"
+                : "text-muted-foreground hover:bg-muted/80 hover:text-foreground"
             }`}
           >
             <div className="flex items-center gap-3">
@@ -200,7 +249,7 @@ export function SidebarNav({ authData, onNavigate }: SidebarNavProps): React.JSX
                     : "text-muted-foreground group-hover:text-foreground"
                 }
               />
-              <span>{item.label}</span>
+              <span className="truncate">{item.label}</span>
             </div>
 
             {item.badge ? (

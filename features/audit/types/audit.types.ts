@@ -45,10 +45,24 @@ export interface RecordAuditInput {
 /**
  * Clean domain representation of an audit record.
  */
+export interface AuditActorInfo {
+  id: string;
+  fullName: string | null;
+  email: string | null;
+  role: string | null;
+}
+
+export interface AuditOrgInfo {
+  id: string;
+  name: string;
+}
+
 export interface AuditLogEntry {
   id: string;
   actorUserId: string;
+  actor?: AuditActorInfo | null;
   organizationId: string | null;
+  organization?: AuditOrgInfo | null;
   action: string;
   entityType: string;
   entityId: string | null;
@@ -63,4 +77,13 @@ export interface GetAuditLogsOptions {
   entityType?: AuditEntityType;
   entityId?: string;
   actorUserId?: string;
+  search?: string;
+}
+
+export interface AuditLogStats {
+  total: number;
+  authCount: number;
+  ngoCount: number;
+  driveCount: number;
+  donationCount: number;
 }
