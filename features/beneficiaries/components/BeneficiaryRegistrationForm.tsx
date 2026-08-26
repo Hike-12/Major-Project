@@ -1,7 +1,8 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import { IconLoader, IconCheck, IconSearch, IconMapPin } from "@tabler/icons-react";
+import { Select } from "@/components/ui/Select";
 import type {
   LocationSuggestion,
   RegisterBeneficiaryState,
@@ -105,18 +106,18 @@ export function BeneficiaryRegistrationForm({
           >
             Gender
           </label>
-          <select
+          <Select
             id="beneGender"
             value={gender}
-            onChange={(e) => setGender(e.target.value)}
-            className="h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-          >
-            <option value="">Select Gender</option>
-            <option value="Female">Female</option>
-            <option value="Male">Male</option>
-            <option value="Other">Other</option>
-            <option value="Prefer not to say">Prefer not to say</option>
-          </select>
+            onChange={(val) => setGender(val)}
+            placeholder="Select Gender"
+            options={[
+              { value: "Female", label: "Female" },
+              { value: "Male", label: "Male" },
+              { value: "Other", label: "Other" },
+              { value: "Prefer not to say", label: "Prefer not to say" },
+            ]}
+          />
         </div>
       </div>
 

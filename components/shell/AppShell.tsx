@@ -45,11 +45,7 @@ export function AppShell({ children }: AppShellProps): React.JSX.Element {
 
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col min-w-0 transition-all duration-300">
-        <Header
-          onToggleMobileMenu={() => setIsMobileOpen((prev) => !prev)}
-          isCollapsed={isCollapsed}
-          onToggleCollapse={handleToggleCollapse}
-        />
+        <Header onToggleMobileMenu={() => setIsMobileOpen((prev) => !prev)} />
         <main className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">{children}</div>
         </main>

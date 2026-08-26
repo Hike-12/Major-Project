@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
 import { z } from "zod";
 import {
@@ -30,6 +31,7 @@ const loginSchema = z.object({
 type LoginFormData = z.infer<typeof loginSchema>;
 
 export function LoginForm(): React.JSX.Element {
+  const queryClient = useQueryClient();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo");
@@ -69,52 +71,58 @@ export function LoginForm(): React.JSX.Element {
         return;
       }
 
-      const auditResponse = await fetch("/api/auth/audit-login", { method: "POST" });
-      if (!auditResponse.ok) {
-        throw new Error("Unable to record login audit event.");
-      }
+      // Attempt to audit login in background
+      fetch("/api/auth/audit-login", { method: "POST" }).catch(() => {});
 
-      // Fetch user profile and NGO context to resolve destination
-      const res = await fetch("/api/auth/me");
-      if (!res.ok) {
-        throw new Error("Unable to resolve user session profile.");
+      // Fetch user profile and NGO context to resolve destination with brief retry
+      let authData: AuthMeData | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch("/api/auth/me");
+          if (res.ok) {
+            const json = await res.json();
+            authData = json.data;
+            break;
+          }
+        } catch {
+          // Retry
+        }
+        await new Promise((resolve) => setTimeout(resolve, 150));
       }
-      const json = await res.json();
-      const authData: AuthMeData = json.data;
 
       toast.success("Logged in successfully.");
 
-      const defaultDest = resolveDestination(authData);
+      const defaultDest = authData ? resolveDestination(authData) : "/dashboard";
+      let dest = defaultDest;
 
       if (redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")) {
         if (
-          authData.profile.role === "PLATFORM_ADMIN" &&
+          authData?.profile.role === "PLATFORM_ADMIN" &&
           redirectTo.startsWith("/admin")
         ) {
-          router.push(redirectTo);
-          router.refresh();
-          return;
-        }
-        if (
-          authData.ngo?.verification_status === "VERIFIED" &&
+          dest = redirectTo;
+        } else if (
+          authData?.ngo?.verification_status === "VERIFIED" &&
           (redirectTo === "/ngo" || redirectTo.startsWith("/ngo/"))
         ) {
-          router.push(redirectTo);
-          router.refresh();
-          return;
-        }
-        if (
+          dest = redirectTo;
+        } else if (
           redirectTo === "/dashboard" ||
           redirectTo.startsWith("/dashboard/") ||
           redirectTo.startsWith("/ngo-onboarding")
         ) {
-          router.push(redirectTo);
-          router.refresh();
-          return;
+          dest = redirectTo;
         }
       }
 
-      router.push(defaultDest);
+      // Hydrate queryClient cache immediately to avoid blank or stale view states
+      if (authData) {
+        queryClient.setQueryData(["auth", "me"], authData);
+      } else {
+        queryClient.invalidateQueries({ queryKey: ["auth", "me"] });
+      }
+
+      router.push(dest);
       router.refresh();
     } catch {
       const fallback = "An unexpected error occurred. Please try again.";

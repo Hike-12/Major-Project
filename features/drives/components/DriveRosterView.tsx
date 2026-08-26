@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { IconClipboardCheck } from "@tabler/icons-react";
 import type { DriveSummary } from "../types";
+import { Select } from "@/components/ui/Select";
 
 type Registration = {
   id: string;
@@ -70,22 +71,22 @@ export function DriveRosterView({ drive }: { drive: DriveSummary }): React.JSX.E
               <span className="self-center text-sm font-semibold">
                 {registration.volunteer_name}
               </span>
-              <select
-                aria-label={`Attendance for ${registration.volunteer_name}`}
+              <Select
                 value={registration.attendance_status}
-                onChange={(event) =>
+                onChange={(val) =>
                   void update(
                     registration,
-                    event.target.value as Registration["attendance_status"],
+                    val as Registration["attendance_status"],
                     registration.volunteer_hours,
                   )
                 }
-                className="h-9 rounded-md border border-border bg-background px-2 text-xs"
-              >
-                <option value="PENDING">Pending</option>
-                <option value="PRESENT">Present</option>
-                <option value="ABSENT">Absent</option>
-              </select>
+                className="h-9 text-xs px-2"
+                options={[
+                  { value: "PENDING", label: "Pending" },
+                  { value: "PRESENT", label: "Present" },
+                  { value: "ABSENT", label: "Absent" },
+                ]}
+              />
               <input
                 aria-label={`Hours for ${registration.volunteer_name}`}
                 type="number"

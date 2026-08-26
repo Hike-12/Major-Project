@@ -7,22 +7,14 @@ import {
   IconUser,
   IconShieldLock,
   IconBuildingCommunity,
-  IconChevronLeft,
-  IconChevronRight,
 } from "@tabler/icons-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 
 interface HeaderProps {
   onToggleMobileMenu?: () => void;
-  isCollapsed?: boolean;
-  onToggleCollapse?: () => void;
 }
 
-export function Header({
-  onToggleMobileMenu,
-  isCollapsed = false,
-  onToggleCollapse,
-}: HeaderProps): React.JSX.Element {
+export function Header({ onToggleMobileMenu }: HeaderProps): React.JSX.Element {
   const { user, profile, ngo, logout, isPlatformAdmin, isNgoUser } = useAuth();
 
   const getPortalBadge = () => {
@@ -65,21 +57,8 @@ export function Header({
           </button>
         ) : null}
 
-        {/* Desktop sidebar collapse toggle */}
-        {onToggleCollapse ? (
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            className="hidden lg:flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring"
-            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {isCollapsed ? <IconChevronRight size={18} /> : <IconChevronLeft size={18} />}
-          </button>
-        ) : null}
-
         <div className="flex items-center gap-2.5">
-          <span className="font-heading text-base font-bold tracking-tight text-foreground sm:text-lg">
+          <span className="font-heading text-base font-bold tracking-tight text-foreground sm:text-lg lg:hidden">
             ResourceBridge
           </span>
           <div className="hidden sm:block">{getPortalBadge()}</div>

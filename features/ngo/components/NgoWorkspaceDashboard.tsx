@@ -1,17 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import {
   IconBuildingCommunity,
-  IconBoxSeam,
-  IconLogout,
   IconShieldCheck,
-  IconUser,
-  IconUserHeart,
-  IconUsers,
-  IconClipboardCheck,
-  IconUsersGroup,
-  IconWorld,
+  IconPhone,
+  IconMail,
+  IconMapPin,
 } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
@@ -22,167 +18,184 @@ import { NgoGroupApplicationsView } from "@/features/volunteers/components/NgoGr
 import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
 import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
 
-export function NgoWorkspaceDashboard(): React.JSX.Element {
-  const { user, ngo, logout } = useAuth();
-  const searchParams = useSearchParams();
-  const [internalTab, setInternalTab] = useState<
-    | "beneficiaries"
-    | "members"
-    | "volunteers"
-    | "group-volunteers"
-    | "donations"
-    | "drives"
-    | null
-  >(null);
+interface NgoOverviewDashboardProps {
+  ngo: NonNullable<ReturnType<typeof useAuth>["ngo"]>;
+}
 
+function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Element {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          Workspace Overview
+        </h2>
+        <p className="text-xs text-muted-foreground mt-1">
+          Monitor your organization profile, active integrations, and platform
+          verification status.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Profile Card */}
+        <div className="rounded-lg border border-border bg-card p-5 shadow-2xs space-y-4">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <IconBuildingCommunity size={18} className="text-primary" />
+            <span>Organization Profile</span>
+          </h3>
+          <div className="text-xs space-y-2 text-muted-foreground">
+            <p className="font-semibold text-foreground text-sm">{ngo.name}</p>
+            {ngo.description && <p className="leading-relaxed">{ngo.description}</p>}
+            <div className="pt-3 space-y-1.5 border-t border-border/40 mt-3">
+              {ngo.email && (
+                <p className="flex items-center gap-2">
+                  <IconMail size={14} className="text-muted-foreground" />
+                  <span className="font-medium text-foreground">Email:</span> {ngo.email}
+                </p>
+              )}
+              {ngo.phone && (
+                <p className="flex items-center gap-2">
+                  <IconPhone size={14} className="text-muted-foreground" />
+                  <span className="font-medium text-foreground">Phone:</span> {ngo.phone}
+                </p>
+              )}
+              {ngo.address && (
+                <p className="flex items-center gap-2 leading-tight">
+                  <IconMapPin size={14} className="text-muted-foreground shrink-0" />
+                  <span className="font-medium text-foreground shrink-0">
+                    Address:
+                  </span>{" "}
+                  {ngo.address}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Access Rights Card */}
+        <div className="rounded-lg border border-border bg-card p-5 shadow-2xs space-y-4 flex flex-col justify-between">
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <IconShieldCheck size={18} className="text-primary" />
+              <span>Verification &amp; Access Control</span>
+            </h3>
+            <div className="text-xs space-y-2 text-muted-foreground leading-relaxed">
+              <p>
+                Your organization is fully{" "}
+                <strong className="text-primary font-semibold">VERIFIED</strong> by
+                Platform Administration.
+              </p>
+              <p>
+                Your personal membership role is:{" "}
+                <strong className="text-foreground font-semibold">{ngo.role}</strong>.
+              </p>
+              {ngo.role === "NGO_ADMIN" ? (
+                <p>
+                  As an <strong>NGO Admin</strong>, you have access to review volunteering
+                  applications, group relief applications, invite team members, and modify
+                  organization settings.
+                </p>
+              ) : (
+                <p>
+                  As an <strong>NGO Member</strong>, you can view the registry, coordinate
+                  active drives, and manage beneficiary listings. Administrative tasks
+                  like settings and applications require Admin role.
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="pt-3 border-t border-border/40 text-[11px] text-muted-foreground">
+            Role level:{" "}
+            <span className="font-mono bg-muted px-1.5 py-0.5 rounded text-foreground font-semibold">
+              {ngo.role}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Portal Operations Quick Links */}
+      <div className="rounded-lg border border-border bg-card p-5 shadow-2xs space-y-4">
+        <h3 className="text-sm font-semibold text-foreground">Workspace Operations</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <Link
+            href="/ngo?tab=beneficiaries"
+            className="flex flex-col justify-between p-4 rounded-md border border-border/80 bg-muted/10 hover:bg-muted/30 transition-colors text-xs"
+          >
+            <div>
+              <p className="font-semibold text-foreground">Beneficiary Registry</p>
+              <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                Register recipients, manage demographic criteria, and audit listings.
+              </p>
+            </div>
+            <span className="text-[10px] text-primary font-semibold mt-3 inline-block">
+              Manage Registry &rarr;
+            </span>
+          </Link>
+
+          {ngo.role === "NGO_ADMIN" && (
+            <Link
+              href="/ngo?tab=drives"
+              className="flex flex-col justify-between p-4 rounded-md border border-border/80 bg-muted/10 hover:bg-muted/30 transition-colors text-xs"
+            >
+              <div>
+                <p className="font-semibold text-foreground">Relief Drives</p>
+                <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                  Create new food and supply distribution events and track attendance.
+                </p>
+              </div>
+              <span className="text-[10px] text-primary font-semibold mt-3 inline-block">
+                Coordinate Drives &rarr;
+              </span>
+            </Link>
+          )}
+
+          <Link
+            href="/ngo?tab=donations"
+            className="flex flex-col justify-between p-4 rounded-md border border-border/80 bg-muted/10 hover:bg-muted/30 transition-colors text-xs"
+          >
+            <div>
+              <p className="font-semibold text-foreground">Donations Pool</p>
+              <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                Allocate incoming food items, supplies, and packages to needy families.
+              </p>
+            </div>
+            <span className="text-[10px] text-primary font-semibold mt-3 inline-block">
+              Review Donations &rarr;
+            </span>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function NgoWorkspaceDashboard(): React.JSX.Element {
+  const { ngo } = useAuth();
+  const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
+  const isNgoAdmin = ngo?.role === "NGO_ADMIN";
+
   const activeTab =
-    internalTab ??
-    (tabParam === "members"
+    tabParam === "members"
       ? "members"
-      : tabParam === "volunteers"
+      : tabParam === "volunteers" && isNgoAdmin
         ? "volunteers"
-        : tabParam === "group-volunteers"
+        : tabParam === "group-volunteers" && isNgoAdmin
           ? "group-volunteers"
           : tabParam === "donations"
             ? "donations"
-            : tabParam === "drives"
+            : tabParam === "drives" && isNgoAdmin
               ? "drives"
-              : "beneficiaries");
+              : tabParam === "beneficiaries"
+                ? "beneficiaries"
+                : "overview";
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      {/* Top NGO Navigation */}
-      <header className="border-b border-border bg-card px-6 py-4">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-foreground text-background">
-              <IconBuildingCommunity size={20} aria-hidden />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-heading text-base font-bold tracking-tight text-foreground">
-                  {ngo?.name || "NGO Workspace"}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
-                  <IconShieldCheck size={12} aria-hidden />
-                  VERIFIED
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 text-xs text-muted-foreground">
-              <IconUser size={14} aria-hidden />
-              <span>{user?.email}</span>
-              <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] font-medium text-foreground">
-                {ngo?.role || "MEMBER"}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => logout()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              <IconLogout size={14} aria-hidden />
-              Log out
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main NGO Workspace Container */}
-      <main className="mx-auto flex max-w-7xl flex-1 flex-col px-4 sm:px-6 lg:px-8 py-8 w-full">
-        {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 mb-6 border-b border-border">
-          <button
-            type="button"
-            onClick={() => setInternalTab("beneficiaries")}
-            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-              activeTab === "beneficiaries"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <IconUserHeart size={18} />
-            <span>Beneficiaries</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setInternalTab("drives")}
-            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-              activeTab === "drives"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <IconWorld size={18} />
-            <span>Drives</span>
-          </button>
-
-          {ngo?.role === "NGO_ADMIN" ? (
-            <button
-              type="button"
-              onClick={() => setInternalTab("volunteers")}
-              className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-                activeTab === "volunteers"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <IconClipboardCheck size={18} />
-              <span>Volunteer Applications</span>
-            </button>
-          ) : null}
-
-          {ngo?.role === "NGO_ADMIN" ? (
-            <button
-              type="button"
-              onClick={() => setInternalTab("group-volunteers")}
-              className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-                activeTab === "group-volunteers"
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <IconUsersGroup size={18} />
-              <span>Group Applications</span>
-            </button>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => setInternalTab("donations")}
-            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-              activeTab === "donations"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <IconBoxSeam size={18} />
-            <span>Available Donations</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setInternalTab("members")}
-            className={`flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-2 -mb-px transition-colors ${
-              activeTab === "members"
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <IconUsers size={18} />
-            <span>Team &amp; Members</span>
-          </button>
-        </div>
-
-        {/* Tab Views */}
-        <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
-          {activeTab === "beneficiaries" ? (
+    <div className="space-y-6">
+      {ngo && (
+        <>
+          {activeTab === "overview" ? (
+            <NgoOverviewDashboard ngo={ngo} />
+          ) : activeTab === "beneficiaries" ? (
             <BeneficiaryListView />
           ) : activeTab === "members" ? (
             <NgoMembersView />
@@ -195,8 +208,8 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
           ) : (
             <NgoVolunteerApplicationsView />
           )}
-        </div>
-      </main>
+        </>
+      )}
     </div>
   );
 }

@@ -151,6 +151,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
       await refetchAuth();
       toast.success(`Welcome! You are now a member of ${invitation?.ngo.name}.`);
       router.push("/ngo");
+      router.refresh();
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Failed to create account.";
       setFormError(msg);

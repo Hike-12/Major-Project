@@ -5,6 +5,7 @@ import {
   isPlatformAdmin,
   isNgoVerified,
 } from "@/features/auth/services/auth.service";
+import { AppShell } from "@/components/shell";
 
 export const metadata = {
   title: "NGO Workspace — ResourceBridge",
@@ -46,7 +47,7 @@ export default async function NgoLayout({ children }: { children: React.ReactNod
 
   // Verified NGO
   if (isNgoVerified(ngo.ngo)) {
-    return <>{children}</>;
+    return <AppShell>{children}</AppShell>;
   }
 
   redirect("/dashboard");

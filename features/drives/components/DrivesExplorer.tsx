@@ -9,6 +9,7 @@ import {
   IconCurrentLocation,
 } from "@tabler/icons-react";
 import type { DriveSummary } from "../types";
+import { Select } from "@/components/ui/Select";
 
 const categoryLabels: Record<string, string> = {
   BEACH_CLEANUP: "Beach Cleanup",
@@ -113,39 +114,37 @@ export function DrivesExplorer(): React.JSX.Element {
         </Link>
       </header>
       <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-4">
-        <select
-          aria-label="Filter by category"
+        <Select
           value={category}
-          onChange={(event) => setCategory(event.target.value)}
-          className="h-10 rounded-md border border-border bg-background px-3 text-sm"
-        >
-          <option value="">All categories</option>
-          {Object.entries(categoryLabels).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="Filter by date"
+          onChange={(val) => setCategory(val)}
+          placeholder="All categories"
+          options={[
+            { value: "", label: "All categories" },
+            ...Object.entries(categoryLabels).map(([value, label]) => ({
+              value,
+              label,
+            })),
+          ]}
+        />
+        <Select
           value={period}
-          onChange={(event) => setPeriod(event.target.value)}
-          className="h-10 rounded-md border border-border bg-background px-3 text-sm"
-        >
-          <option value="">All upcoming</option>
-          <option value="week">This week</option>
-          <option value="month">This month</option>
-        </select>
-        <select
-          aria-label="Sort drives"
+          onChange={(val) => setPeriod(val)}
+          placeholder="All upcoming"
+          options={[
+            { value: "", label: "All upcoming" },
+            { value: "week", label: "This week" },
+            { value: "month", label: "This month" },
+          ]}
+        />
+        <Select
           value={sort}
-          onChange={(event) => setSort(event.target.value)}
-          className="h-10 rounded-md border border-border bg-background px-3 text-sm"
-        >
-          <option value="upcoming">Upcoming first</option>
-          <option value="nearest">Nearest first</option>
-          <option value="needed">Most needed</option>
-        </select>
+          onChange={(val) => setSort(val)}
+          options={[
+            { value: "upcoming", label: "Upcoming first" },
+            { value: "nearest", label: "Nearest first" },
+            { value: "needed", label: "Most needed" },
+          ]}
+        />
         <button
           type="button"
           onClick={useLocation}

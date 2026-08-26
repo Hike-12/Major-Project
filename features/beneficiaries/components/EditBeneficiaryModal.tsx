@@ -9,6 +9,7 @@ import {
   IconAlertCircle,
 } from "@tabler/icons-react";
 import { toast } from "@/lib/toast";
+import { Select } from "@/components/ui/Select";
 import type { BeneficiaryRow } from "@/features/beneficiaries/services/beneficiary.service";
 
 interface EditBeneficiaryModalProps {
@@ -138,18 +139,18 @@ function EditBeneficiaryForm({
             >
               Gender
             </label>
-            <select
+            <Select
               id="editBeneGender"
               value={gender}
-              onChange={(e) => setGender(e.target.value)}
-              className="h-10 w-full rounded-md border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-            >
-              <option value="">Select Gender</option>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-              <option value="Other">Other</option>
-              <option value="Prefer not to say">Prefer not to say</option>
-            </select>
+              onChange={(val) => setGender(val)}
+              placeholder="Select Gender"
+              options={[
+                { value: "Female", label: "Female" },
+                { value: "Male", label: "Male" },
+                { value: "Other", label: "Other" },
+                { value: "Prefer not to say", label: "Prefer not to say" },
+              ]}
+            />
           </div>
         </div>
 

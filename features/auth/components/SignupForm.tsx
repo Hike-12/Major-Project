@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import {
@@ -47,6 +48,7 @@ const signupSchema = z
 type SignupFormData = z.infer<typeof signupSchema>;
 
 export function SignupForm(): React.JSX.Element {
+  const queryClient = useQueryClient();
   const router = useRouter();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -102,12 +104,14 @@ export function SignupForm(): React.JSX.Element {
         if (res.ok) {
           const json = await res.json();
           const authData: AuthMeData = json.data;
+          queryClient.setQueryData(["auth", "me"], authData);
           const dest = resolveDestination(authData);
           router.push(dest);
           router.refresh();
           return;
         }
 
+        queryClient.invalidateQueries({ queryKey: ["auth", "me"] });
         router.push("/dashboard");
         router.refresh();
         return;

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { IconCurrentLocation, IconMapPin } from "@tabler/icons-react";
 import { driveCategories } from "../schemas";
+import { Select } from "@/components/ui/Select";
 
 const labels: Record<string, string> = {
   BEACH_CLEANUP: "Beach Cleanup",
@@ -34,6 +35,10 @@ export function DriveCreateForm({
   const [results, setResults] = useState<LocationResult[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [category, setCategory] = useState<(typeof driveCategories)[number]>(
+    driveCategories[0],
+  );
+  const [status, setStatus] = useState("DRAFT");
   const searchLocation = async (value: string): Promise<void> => {
     setSearch(value);
     if (value.length < 2) return;
@@ -124,16 +129,15 @@ export function DriveCreateForm({
         {field("title", "Drive title", "text", true)}
         <label className="space-y-1 text-sm font-medium">
           Category
-          <select
-            name="category"
-            className="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-          >
-            {driveCategories.map((category) => (
-              <option key={category} value={category}>
-                {labels[category]}
-              </option>
-            ))}
-          </select>
+          <input type="hidden" name="category" value={category} />
+          <Select
+            value={category}
+            onChange={(val) => setCategory(val as (typeof driveCategories)[number])}
+            options={driveCategories.map((cat) => ({
+              value: cat,
+              label: labels[cat] || cat,
+            }))}
+          />
         </label>
         <label className="space-y-1 text-sm font-medium sm:col-span-2">
           Description
@@ -153,13 +157,15 @@ export function DriveCreateForm({
         {field("requiredSkills", "Required skills (comma separated)")}
         <label className="space-y-1 text-sm font-medium">
           Publish now
-          <select
-            name="status"
-            className="h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-          >
-            <option value="DRAFT">Save draft</option>
-            <option value="PUBLISHED">Publish drive</option>
-          </select>
+          <input type="hidden" name="status" value={status} />
+          <Select
+            value={status}
+            onChange={(val) => setStatus(val)}
+            options={[
+              { value: "DRAFT", label: "Save draft" },
+              { value: "PUBLISHED", label: "Publish drive" },
+            ]}
+          />
         </label>
       </div>
       <section className="space-y-3 border-t border-border pt-5">

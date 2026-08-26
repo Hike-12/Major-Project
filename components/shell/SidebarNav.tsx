@@ -11,11 +11,12 @@ import {
   IconBuildingCommunity,
   IconUsers,
   IconUserHeart,
-  IconSettings,
   IconFileCheck,
   IconHistory,
   IconBoxSeam,
   IconWorld,
+  IconClipboardCheck,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -63,42 +64,57 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
 
   // 2. Verified NGO Workspace Context
   if (authData.ngo && authData.ngo.verification_status === "VERIFIED") {
-    return {
-      sectionTitle: authData.ngo.name || "NGO Workspace",
-      items: [
-        {
-          label: "Workspace Overview",
-          href: "/ngo",
-          icon: IconLayoutDashboard,
-          exact: true,
-        },
-        {
-          label: "Beneficiaries",
-          href: "/ngo?tab=beneficiaries",
-          icon: IconUserHeart,
-        },
-        {
-          label: "Available Donations",
-          href: "/ngo?tab=donations",
-          icon: IconBoxSeam,
-        },
+    const isNgoAdmin = authData.ngo.role === "NGO_ADMIN";
+    const items: NavItem[] = [
+      {
+        label: "Workspace Overview",
+        href: "/ngo",
+        icon: IconLayoutDashboard,
+        exact: true,
+      },
+      {
+        label: "Beneficiaries",
+        href: "/ngo?tab=beneficiaries",
+        icon: IconUserHeart,
+      },
+    ];
+
+    if (isNgoAdmin) {
+      items.push(
         {
           label: "Drives",
           href: "/ngo?tab=drives",
           icon: IconWorld,
         },
         {
-          label: "Team & Members",
-          href: "/ngo?tab=members",
-          icon: IconUsers,
+          label: "Volunteer Applications",
+          href: "/ngo?tab=volunteers",
+          icon: IconClipboardCheck,
         },
         {
-          label: "Organization Settings",
-          href: "/ngo#settings",
-          icon: IconSettings,
-          badge: authData.ngo.role === "NGO_ADMIN" ? "Admin" : "Member",
+          label: "Group Applications",
+          href: "/ngo?tab=group-volunteers",
+          icon: IconUsersGroup,
         },
-      ],
+      );
+    }
+
+    items.push(
+      {
+        label: "Available Donations",
+        href: "/ngo?tab=donations",
+        icon: IconBoxSeam,
+      },
+      {
+        label: "Team & Members",
+        href: "/ngo?tab=members",
+        icon: IconUsers,
+      },
+    );
+
+    return {
+      sectionTitle: authData.ngo.name || "NGO Workspace",
+      items,
     };
   }
 

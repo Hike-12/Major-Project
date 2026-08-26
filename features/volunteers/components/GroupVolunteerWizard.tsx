@@ -17,6 +17,7 @@ import {
 } from "@tabler/icons-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useSearchParams } from "next/navigation";
+import { Select } from "@/components/ui/Select";
 import { useVerifiedNgos } from "@/features/ngo/hooks/useVerifiedNgos";
 import { useSubmitGroupApplication } from "@/features/volunteers/hooks/useSubmitGroupApplication";
 import { GroupVolunteerApplicationSchema } from "@/features/volunteers/schemas/group-application.schema";
@@ -203,15 +204,11 @@ function SelectField({
   return (
     <label className="block space-y-1.5 text-sm font-medium text-foreground">
       <span>{label} *</span>
-      <select
+      <Select
         value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-      >
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
+        onChange={onChange}
+        options={options.map((option) => ({ value: option, label: option }))}
+      />
     </label>
   );
 }
@@ -936,19 +933,16 @@ function Members({
         />
         <label className="space-y-1.5 text-sm font-medium">
           <span>Duration unit</span>
-          <select
+          <Select
             value={draft.durationUnit}
-            onChange={(event) =>
-              update(
-                "durationUnit",
-                event.target.value as GroupApplicationDraft["durationUnit"],
-              )
+            onChange={(val) =>
+              update("durationUnit", val as GroupApplicationDraft["durationUnit"])
             }
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="MONTHS">Months</option>
-            <option value="YEARS">Years</option>
-          </select>
+            options={[
+              { value: "MONTHS", label: "Months" },
+              { value: "YEARS", label: "Years" },
+            ]}
+          />
         </label>
       </div>
     </div>

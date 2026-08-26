@@ -16,6 +16,7 @@ import {
 import { useAdminAuditLogs } from "@/features/admin/hooks/useAdminAuditLogs";
 import { AuditLogTable } from "./AuditLogTable";
 import { AuditLogDetailModal } from "./AuditLogDetailModal";
+import { Select } from "@/components/ui/Select";
 import {
   AUDIT_ACTIONS,
   AUDIT_ENTITY_TYPES,
@@ -170,34 +171,32 @@ export function AdminAuditDashboard(): React.JSX.Element {
             </div>
 
             {/* Action Dropdown */}
-            <select
+            <Select
               value={action}
-              onChange={(e) => setAction(e.target.value as AuditAction | "ALL")}
-              className="h-8 rounded-md border border-border bg-muted/20 px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-              aria-label="Filter by action"
-            >
-              <option value="ALL">All Actions</option>
-              {Object.values(AUDIT_ACTIONS).map((act) => (
-                <option key={act} value={act}>
-                  {act}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setAction(val as AuditAction | "ALL")}
+              className="h-8 w-40 text-xs px-2.5"
+              options={[
+                { value: "ALL", label: "All Actions" },
+                ...Object.values(AUDIT_ACTIONS).map((act) => ({
+                  value: act,
+                  label: act,
+                })),
+              ]}
+            />
 
             {/* Entity Type Dropdown */}
-            <select
+            <Select
               value={entityType}
-              onChange={(e) => setEntityType(e.target.value as AuditEntityType | "ALL")}
-              className="h-8 rounded-md border border-border bg-muted/20 px-2.5 text-xs text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-              aria-label="Filter by entity type"
-            >
-              <option value="ALL">All Entities</option>
-              {Object.values(AUDIT_ENTITY_TYPES).map((entity) => (
-                <option key={entity} value={entity}>
-                  {entity}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setEntityType(val as AuditEntityType | "ALL")}
+              className="h-8 w-40 text-xs px-2.5"
+              options={[
+                { value: "ALL", label: "All Entities" },
+                ...Object.values(AUDIT_ENTITY_TYPES).map((entity) => ({
+                  value: entity,
+                  label: entity,
+                })),
+              ]}
+            />
 
             {(action !== "ALL" || entityType !== "ALL" || search) && (
               <button

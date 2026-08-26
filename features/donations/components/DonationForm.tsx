@@ -8,6 +8,7 @@ import {
   IconSearch,
 } from "@tabler/icons-react";
 import { donationTypes } from "../schemas";
+import { Select } from "@/components/ui/Select";
 
 type LocationResult = {
   id: string;
@@ -202,20 +203,14 @@ export function DonationForm(): React.JSX.Element {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1 text-sm font-medium">
           Donation type
-          <select
+          <Select
             value={donationType}
-            onChange={(event) =>
-              setDonationType(event.target.value as (typeof donationTypes)[number])
-            }
-            className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm"
-          >
-            <option value="FOOD">Food</option>
-            {donationTypes.slice(1).map((type) => (
-              <option key={type} value={type}>
-                {labels[type]}
-              </option>
-            ))}
-          </select>
+            onChange={(val) => setDonationType(val as (typeof donationTypes)[number])}
+            options={donationTypes.map((type) => ({
+              value: type,
+              label: labels[type],
+            }))}
+          />
         </label>
         <label className="space-y-1 text-sm font-medium">
           Donor type

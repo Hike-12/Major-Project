@@ -18,6 +18,7 @@ import {
   IconShieldCheck,
 } from "@tabler/icons-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
+import { Select } from "@/components/ui/Select";
 import { useVerifiedNgos } from "@/features/ngo/hooks/useVerifiedNgos";
 import { useSubmitSoloApplication } from "@/features/volunteers/hooks/useSubmitSoloApplication";
 import { SoloVolunteerApplicationSchema } from "@/features/volunteers/schemas/solo-application.schema";
@@ -662,22 +663,19 @@ function BackgroundStep({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1.5 text-sm font-medium">
           <span>Highest Education Level *</span>
-          <select
+          <Select
             value={draft.educationLevel}
-            onChange={(event) =>
-              update(
-                "educationLevel",
-                event.target.value as SoloApplicationDraft["educationLevel"],
-              )
+            onChange={(val) =>
+              update("educationLevel", val as SoloApplicationDraft["educationLevel"])
             }
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option>School</option>
-            <option>Diploma</option>
-            <option>Undergraduate</option>
-            <option>Postgraduate</option>
-            <option>Other</option>
-          </select>
+            options={[
+              { value: "School", label: "School" },
+              { value: "Diploma", label: "Diploma" },
+              { value: "Undergraduate", label: "Undergraduate" },
+              { value: "Postgraduate", label: "Postgraduate" },
+              { value: "Other", label: "Other" },
+            ]}
+          />
         </label>
         <Field
           label="Field of Study / Specialization"
@@ -915,54 +913,48 @@ function AvailabilityStep({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1.5 text-sm font-medium">
           <span>Frequency</span>
-          <select
+          <Select
             value={draft.frequency}
-            onChange={(event) =>
-              update("frequency", event.target.value as SoloApplicationDraft["frequency"])
+            onChange={(val) =>
+              update("frequency", val as SoloApplicationDraft["frequency"])
             }
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option>Occasionally</option>
-            <option>Once a week</option>
-            <option>2–3 days a week</option>
-            <option>4–5 days a week</option>
-            <option>Flexible</option>
-          </select>
+            options={[
+              { value: "Occasionally", label: "Occasionally" },
+              { value: "Once a week", label: "Once a week" },
+              { value: "2–3 days a week", label: "2–3 days a week" },
+              { value: "4–5 days a week", label: "4–5 days a week" },
+              { value: "Flexible", label: "Flexible" },
+            ]}
+          />
         </label>
         <label className="space-y-1.5 text-sm font-medium">
           <span>Volunteering Mode</span>
-          <select
+          <Select
             value={draft.volunteeringMode}
-            onChange={(event) =>
-              update(
-                "volunteeringMode",
-                event.target.value as SoloApplicationDraft["volunteeringMode"],
-              )
+            onChange={(val) =>
+              update("volunteeringMode", val as SoloApplicationDraft["volunteeringMode"])
             }
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option>On-site</option>
-            <option>Remote</option>
-            <option>Hybrid</option>
-          </select>
+            options={[
+              { value: "On-site", label: "On-site" },
+              { value: "Remote", label: "Remote" },
+              { value: "Hybrid", label: "Hybrid" },
+            ]}
+          />
         </label>
         <label className="space-y-1.5 text-sm font-medium">
           <span>Commitment</span>
-          <select
+          <Select
             value={draft.commitment}
-            onChange={(event) =>
-              update(
-                "commitment",
-                event.target.value as SoloApplicationDraft["commitment"],
-              )
+            onChange={(val) =>
+              update("commitment", val as SoloApplicationDraft["commitment"])
             }
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option>One-time</option>
-            <option>Short-term</option>
-            <option>Long-term</option>
-            <option>Ongoing</option>
-          </select>
+            options={[
+              { value: "One-time", label: "One-time" },
+              { value: "Short-term", label: "Short-term" },
+              { value: "Long-term", label: "Long-term" },
+              { value: "Ongoing", label: "Ongoing" },
+            ]}
+          />
         </label>
         <Field
           label="Volunteer duration"
@@ -973,19 +965,16 @@ function AvailabilityStep({
         />
         <label className="space-y-1.5 text-sm font-medium">
           <span>Duration unit</span>
-          <select
+          <Select
             value={draft.durationUnit}
-            onChange={(event) =>
-              update(
-                "durationUnit",
-                event.target.value as SoloApplicationDraft["durationUnit"],
-              )
+            onChange={(val) =>
+              update("durationUnit", val as SoloApplicationDraft["durationUnit"])
             }
-            className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm"
-          >
-            <option value="MONTHS">Months</option>
-            <option value="YEARS">Years</option>
-          </select>
+            options={[
+              { value: "MONTHS", label: "Months" },
+              { value: "YEARS", label: "Years" },
+            ]}
+          />
         </label>
       </div>
       <div>

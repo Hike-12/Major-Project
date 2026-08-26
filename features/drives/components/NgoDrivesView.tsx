@@ -6,6 +6,7 @@ import { IconPlus, IconCalendar, IconUsers } from "@tabler/icons-react";
 import { DriveCreateForm } from "./DriveCreateForm";
 import { DriveRosterView } from "./DriveRosterView";
 import type { DriveSummary } from "../types";
+import { Select } from "@/components/ui/Select";
 
 const statuses = [
   "DRAFT",
@@ -122,18 +123,15 @@ export function NgoDrivesView(): React.JSX.Element {
                 </p>
                 <p>{drive.location_name}</p>
               </div>
-              <select
-                aria-label={`Update status for ${drive.title}`}
+              <Select
                 value={drive.status}
-                onChange={(event) => void updateStatus(drive.id, event.target.value)}
-                className="mt-4 h-10 w-full rounded-md border border-border bg-background px-3 text-sm"
-              >
-                {statuses.map((status) => (
-                  <option key={status} value={status}>
-                    {status.replaceAll("_", " ")}
-                  </option>
-                ))}
-              </select>
+                onChange={(val) => void updateStatus(drive.id, val)}
+                className="mt-4"
+                options={statuses.map((status) => ({
+                  value: status,
+                  label: status.replaceAll("_", " "),
+                }))}
+              />
               <button
                 type="button"
                 onClick={() =>
