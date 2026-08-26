@@ -63,9 +63,9 @@ export function NgoSection(): React.JSX.Element {
 
           {/* Main Photograph breaking the grid (Right) */}
           <div className="w-full lg:w-[60%] relative z-[10000] lg:-mr-12 order-first lg:order-last">
-            <div className="relative aspect-[4/3] lg:aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-md border border-border/40">
+            <div className="relative aspect-[4/3] lg:aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-md border border-border/40 bg-background/50">
               <Image
-                src="/images/ngo-hub.jpg"
+                src="/images/ngo-section-sketch.jpg"
                 alt="NGO coordinators organizing food relief supplies"
                 fill
                 className="object-cover"

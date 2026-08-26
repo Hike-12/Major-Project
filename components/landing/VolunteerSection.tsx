@@ -12,9 +12,9 @@ export function VolunteerSection(): React.JSX.Element {
         <div className="flex flex-col lg:flex-row items-center lg:items-start lg:gap-0 mt-8 lg:mt-16">
           {/* Main Photograph breaking the grid */}
           <div className="w-full lg:w-[60%] relative z-[10000] lg:-ml-12">
-            <div className="relative aspect-[4/3] lg:aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-md border border-border/40">
+            <div className="relative aspect-[4/3] lg:aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-md border border-border/40 bg-background/50">
               <Image
-                src="/images/volunteers-action.jpg"
+                src="/images/volunteer-section-sketch.jpg"
                 alt="Young college volunteers handing out food packets at a community drive"
                 fill
                 className="object-cover"
