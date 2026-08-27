@@ -27,6 +27,10 @@ export function NgoGroupApplicationsView(): React.JSX.Element {
   const { applications, isLoading, error, refetch, review } = useNgoGroupApplications();
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+
   if (isLoading)
     return (
       <div className="space-y-3" aria-busy="true">
@@ -63,38 +67,122 @@ export function NgoGroupApplicationsView(): React.JSX.Element {
         </p>
       </div>
     );
+
   const decide = async (id: string, decision: Decision): Promise<void> => {
     await review.mutateAsync({ applicationId: id, decision, reviewNotes: notes });
     setNotes("");
     setExpandedId(null);
   };
+
+  const query = search.trim().toLowerCase();
+  const filtered = applications
+    .filter((app) => {
+      if (statusFilter !== "ALL" && app.status !== statusFilter) return false;
+      if (query) {
+        const matchGroup = app.group_name.toLowerCase().includes(query);
+        const matchCoord = app.coordinator_full_name.toLowerCase().includes(query);
+        const matchEmail = app.coordinator_email.toLowerCase().includes(query);
+        const matchCity = app.city.toLowerCase().includes(query);
+        const matchType = app.group_type.toLowerCase().includes(query);
+        if (!matchGroup && !matchCoord && !matchEmail && !matchCity && !matchType) {
+          return false;
+        }
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const dateA = new Date(a.created_at).getTime();
+      const dateB = new Date(b.created_at).getTime();
+      return sortOrder === "newest" ? dateB - dateA : dateA - dateB;
+    });
+
+  const isFiltered = search.trim() !== "" || statusFilter !== "ALL";
+
   return (
     <div className="space-y-4">
-      <div>
-        <h2 className="font-heading text-xl font-bold text-foreground">
-          Group applications
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Review the group, coordinator, and member details before approval.
-        </p>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="font-heading text-xl font-bold text-foreground">
+            Group applications
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Review the group, coordinator, and member details before approval.
+          </p>
+        </div>
+        <span className="rounded-md bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+          {applications.filter((item) => item.status === "PENDING").length} pending
+        </span>
       </div>
-      {applications.map((application) => (
-        <GroupApplicationCard
-          key={application.id}
-          application={application}
-          expanded={expandedId === application.id}
-          notes={expandedId === application.id ? notes : ""}
-          onToggle={() =>
-            setExpandedId(expandedId === application.id ? null : application.id)
-          }
-          onNotes={(value) => {
-            setExpandedId(application.id);
-            setNotes(value);
-          }}
-          onDecision={(decision) => void decide(application.id, decision)}
-          busy={review.isPending && review.variables?.applicationId === application.id}
+
+      {/* Filter Toolbar */}
+      <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-3">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search by group, coordinator, city..."
+          className="h-10 w-full rounded-md border border-border bg-background px-3 text-xs outline-none focus:border-primary"
         />
-      ))}
+        <select
+          value={statusFilter}
+          aria-label="Filter group applications by status"
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="h-10 w-full rounded-md border border-border bg-background px-3 text-xs font-medium outline-none focus:border-primary"
+        >
+          <option value="ALL">All statuses</option>
+          <option value="PENDING">Pending review</option>
+          <option value="APPROVED">Approved</option>
+          <option value="CHANGES_REQUESTED">Changes requested</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+        <div className="flex gap-2">
+          <select
+            value={sortOrder}
+            aria-label="Sort group applications by date"
+            onChange={(e) => setSortOrder(e.target.value as "newest" | "oldest")}
+            className="h-10 flex-1 rounded-md border border-border bg-background px-3 text-xs font-medium outline-none focus:border-primary"
+          >
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+          {isFiltered ? (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setStatusFilter("ALL");
+              }}
+              className="h-10 rounded-md border border-border px-3 text-xs font-semibold hover:bg-muted"
+            >
+              Reset
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="rounded-lg border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+          No group applications match your active filters.
+        </div>
+      ) : (
+        filtered.map((application) => (
+          <GroupApplicationCard
+            key={application.id}
+            application={application}
+            expanded={expandedId === application.id}
+            notes={expandedId === application.id ? notes : ""}
+            onToggle={() =>
+              setExpandedId(expandedId === application.id ? null : application.id)
+            }
+            onNotes={(value) => {
+              setExpandedId(application.id);
+              setNotes(value);
+            }}
+            onDecision={(decision) => void decide(application.id, decision)}
+            busy={review.isPending && review.variables?.applicationId === application.id}
+          />
+        ))
+      )}
     </div>
   );
 }

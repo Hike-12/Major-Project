@@ -256,6 +256,17 @@ export function SoloVolunteerWizard(): React.JSX.Element {
     setErrorMessage(null);
     if (step === 0 && !draft.ngoId)
       return setErrorMessage("Choose an NGO before continuing.");
+    if (step === 1) {
+      if (!draft.fullName.trim() || draft.fullName.trim().length < 2)
+        return setErrorMessage("Please enter your full name (at least 2 characters).");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!draft.email.trim() || !emailRegex.test(draft.email.trim()))
+        return setErrorMessage("Please enter a valid email address.");
+      if (!draft.phone.trim() || draft.phone.trim().length < 7)
+        return setErrorMessage("Please enter a valid phone number.");
+      if (!draft.city.trim() || !draft.stateRegion.trim() || !draft.country.trim())
+        return setErrorMessage("Please complete your city, state/region, and country.");
+    }
     if (step === 3 && (!draft.skills.length || !draft.interests.length))
       return setErrorMessage("Select at least one skill and one area of interest.");
     if (step === 4 && (!draft.preferredDays.length || !draft.preferredTimes.length))

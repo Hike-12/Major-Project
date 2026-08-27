@@ -8,7 +8,6 @@ import {
   IconHeartHandshake,
   IconCoin,
   IconUser,
-  IconBuildingCommunity,
   IconUsers,
   IconUserHeart,
   IconFileCheck,
@@ -146,13 +145,8 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
       },
       {
         label: "Profile & Account",
-        href: "/dashboard#profile",
+        href: "/dashboard/profile",
         icon: IconUser,
-      },
-      {
-        label: "Register an NGO",
-        href: "/ngo-onboarding",
-        icon: IconBuildingCommunity,
       },
     ],
   };

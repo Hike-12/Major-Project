@@ -17,6 +17,7 @@ import {
   IconEye,
   IconUserMinus,
   IconTrash,
+  IconCopy,
 } from "@tabler/icons-react";
 import { toast } from "@/lib/toast";
 import { InviteMemberModal } from "@/features/members/components/InviteMemberModal";
@@ -48,6 +49,7 @@ interface InvitationItem {
   createdAt: string;
   acceptedAt?: string | null;
   invitedBy: string;
+  inviteUrl?: string;
 }
 
 interface MembersApiResponse {
@@ -679,16 +681,35 @@ export function NgoMembersView(): React.JSX.Element {
 
                         {/* Action buttons for pending/expired */}
                         {isPending && !isExpired ? (
-                          <button
-                            type="button"
-                            disabled={cancelMutation.isPending}
-                            onClick={() => cancelMutation.mutate(inv.id)}
-                            className="rounded p-1 text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                            title="Cancel Invitation"
-                            aria-label={`Cancel invitation for ${inv.email}`}
-                          >
-                            <IconX size={16} />
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            {inv.inviteUrl && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (inv.inviteUrl) {
+                                    await navigator.clipboard.writeText(inv.inviteUrl);
+                                    toast.success("Invitation link copied!");
+                                  }
+                                }}
+                                className="inline-flex items-center gap-1 rounded border border-border bg-card px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted transition-colors"
+                                title="Copy Invitation Link"
+                                aria-label={`Copy invitation link for ${inv.email}`}
+                              >
+                                <IconCopy size={13} />
+                                <span>Copy Link</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              disabled={cancelMutation.isPending}
+                              onClick={() => cancelMutation.mutate(inv.id)}
+                              className="rounded p-1 text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                              title="Cancel Invitation"
+                              aria-label={`Cancel invitation for ${inv.email}`}
+                            >
+                              <IconX size={16} />
+                            </button>
+                          </div>
                         ) : null}
 
                         {(isExpired || isCancelled) && (

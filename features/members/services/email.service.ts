@@ -10,7 +10,7 @@ export interface SendInvitationEmailParams {
  */
 export async function sendNgoInvitationEmail(
   params: SendInvitationEmailParams,
-): Promise<{ success: boolean; inviteUrl: string }> {
+): Promise<{ success: boolean; inviteUrl: string; emailDelivered: boolean }> {
   const { toEmail, ngoName, invitationToken, inviterName } = params;
 
   const appUrl =
@@ -68,13 +68,55 @@ export async function sendNgoInvitationEmail(
 </html>
   `.trim();
 
-  // In development and testing, log delivery safely
-  console.log(
-    `[Email Service] Dispatched invitation to ${toEmail} for NGO "${ngoName}". Payload length: ${htmlContent.length}`,
-  );
+  let emailDelivered = false;
+
+  if (process.env.RESEND_API_KEY) {
+    try {
+      const fromEmail =
+        process.env.EMAIL_FROM || "ResourceBridge <onboarding@resend.dev>";
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          subject: `Join ${ngoName} on ResourceBridge`,
+          html: htmlContent,
+        }),
+      });
+
+      if (resendRes.ok) {
+        emailDelivered = true;
+        console.log(
+          `[Email Service] Successfully sent invitation email to ${toEmail} via Resend.`,
+        );
+      } else {
+        const errorJson = await resendRes.json().catch(() => ({}));
+        console.warn(
+          `[Email Service] Resend API responded with error:`,
+          errorJson,
+          `\nInvitation link: ${inviteUrl}`,
+        );
+      }
+    } catch (err) {
+      console.warn(
+        `[Email Service] Failed to connect to Resend API:`,
+        err,
+        `\nInvitation link: ${inviteUrl}`,
+      );
+    }
+  } else {
+    console.log(
+      `[Email Service] Notice: RESEND_API_KEY is not set in environment variables.\n[Email Service] Direct invite link generated for ${toEmail}:\n${inviteUrl}`,
+    );
+  }
 
   return {
     success: true,
+    emailDelivered,
     inviteUrl,
   };
 }

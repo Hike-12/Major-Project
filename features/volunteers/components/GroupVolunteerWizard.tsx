@@ -332,6 +332,21 @@ export function GroupVolunteerWizard({
     setErrorMessage(null);
     if (step === 0 && !draft.ngoId)
       return setErrorMessage("Please choose an NGO before continuing.");
+    if (step === 2) {
+      if (
+        !draft.coordinatorFullName.trim() ||
+        draft.coordinatorFullName.trim().length < 2
+      )
+        return setErrorMessage("Please enter coordinator full name.");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (
+        !draft.coordinatorEmail.trim() ||
+        !emailRegex.test(draft.coordinatorEmail.trim())
+      )
+        return setErrorMessage("Please enter a valid coordinator email address.");
+      if (!draft.coordinatorPhone.trim() || draft.coordinatorPhone.trim().length < 7)
+        return setErrorMessage("Please enter a valid coordinator phone number.");
+    }
     if (
       step === 4 &&
       (draft.members.length !== Number(draft.groupSize) ||

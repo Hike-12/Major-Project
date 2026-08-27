@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   IconMenu2,
   IconLogout,
@@ -66,7 +67,11 @@ export function Header({ onToggleMobileMenu }: HeaderProps): React.JSX.Element {
       </div>
 
       <div className="flex items-center gap-3 sm:gap-4">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+        <Link
+          href="/dashboard/profile"
+          title="Manage Profile & Account"
+          className="flex items-center gap-2 text-xs text-muted-foreground hover:opacity-80 transition-opacity p-1 rounded-md"
+        >
           <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary font-bold">
             {(profile?.full_name || user?.email || "U").charAt(0).toUpperCase()}
           </div>
@@ -78,7 +83,7 @@ export function Header({ onToggleMobileMenu }: HeaderProps): React.JSX.Element {
               {user?.email}
             </span>
           </div>
-        </div>
+        </Link>
 
         <button
           type="button"

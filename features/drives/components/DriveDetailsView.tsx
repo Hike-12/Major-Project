@@ -123,42 +123,28 @@ export function DriveDetailsView(): React.JSX.Element {
         />
         <Info
           icon={<IconUsers size={18} />}
-          label="Capacity"
-          value={`${drive.registered_count} / ${drive.max_volunteers} registered`}
+          label="Volunteers"
+          value={`${drive.registered_count} registered`}
         />
       </div>
       <p className="text-base leading-7 text-muted-foreground">{drive.description}</p>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div>
         <section className="space-y-3 rounded-lg border border-border p-5">
-          <h2 className="font-heading text-lg font-bold">Location</h2>
+          <h2 className="font-heading text-lg font-bold">Event Location</h2>
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <IconMapPin size={18} className="mt-0.5 shrink-0 text-primary" />
-            {drive.location_name}, {drive.address}
+            {drive.location_name && drive.address !== drive.location_name
+              ? `${drive.location_name}, ${drive.address}`
+              : drive.address || drive.location_name}
           </p>
           <a
             href={`https://www.openstreetmap.org/?mlat=${drive.latitude}&mlon=${drive.longitude}#map=16/${drive.latitude}/${drive.longitude}`}
             target="_blank"
             rel="noreferrer"
-            className="text-sm font-semibold text-primary hover:underline"
+            className="inline-block text-sm font-semibold text-primary hover:underline"
           >
-            Open map
+            Open in Maps &rarr;
           </a>
-        </section>
-        <section className="space-y-3 rounded-lg border border-border p-5">
-          <h2 className="font-heading text-lg font-bold">Volunteer details</h2>
-          <p className="text-sm text-muted-foreground">
-            <strong>Skills:</strong>{" "}
-            {drive.required_skills.length
-              ? drive.required_skills.join(", ")
-              : "No specific skills required"}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            <strong>Bring:</strong> {drive.volunteer_requirements || "Nothing specific"}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            <strong>Provided:</strong>{" "}
-            {drive.equipment_provided || "Details provided by the NGO"}
-          </p>
         </section>
       </div>
       {message ? (

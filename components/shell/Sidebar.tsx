@@ -7,7 +7,6 @@ import {
   IconHeartHandshake,
   IconShieldLock,
   IconX,
-  IconPlus,
   IconChevronLeft,
   IconChevronRight,
 } from "@tabler/icons-react";
@@ -27,7 +26,7 @@ export function Sidebar({
   isCollapsed = false,
   onToggleCollapse,
 }: SidebarProps): React.JSX.Element {
-  const { data, isPlatformAdmin, isNgoUser, isGeneralUser } = useAuth();
+  const { data, isPlatformAdmin, isNgoUser } = useAuth();
 
   const getIcon = () => {
     if (isPlatformAdmin) return <IconShieldLock size={20} className="text-amber-500" />;
@@ -145,45 +144,6 @@ export function Sidebar({
             onNavigate={onCloseMobile}
           />
         </div>
-
-        {/* General User Callout: Register an NGO */}
-        {isGeneralUser ? (
-          <div
-            className={`border-t border-border bg-muted/20 ${isCollapsed ? "p-2" : "p-3"}`}
-          >
-            {isCollapsed ? (
-              <Link
-                href="/ngo-onboarding"
-                onClick={onCloseMobile}
-                title="Onboard NGO"
-                aria-label="Onboard NGO"
-                className="flex h-9 w-9 mx-auto items-center justify-center rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-2xs"
-              >
-                <IconPlus size={16} />
-              </Link>
-            ) : (
-              <div className="rounded-md border border-border/80 bg-card p-3 shadow-2xs">
-                <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                  <IconBuildingCommunity size={16} className="text-primary" />
-                  <span>Lead an NGO?</span>
-                </div>
-                <p className="mt-1 text-[11px] text-muted-foreground leading-tight">
-                  Register your organization to manage relief and beneficiaries.
-                </p>
-                <Link
-                  href="/ngo-onboarding"
-                  onClick={onCloseMobile}
-                  className="mt-2.5 inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-md bg-primary px-2 text-[11px] font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-                >
-                  <IconPlus size={13} />
-                  <span>Onboard NGO</span>
-                </Link>
-              </div>
-            )}
-          </div>
-        ) : null}
-
-        {/* Footer info removed */}
       </aside>
     </>
   );

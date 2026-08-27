@@ -345,6 +345,11 @@ export async function removeVolunteerGroupConnection(
  */
 export async function listNgoInvitations(ngoId: string) {
   const admin = createAdminClient();
+  const appUrl =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
 
   const { data: invitations, error } = await admin
     .from("ngo_invitations")
@@ -353,6 +358,7 @@ export async function listNgoInvitations(ngoId: string) {
       id,
       email,
       role,
+      token,
       status,
       expires_at,
       created_at,
@@ -372,6 +378,8 @@ export async function listNgoInvitations(ngoId: string) {
 
   return (invitations || []).map((inv) => {
     const inviter = Array.isArray(inv.profiles) ? inv.profiles[0] : inv.profiles;
+    const isPending = inv.status === "PENDING" && new Date(inv.expires_at) > new Date();
+
     return {
       id: inv.id,
       email: inv.email,
@@ -381,6 +389,7 @@ export async function listNgoInvitations(ngoId: string) {
       createdAt: inv.created_at,
       acceptedAt: inv.accepted_at,
       invitedBy: inviter?.full_name || "NGO Admin",
+      inviteUrl: isPending && inv.token ? `${appUrl}/invite/${inv.token}` : undefined,
     };
   });
 }
@@ -484,8 +493,7 @@ export async function createNgoInvitation(
   const inviterName = inviterProfile?.full_name || "An NGO Administrator";
   const ngoName = ngo?.name || "the NGO";
 
-  // 5. Send invitation email
-  await sendNgoInvitationEmail({
+  const emailResult = await sendNgoInvitationEmail({
     toEmail: email,
     inviterName,
     ngoName,
@@ -511,6 +519,8 @@ export async function createNgoInvitation(
     status: invite.status,
     expiresAt: invite.expires_at,
     createdAt: invite.created_at,
+    inviteUrl: emailResult.inviteUrl,
+    emailDelivered: emailResult.emailDelivered,
   };
 }
 
@@ -612,7 +622,7 @@ export async function resendNgoInvitation(
     .eq("id", inviterUserId)
     .single();
 
-  await sendNgoInvitationEmail({
+  const emailResult = await sendNgoInvitationEmail({
     toEmail: invite.email,
     inviterName: inviterProfile?.full_name || "An NGO Administrator",
     ngoName: ngo?.name || "the NGO",
@@ -630,7 +640,12 @@ export async function resendNgoInvitation(
     },
   });
 
-  return { success: true, expiresAt: newExpiresAt };
+  return {
+    success: true,
+    expiresAt: newExpiresAt,
+    inviteUrl: emailResult.inviteUrl,
+    emailDelivered: emailResult.emailDelivered,
+  };
 }
 
 /**

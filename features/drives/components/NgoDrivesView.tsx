@@ -119,7 +119,7 @@ export function NgoDrivesView(): React.JSX.Element {
                 </p>
                 <p className="flex items-center gap-2">
                   <IconUsers size={15} />
-                  {drive.registered_count} / {drive.max_volunteers} registered
+                  {drive.registered_count} registered volunteers
                 </p>
                 <p>{drive.location_name}</p>
               </div>

@@ -38,14 +38,14 @@ export const createDriveSchema = z
     startTime: z.string().regex(/^\d{2}:\d{2}$/),
     endTime: z.string().regex(/^\d{2}:\d{2}$/),
     registrationDeadline: z.string().datetime({ offset: true }),
-    maxVolunteers: z.number().int().min(1).max(100000),
+    maxVolunteers: z.number().int().min(1).max(100000).default(100),
     minVolunteers: z.number().int().min(1).max(100000).default(1),
     requiredSkills: z.array(z.string().trim().min(1).max(80)).max(20).default([]),
-    ageRequirement: boundedText(120).nullable().optional(),
-    volunteerRequirements: boundedText(2000).nullable().optional(),
-    equipmentProvided: boundedText(2000).nullable().optional(),
-    specialInstructions: boundedText(4000).nullable().optional(),
-    status: z.enum(["DRAFT", "PUBLISHED"]).default("DRAFT"),
+    ageRequirement: boundedText(120).nullable().optional().default(null),
+    volunteerRequirements: boundedText(2000).nullable().optional().default(null),
+    equipmentProvided: boundedText(2000).nullable().optional().default(null),
+    specialInstructions: boundedText(4000).nullable().optional().default(null),
+    status: z.enum(["DRAFT", "PUBLISHED"]).default("PUBLISHED"),
   })
   .superRefine((value, context) => {
     if (value.endTime <= value.startTime) {

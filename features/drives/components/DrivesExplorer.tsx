@@ -193,7 +193,7 @@ export function DrivesExplorer(): React.JSX.Element {
                   <p className="mt-1 text-sm text-muted-foreground">{drive.ngo_name}</p>
                 </div>
                 <span className="rounded-sm bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">
-                  {drive.max_volunteers - drive.registered_count} spots
+                  {drive.registered_count} joined
                 </span>
               </div>
               <div className="mt-5 grid gap-2 text-sm text-muted-foreground">
@@ -213,7 +213,7 @@ export function DrivesExplorer(): React.JSX.Element {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <IconUsers size={16} />
-                  {drive.registered_count} / {drive.max_volunteers} registered
+                  {drive.registered_count} volunteers registered
                 </span>
               </div>
               <Link
