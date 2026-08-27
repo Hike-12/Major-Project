@@ -21,15 +21,15 @@ export function MyDrivesView(): React.JSX.Element {
   if (query.isLoading)
     return (
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="h-40 animate-pulse rounded-lg bg-muted" />
-        <div className="h-40 animate-pulse rounded-lg bg-muted" />
+        <div className="h-40 animate-pulse rounded-xl bg-muted" />
+        <div className="h-40 animate-pulse rounded-xl bg-muted" />
       </div>
     );
   if (query.isError)
     return (
       <div
         role="alert"
-        className="rounded-lg bg-destructive/10 p-4 text-sm text-destructive"
+        className="rounded-xl bg-destructive/10 p-4 text-sm text-destructive"
       >
         Your drives could not be loaded.{" "}
         <button
@@ -54,7 +54,9 @@ export function MyDrivesView(): React.JSX.Element {
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
             Your participation
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">My drives</h1>
+          <h1 className="mt-2 font-heading text-3xl font-bold text-foreground">
+            My drives
+          </h1>
         </div>
         <Link
           href="/drives"
@@ -78,9 +80,9 @@ function DriveGroup({
 }): React.JSX.Element {
   return (
     <section className="space-y-3">
-      <h2 className="font-heading text-xl font-bold">{title}</h2>
+      <h2 className="font-heading text-xl font-bold text-foreground">{title}</h2>
       {items.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-border p-8 text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed border-border p-8 text-sm text-muted-foreground">
           No {title.toLowerCase()} drives yet.
         </p>
       ) : (
@@ -90,9 +92,11 @@ function DriveGroup({
               <Link
                 key={item.id}
                 href={`/drives/${item.drive.id}`}
-                className="rounded-lg border border-border bg-card p-4 hover:border-primary/50"
+                className="rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors shadow-xs"
               >
-                <h3 className="font-heading text-lg font-bold">{item.drive.title}</h3>
+                <h3 className="font-heading text-lg font-bold text-foreground">
+                  {item.drive.title}
+                </h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {item.drive.ngo_name}
                 </p>

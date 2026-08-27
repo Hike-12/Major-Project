@@ -78,7 +78,7 @@ export function AdminAuditDashboard(): React.JSX.Element {
       {/* Metric Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
         {/* Total Events */}
-        <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
+        <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Total Events
@@ -94,7 +94,7 @@ export function AdminAuditDashboard(): React.JSX.Element {
         </div>
 
         {/* Auth Events */}
-        <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
+        <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Auth &amp; Access
@@ -110,7 +110,7 @@ export function AdminAuditDashboard(): React.JSX.Element {
         </div>
 
         {/* NGO Governance */}
-        <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
+        <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               NGO Lifecycle
@@ -129,7 +129,7 @@ export function AdminAuditDashboard(): React.JSX.Element {
         </div>
 
         {/* Drives */}
-        <div className="rounded-md border border-border bg-card p-4 shadow-2xs">
+        <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">
               Drive Actions
@@ -145,7 +145,7 @@ export function AdminAuditDashboard(): React.JSX.Element {
         </div>
 
         {/* Donations */}
-        <div className="rounded-md border border-border bg-card p-4 shadow-2xs col-span-2 sm:col-span-1">
+        <div className="rounded-xl border border-border bg-card p-4 shadow-xs col-span-2 sm:col-span-1">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-muted-foreground">Donations</span>
             <IconBoxSeam size={18} className="text-teal-600 dark:text-teal-400" />
@@ -160,7 +160,7 @@ export function AdminAuditDashboard(): React.JSX.Element {
       </div>
 
       {/* Main Table Container */}
-      <div className="rounded-md border border-border bg-card shadow-sm">
+      <div className="rounded-xl border border-border bg-card shadow-xs overflow-hidden">
         {/* Controls Toolbar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 border-b border-border">
           {/* Filters Row */}

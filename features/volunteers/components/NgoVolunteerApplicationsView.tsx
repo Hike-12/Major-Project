@@ -13,6 +13,7 @@ import {
   IconUser,
   IconX,
 } from "@tabler/icons-react";
+import { Select } from "@/components/ui/Select";
 import {
   useNgoVolunteerApplications,
   type NgoApplicationStatus,
@@ -34,7 +35,7 @@ function ApplicationSkeleton(): React.JSX.Element {
       aria-label="Loading volunteer applications"
     >
       {[1, 2, 3].map((item) => (
-        <div key={item} className="h-24 animate-pulse rounded-lg bg-muted" />
+        <div key={item} className="h-24 animate-pulse rounded-xl bg-muted" />
       ))}
     </div>
   );
@@ -129,7 +130,7 @@ export function NgoVolunteerApplicationsView(): React.JSX.Element {
   if (isLoading) return <ApplicationSkeleton />;
   if (error)
     return (
-      <div className="flex items-center justify-between rounded-lg border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+      <div className="flex items-center justify-between rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
         <span className="flex items-center gap-2">
           <IconAlertCircle size={18} />
           {error instanceof Error ? error.message : "Unable to load applications."}
@@ -145,7 +146,7 @@ export function NgoVolunteerApplicationsView(): React.JSX.Element {
     );
   if (applications.length === 0)
     return (
-      <div className="rounded-lg border border-dashed border-border p-10 text-center">
+      <div className="rounded-xl border border-dashed border-border p-10 text-center">
         <IconClipboardCheck className="mx-auto text-muted-foreground" size={40} />
         <h2 className="mt-3 font-heading text-lg font-bold text-foreground">
           No volunteer applications yet
@@ -216,47 +217,45 @@ export function NgoVolunteerApplicationsView(): React.JSX.Element {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, skill, city..."
-          className="h-10 w-full rounded-md border border-border bg-background px-3 text-xs outline-none focus:border-primary"
+          className="h-10 w-full rounded-lg border border-border bg-background px-3 text-xs outline-none focus:border-primary"
         />
-        <select
+        <Select
           value={statusFilter}
-          aria-label="Filter applications by status"
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-10 w-full rounded-md border border-border bg-background px-3 text-xs font-medium outline-none focus:border-primary"
-        >
-          <option value="ALL">All statuses</option>
-          <option value="PENDING">Pending review</option>
-          <option value="APPROVED">Approved</option>
-          <option value="CHANGES_REQUESTED">Changes requested</option>
-          <option value="REJECTED">Rejected</option>
-        </select>
-        <select
+          onChange={(val) => setStatusFilter(val)}
+          options={[
+            { value: "ALL", label: "All statuses" },
+            { value: "PENDING", label: "Pending review" },
+            { value: "APPROVED", label: "Approved" },
+            { value: "CHANGES_REQUESTED", label: "Changes requested" },
+            { value: "REJECTED", label: "Rejected" },
+          ]}
+        />
+        <Select
           value={modeFilter}
-          aria-label="Filter applications by volunteering mode"
-          onChange={(e) => setModeFilter(e.target.value)}
-          className="h-10 w-full rounded-md border border-border bg-background px-3 text-xs font-medium outline-none focus:border-primary"
-        >
-          <option value="ALL">All modes</option>
-          <option value="On-site">On-site</option>
-          <option value="Remote">Remote</option>
-          <option value="Hybrid">Hybrid</option>
-        </select>
+          onChange={(val) => setModeFilter(val)}
+          options={[
+            { value: "ALL", label: "All modes" },
+            { value: "On-site", label: "On-site" },
+            { value: "Remote", label: "Remote" },
+            { value: "Hybrid", label: "Hybrid" },
+          ]}
+        />
         <div className="flex gap-2">
-          <select
+          <Select
             value={sortOrder}
-            aria-label="Sort applications by date"
-            onChange={(e) => setSortOrder(e.target.value as "newest" | "oldest")}
-            className="h-10 flex-1 rounded-md border border-border bg-background px-3 text-xs font-medium outline-none focus:border-primary"
-          >
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-          </select>
+            onChange={(val) => setSortOrder(val as "newest" | "oldest")}
+            className="flex-1"
+            options={[
+              { value: "newest", label: "Newest first" },
+              { value: "oldest", label: "Oldest first" },
+            ]}
+          />
           {isFiltered ? (
             <button
               type="button"
@@ -316,9 +315,10 @@ export function NgoVolunteerApplicationsView(): React.JSX.Element {
                 <button
                   type="button"
                   onClick={() => setExpandedId(expanded ? null : application.id)}
-                  className="text-sm font-semibold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
                 >
-                  {expanded ? "Hide details" : "View full application"}
+                  {expanded ? <IconX size={15} /> : null}
+                  {expanded ? "Close details" : "View full application"}
                 </button>
                 {application.status === "PENDING" ||
                 application.status === "CHANGES_REQUESTED" ? (

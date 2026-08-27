@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useCallback } from "react";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 
@@ -50,8 +51,8 @@ export function Navbar(): React.JSX.Element {
         aria-label="Main navigation"
       >
         {/* Distinctive Logo Treatment */}
-        <a
-          href="#"
+        <Link
+          href="/"
           className="group flex items-center gap-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded bg-foreground text-background transition-transform group-hover:scale-105">
@@ -74,7 +75,7 @@ export function Navbar(): React.JSX.Element {
           <span className="font-heading text-[18px] font-extrabold tracking-tight text-foreground">
             ResourceBridge
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav links */}
         <ul className="hidden md:flex items-center gap-8">
@@ -92,18 +93,18 @@ export function Navbar(): React.JSX.Element {
 
         {/* Desktop CTA buttons */}
         <div className="hidden md:flex items-center gap-4">
-          <a
+          <Link
             href="/login"
             className="text-[16px] font-medium text-foreground hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Log in
-          </a>
-          <a
+          </Link>
+          <Link
             href="/ngo-onboarding"
             className="inline-flex h-10 items-center justify-center rounded-md bg-foreground px-5 text-[16px] font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             Get started
-          </a>
+          </Link>
         </div>
 
         {/* Mobile hamburger */}
@@ -146,20 +147,20 @@ export function Navbar(): React.JSX.Element {
             ))}
           </div>
           <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-            <a
+            <Link
               href="/login"
               className="inline-flex items-center justify-center rounded-md border border-border bg-transparent px-4 py-3 text-base font-medium text-foreground hover:bg-muted transition-colors"
               onClick={closeMobile}
             >
               Log in
-            </a>
-            <a
+            </Link>
+            <Link
               href="/ngo-onboarding"
               className="inline-flex items-center justify-center rounded-md bg-foreground px-4 py-3 text-base font-medium text-background hover:opacity-90 transition-opacity"
               onClick={closeMobile}
             >
               Get started
-            </a>
+            </Link>
           </div>
         </div>
       </div>

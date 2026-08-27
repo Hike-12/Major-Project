@@ -113,7 +113,7 @@ export function DrivesExplorer(): React.JSX.Element {
           My drives
         </Link>
       </header>
-      <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-4">
+      <div className="grid gap-3 rounded-xl border border-border bg-card p-4 sm:grid-cols-4">
         <Select
           value={category}
           onChange={(val) => setCategory(val)}
@@ -148,7 +148,7 @@ export function DrivesExplorer(): React.JSX.Element {
         <button
           type="button"
           onClick={useLocation}
-          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-semibold hover:bg-muted"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-semibold hover:bg-muted transition-colors"
         >
           <IconCurrentLocation size={16} />
           {location ? "Location enabled" : "Use my location"}
@@ -156,13 +156,13 @@ export function DrivesExplorer(): React.JSX.Element {
       </div>
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="h-48 animate-pulse rounded-lg bg-muted" />
-          <div className="h-48 animate-pulse rounded-lg bg-muted" />
+          <div className="h-48 animate-pulse rounded-xl bg-muted" />
+          <div className="h-48 animate-pulse rounded-xl bg-muted" />
         </div>
       ) : error ? (
         <div
           role="alert"
-          className="rounded-lg border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive"
+          className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive"
         >
           {error}{" "}
           <button
@@ -174,7 +174,7 @@ export function DrivesExplorer(): React.JSX.Element {
           </button>
         </div>
       ) : visible.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-border p-12 text-center text-sm text-muted-foreground">
+        <div className="rounded-xl border border-dashed border-border p-12 text-center text-sm text-muted-foreground">
           No published drives match these filters.
         </div>
       ) : (
@@ -182,17 +182,19 @@ export function DrivesExplorer(): React.JSX.Element {
           {visible.map((drive) => (
             <article
               key={drive.id}
-              className="flex flex-col rounded-lg border border-border bg-card p-5 shadow-xs"
+              className="flex flex-col rounded-xl border border-border bg-card p-5 shadow-xs"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wide text-primary">
                     {categoryLabels[drive.category]}
                   </span>
-                  <h2 className="mt-2 font-heading text-xl font-bold">{drive.title}</h2>
+                  <h2 className="mt-2 font-heading text-xl font-bold text-foreground">
+                    {drive.title}
+                  </h2>
                   <p className="mt-1 text-sm text-muted-foreground">{drive.ngo_name}</p>
                 </div>
-                <span className="rounded-sm bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">
+                <span className="rounded-md bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
                   {drive.registered_count} joined
                 </span>
               </div>
@@ -218,7 +220,7 @@ export function DrivesExplorer(): React.JSX.Element {
               </div>
               <Link
                 href={`/drives/${drive.id}`}
-                className="mt-5 inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground"
+                className="mt-5 inline-flex min-h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
               >
                 View details
               </Link>

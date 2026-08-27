@@ -79,9 +79,9 @@ export function AdminDashboard(): React.JSX.Element {
         <button
           type="button"
           onClick={() => setSelectedStatus("PENDING")}
-          className={`rounded-md border p-4 text-left transition-all ${
+          className={`rounded-xl border p-4 text-left transition-all shadow-xs ${
             selectedStatus === "PENDING"
-              ? "border-amber-500 bg-amber-500/10 shadow-sm"
+              ? "border-amber-500 bg-amber-500/10"
               : "border-border bg-card hover:bg-muted/30"
           }`}
         >
@@ -103,9 +103,9 @@ export function AdminDashboard(): React.JSX.Element {
         <button
           type="button"
           onClick={() => setSelectedStatus("VERIFIED")}
-          className={`rounded-md border p-4 text-left transition-all ${
+          className={`rounded-xl border p-4 text-left transition-all shadow-xs ${
             selectedStatus === "VERIFIED"
-              ? "border-emerald-500 bg-emerald-500/10 shadow-sm"
+              ? "border-emerald-500 bg-emerald-500/10"
               : "border-border bg-card hover:bg-muted/30"
           }`}
         >
@@ -130,9 +130,9 @@ export function AdminDashboard(): React.JSX.Element {
         <button
           type="button"
           onClick={() => setSelectedStatus("REJECTED")}
-          className={`rounded-md border p-4 text-left transition-all ${
+          className={`rounded-xl border p-4 text-left transition-all shadow-xs ${
             selectedStatus === "REJECTED"
-              ? "border-destructive bg-destructive/10 shadow-sm"
+              ? "border-destructive bg-destructive/10"
               : "border-border bg-card hover:bg-muted/30"
           }`}
         >
@@ -152,9 +152,9 @@ export function AdminDashboard(): React.JSX.Element {
         <button
           type="button"
           onClick={() => setSelectedStatus("SUSPENDED")}
-          className={`rounded-md border p-4 text-left transition-all ${
+          className={`rounded-xl border p-4 text-left transition-all shadow-xs ${
             selectedStatus === "SUSPENDED"
-              ? "border-rose-500 bg-rose-500/10 shadow-sm"
+              ? "border-rose-500 bg-rose-500/10"
               : "border-border bg-card hover:bg-muted/30"
           }`}
         >
@@ -172,7 +172,7 @@ export function AdminDashboard(): React.JSX.Element {
       </div>
 
       {/* Main Table Container */}
-      <div className="rounded-md border border-border bg-card shadow-sm">
+      <div className="rounded-xl border border-border bg-card shadow-xs overflow-hidden">
         {/* Controls Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border-b border-border">
           {/* Status Tabs */}

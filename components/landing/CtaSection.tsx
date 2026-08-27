@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { IconArrowRight } from "@tabler/icons-react";
 
 export function CtaSection(): React.JSX.Element {
@@ -18,19 +19,19 @@ export function CtaSection(): React.JSX.Element {
           </p>
 
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a
-              href="/ngo-onboarding"
+            <Link
+              href="/signup"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-8 text-[16px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Get Started
               <IconArrowRight size={20} aria-hidden="true" />
-            </a>
-            <a
+            </Link>
+            <Link
               href="/ngo-onboarding"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-card border border-border/50 px-8 text-[16px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Register your NGO
-            </a>
+            </Link>
           </div>
         </div>
       </div>

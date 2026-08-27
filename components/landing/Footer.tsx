@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { IconArrowUpRight } from "@tabler/icons-react";
 
 interface FooterLink {
@@ -14,7 +15,7 @@ const platformLinks: FooterLink[] = [
 ];
 
 const actionLinks: FooterLink[] = [
-  { label: "Get Started", href: "/get-started" },
+  { label: "Get Started", href: "/signup" },
   { label: "Register an NGO", href: "/ngo-onboarding" },
   { label: "Join as Volunteer", href: "/volunteer-onboarding" },
   { label: "Sign In", href: "/login" },
@@ -27,12 +28,12 @@ export function Footer(): React.JSX.Element {
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand column */}
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
-            <a
-              href="#"
+            <Link
+              href="/"
               className="font-heading text-xl font-bold tracking-tight text-foreground hover:text-primary transition-colors"
             >
               ResourceBridge
-            </a>
+            </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               A centralized platform connecting grassroots NGOs, volunteers, local donors,
               and beneficiaries for transparent community relief.
@@ -64,12 +65,12 @@ export function Footer(): React.JSX.Element {
             <ul className="flex flex-col gap-2.5">
               {actionLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

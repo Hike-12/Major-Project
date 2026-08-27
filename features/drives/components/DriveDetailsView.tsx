@@ -80,12 +80,12 @@ export function DriveDetailsView(): React.JSX.Element {
     }
     setBusy(false);
   };
-  if (loading) return <div className="h-80 animate-pulse rounded-lg bg-muted" />;
+  if (loading) return <div className="h-80 animate-pulse rounded-xl bg-muted" />;
   if (!drive)
     return (
       <div
         role="alert"
-        className="rounded-lg bg-destructive/10 p-5 text-sm text-destructive"
+        className="rounded-xl bg-destructive/10 p-5 text-sm text-destructive"
       >
         {message || "Drive not found."}
       </div>
@@ -104,7 +104,9 @@ export function DriveDetailsView(): React.JSX.Element {
         <span className="text-xs font-semibold uppercase tracking-widest text-primary">
           {drive.category.replaceAll("_", " ")}
         </span>
-        <h1 className="mt-2 font-heading text-4xl font-bold">{drive.title}</h1>
+        <h1 className="mt-2 font-heading text-4xl font-bold text-foreground">
+          {drive.title}
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">Hosted by {drive.ngo_name}</p>
       </header>
       <div className="grid gap-4 sm:grid-cols-3">
@@ -129,8 +131,10 @@ export function DriveDetailsView(): React.JSX.Element {
       </div>
       <p className="text-base leading-7 text-muted-foreground">{drive.description}</p>
       <div>
-        <section className="space-y-3 rounded-lg border border-border p-5">
-          <h2 className="font-heading text-lg font-bold">Event Location</h2>
+        <section className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-xs">
+          <h2 className="font-heading text-lg font-bold text-foreground">
+            Event Location
+          </h2>
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <IconMapPin size={18} className="mt-0.5 shrink-0 text-primary" />
             {drive.location_name && drive.address !== drive.location_name
@@ -148,7 +152,7 @@ export function DriveDetailsView(): React.JSX.Element {
         </section>
       </div>
       {message ? (
-        <p role="status" className="rounded-md bg-primary/10 p-3 text-sm">
+        <p role="status" className="rounded-md bg-primary/10 p-3 text-sm text-foreground">
           {message}
         </p>
       ) : null}
@@ -156,7 +160,7 @@ export function DriveDetailsView(): React.JSX.Element {
         type="button"
         disabled={busy || (!registered && drive.registered_count >= drive.max_volunteers)}
         onClick={() => void register()}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
       >
         {busy
           ? "Updating registration..."
@@ -180,7 +184,7 @@ function Info({
   value: string;
 }): React.JSX.Element {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="rounded-xl border border-border bg-card p-4 shadow-xs">
       <div className="flex items-center gap-2 text-primary">
         {icon}
         <span className="text-xs font-semibold uppercase tracking-wide">{label}</span>

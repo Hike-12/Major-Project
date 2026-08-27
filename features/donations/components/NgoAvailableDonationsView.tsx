@@ -44,13 +44,13 @@ export function NgoAvailableDonationsView(): React.JSX.Element {
   if (donations.isLoading)
     return (
       <div className="animate-pulse space-y-3">
-        <div className="h-28 rounded-lg bg-muted" />
-        <div className="h-28 rounded-lg bg-muted" />
+        <div className="h-28 rounded-xl bg-muted" />
+        <div className="h-28 rounded-xl bg-muted" />
       </div>
     );
   if (donations.isError)
     return (
-      <div className="rounded-lg border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+      <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
         Nearby donations could not be loaded.{" "}
         <button onClick={() => donations.refetch()} className="font-semibold underline">
           Retry
@@ -59,7 +59,7 @@ export function NgoAvailableDonationsView(): React.JSX.Element {
     );
   if (!donations.data?.length)
     return (
-      <div className="rounded-lg border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+      <div className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
         <IconMapPin className="mx-auto mb-2" size={30} />
         No active donations are available within 10 km.
       </div>
@@ -68,7 +68,9 @@ export function NgoAvailableDonationsView(): React.JSX.Element {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-heading text-xl font-bold">Available Donations</h2>
+          <h2 className="font-heading text-xl font-bold text-foreground">
+            Available Donations
+          </h2>
           <p className="text-sm text-muted-foreground">
             {donations.data.length} nearby donation
             {donations.data.length === 1 ? "" : "s"}
@@ -76,7 +78,7 @@ export function NgoAvailableDonationsView(): React.JSX.Element {
         </div>
         <button
           onClick={() => donations.refetch()}
-          className="min-h-10 rounded-md border border-border px-3 text-xs font-semibold hover:bg-muted"
+          className="min-h-10 rounded-md border border-border px-3 text-xs font-semibold hover:bg-muted transition-colors"
         >
           Refresh
         </button>
@@ -84,7 +86,7 @@ export function NgoAvailableDonationsView(): React.JSX.Element {
       {donations.data.map((donation) => (
         <article
           key={donation.id}
-          className={`rounded-lg border p-4 ${donation.donation_type === "FOOD" && donation.expiry_at ? "border-amber-400/60 bg-amber-50/40" : "border-border bg-card"}`}
+          className={`rounded-xl border p-5 shadow-xs ${donation.donation_type === "FOOD" && donation.expiry_at ? "border-amber-400/60 bg-amber-50/40" : "border-border bg-card"}`}
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>

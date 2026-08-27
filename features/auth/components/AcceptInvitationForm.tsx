@@ -164,7 +164,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
   // 1. Loading State
   if (isLoadingInvite) {
     return (
-      <div className="rounded-md border border-border bg-card p-10 shadow-sm text-center">
+      <div className="rounded-xl border border-border bg-card p-10 shadow-sm text-center">
         <IconLoader size={32} className="animate-spin text-primary mx-auto mb-3" />
         <h2 className="font-heading text-lg font-semibold text-foreground">
           Validating Invitation...
@@ -179,7 +179,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
   // 2. Token Error / Invalid State
   if (inviteError || !invitation) {
     return (
-      <div className="rounded-md border border-destructive/20 bg-card p-8 shadow-sm text-center">
+      <div className="rounded-xl border border-destructive/20 bg-card p-8 shadow-sm text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive mx-auto mb-4">
           <IconAlertCircle size={24} />
         </div>
@@ -210,7 +210,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
   // 3. Expired / Cancelled / Already Accepted States
   if (invitation.isExpired || invitation.status === "EXPIRED") {
     return (
-      <div className="rounded-md border border-border bg-card p-8 shadow-sm text-center">
+      <div className="rounded-xl border border-border bg-card p-8 shadow-sm text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto mb-4">
           <IconAlertCircle size={24} />
         </div>
@@ -236,7 +236,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
 
   if (invitation.isCancelled) {
     return (
-      <div className="rounded-md border border-border bg-card p-8 shadow-sm text-center">
+      <div className="rounded-xl border border-border bg-card p-8 shadow-sm text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground mx-auto mb-4">
           <IconAlertCircle size={24} />
         </div>
@@ -260,7 +260,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
 
   if (invitation.isAccepted) {
     return (
-      <div className="rounded-md border border-border bg-card p-8 shadow-sm text-center">
+      <div className="rounded-xl border border-border bg-card p-8 shadow-sm text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mx-auto mb-4">
           <IconCheck size={24} />
         </div>
@@ -289,7 +289,7 @@ export function AcceptInvitationForm({ token }: { token: string }): React.JSX.El
     authUser?.email && authUser.email.toLowerCase() === invitation.email.toLowerCase();
 
   return (
-    <div className="rounded-md border border-border bg-card p-6 sm:p-8 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-6 sm:p-8 shadow-sm">
       {/* Organization Banner */}
       <div className="flex items-start gap-4 border-b border-border/80 pb-6 mb-6">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">

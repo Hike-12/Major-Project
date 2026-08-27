@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { z } from "zod";
 import {
   IconMail,
@@ -194,12 +195,12 @@ export function LoginForm(): React.JSX.Element {
           >
             Password
           </label>
-          <a
+          <Link
             href="/forgot-password"
             className="text-xs font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
           >
             Forgot password?
-          </a>
+          </Link>
         </div>
         <div className="relative flex items-center">
           <div className="pointer-events-none absolute left-3.5 text-muted-foreground">

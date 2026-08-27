@@ -30,13 +30,13 @@ export function MyDonationsView(): React.JSX.Element {
   if (donations.isLoading)
     return (
       <div className="animate-pulse space-y-3">
-        <div className="h-20 rounded-lg bg-muted" />
-        <div className="h-20 rounded-lg bg-muted" />
+        <div className="h-20 rounded-xl bg-muted" />
+        <div className="h-20 rounded-xl bg-muted" />
       </div>
     );
   if (donations.isError)
     return (
-      <div className="rounded-lg border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+      <div className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
         Unable to load your donations.{" "}
         <button onClick={() => donations.refetch()} className="font-semibold underline">
           Retry
@@ -45,7 +45,7 @@ export function MyDonationsView(): React.JSX.Element {
     );
   if (!donations.data?.length)
     return (
-      <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+      <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
         <IconCoin className="mx-auto mb-2" size={28} />
         Your donations will appear here.
       </div>
@@ -53,15 +53,24 @@ export function MyDonationsView(): React.JSX.Element {
   return (
     <div className="space-y-3">
       {donations.data.map((donation) => (
-        <article key={donation.id} className="rounded-lg border border-border p-4">
+        <article
+          key={donation.id}
+          className="rounded-xl border border-border bg-card p-5 shadow-xs"
+        >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 className="font-heading font-bold">{donation.title}</h3>
+              <h3 className="font-heading font-bold text-foreground">{donation.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 {donation.quantity} {donation.unit} · {donation.donation_type}
               </p>
             </div>
-            <span className="rounded-sm bg-muted px-2 py-1 text-xs font-semibold">
+            <span
+              className={`rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wider ${
+                donation.status === "ACTIVE"
+                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                  : "bg-muted text-muted-foreground border border-border"
+              }`}
+            >
               {donation.status}
             </span>
           </div>
@@ -77,7 +86,7 @@ export function MyDonationsView(): React.JSX.Element {
             <button
               disabled={cancel.isPending}
               onClick={() => cancel.mutate(donation.id)}
-              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-md border border-destructive/30 px-3 text-xs font-semibold text-destructive disabled:opacity-60"
+              className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-md border border-destructive/30 px-3 text-xs font-semibold text-destructive hover:bg-destructive/10 disabled:opacity-60 transition-colors"
             >
               <IconX size={15} />
               Cancel donation
