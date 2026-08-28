@@ -1,6 +1,7 @@
 import type { User, SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 import { createClient as createServerClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { ForbiddenError, UnauthorizedError } from "@/lib/errors";
 
 type ServerClient = SupabaseClient<Database>;
@@ -79,21 +80,60 @@ export async function getNgoContext(
   supabase: ServerClient,
   userId: string,
 ): Promise<NgoMembership | null> {
+  // 1. Check formal ngo_members entry
   const { data: membership } = await supabase
     .from("ngo_members")
     .select("*")
     .eq("user_id", userId)
     .maybeSingle();
-  if (!membership) return null;
 
-  const { data: ngo } = await supabase
+  if (membership) {
+    const { data: ngo } = await supabase
+      .from("ngos")
+      .select("*")
+      .eq("id", membership.ngo_id)
+      .maybeSingle();
+    if (!ngo) return null;
+    return { membership, ngo };
+  }
+
+  // 2. Fallback: check approved volunteer relationship (admin client bypasses RLS)
+  const admin = createAdminClient();
+
+  const { data: volunteerProfile } = await admin
+    .from("volunteer_profiles")
+    .select("id")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (!volunteerProfile) return null;
+
+  const { data: activeRelationships } = await admin
+    .from("volunteer_ngo_relationships")
+    .select("ngo_id, joined_at")
+    .eq("volunteer_profile_id", volunteerProfile.id)
+    .eq("status", "ACTIVE")
+    .order("joined_at", { ascending: false })
+    .limit(1);
+
+  const activeRelationship = activeRelationships?.[0];
+  if (!activeRelationship) return null;
+
+  const { data: ngo } = await admin
     .from("ngos")
     .select("*")
-    .eq("id", membership.ngo_id)
+    .eq("id", activeRelationship.ngo_id)
     .maybeSingle();
   if (!ngo) return null;
 
-  return { membership, ngo };
+  // Map approved volunteer as NGO_MEMBER for auth context
+  const volunteerMembership: NgoMemberRow = {
+    ngo_id: activeRelationship.ngo_id,
+    user_id: userId,
+    role: "NGO_MEMBER",
+    created_at: activeRelationship.joined_at,
+  };
+
+  return { membership: volunteerMembership, ngo };
 }
 
 /** Require a valid session. Returns the resolved auth context. */
