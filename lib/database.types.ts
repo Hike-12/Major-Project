@@ -414,6 +414,7 @@ export type Database = {
           received_by: string;
           created_at: string;
           updated_at: string;
+          allocated_quantity: number;
         }
         Insert: {
           id?: string;
@@ -430,6 +431,7 @@ export type Database = {
           received_by: string;
           created_at?: string;
           updated_at?: string;
+          allocated_quantity?: number;
         }
         Update: {
           id?: string;
@@ -446,6 +448,7 @@ export type Database = {
           received_by?: string;
           created_at?: string;
           updated_at?: string;
+          allocated_quantity?: number;
         }
         Relationships: [{"foreignKeyName":"ngo_resources_claim_id_fkey","columns":["claim_id"],"isOneToOne":false,"referencedRelation":"donation_claims","referencedColumns":["id"]},{"foreignKeyName":"ngo_resources_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},{"foreignKeyName":"ngo_resources_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"ngo_resources_received_by_fkey","columns":["received_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
       }
@@ -526,6 +529,105 @@ export type Database = {
           updated_at?: string;
         }
         Relationships: []
+      }
+      resource_allocations: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          resource_id: string;
+          beneficiary_id: string;
+          allocated_by: string;
+          quantity: number;
+          unit: string;
+          status: string;
+          notes: string | null;
+          allocated_at: string;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          resource_id: string;
+          beneficiary_id: string;
+          allocated_by: string;
+          quantity: number;
+          unit: string;
+          status?: string;
+          notes?: string | null;
+          allocated_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          resource_id?: string;
+          beneficiary_id?: string;
+          allocated_by?: string;
+          quantity?: number;
+          unit?: string;
+          status?: string;
+          notes?: string | null;
+          allocated_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"resource_allocations_allocated_by_fkey","columns":["allocated_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"resource_allocations_beneficiary_id_fkey","columns":["beneficiary_id"],"isOneToOne":false,"referencedRelation":"beneficiaries","referencedColumns":["id"]},{"foreignKeyName":"resource_allocations_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"resource_allocations_resource_id_fkey","columns":["resource_id"],"isOneToOne":false,"referencedRelation":"ngo_resources","referencedColumns":["id"]}]
+      }
+      resource_distributions: {
+        Row: {
+          id: string;
+          allocation_id: string;
+          ngo_id: string;
+          resource_id: string;
+          donation_id: string;
+          beneficiary_id: string;
+          distributed_by: string;
+          category: Database["public"]["Enums"]["donation_type"];
+          quantity: number;
+          unit: string;
+          status: string;
+          notes: string | null;
+          distributed_at: string;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          allocation_id: string;
+          ngo_id: string;
+          resource_id: string;
+          donation_id: string;
+          beneficiary_id: string;
+          distributed_by: string;
+          category: Database["public"]["Enums"]["donation_type"];
+          quantity: number;
+          unit: string;
+          status?: string;
+          notes?: string | null;
+          distributed_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          allocation_id?: string;
+          ngo_id?: string;
+          resource_id?: string;
+          donation_id?: string;
+          beneficiary_id?: string;
+          distributed_by?: string;
+          category?: Database["public"]["Enums"]["donation_type"];
+          quantity?: number;
+          unit?: string;
+          status?: string;
+          notes?: string | null;
+          distributed_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"resource_distributions_allocation_id_fkey","columns":["allocation_id"],"isOneToOne":false,"referencedRelation":"resource_allocations","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_beneficiary_id_fkey","columns":["beneficiary_id"],"isOneToOne":false,"referencedRelation":"beneficiaries","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_distributed_by_fkey","columns":["distributed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_resource_id_fkey","columns":["resource_id"],"isOneToOne":false,"referencedRelation":"ngo_resources","referencedColumns":["id"]}]
       }
       volunteer_applications: {
         Row: {
@@ -960,8 +1062,16 @@ export type Database = {
         Args: { p_token: string; p_user_id: string }
         Returns: Json
       }
+      allocate_and_distribute_resource: {
+        Args: { p_resource_id: string; p_beneficiary_id: string; p_quantity: number; p_notes?: string; p_override_duplicate?: unknown }
+        Returns: Json
+      }
       cancel_drive_registration: {
         Args: { p_drive_id: string }
+        Returns: Json
+      }
+      check_beneficiary_recent_assistance: {
+        Args: { p_beneficiary_id: string; p_days?: unknown }
         Returns: Json
       }
       claim_donation: {
@@ -975,6 +1085,10 @@ export type Database = {
       create_ngo: {
         Args: { p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
+      }
+      get_beneficiary_assistance_history: {
+        Args: { p_beneficiary_id: string }
+        Returns: Json
       }
       is_donation_nearby: {
         Args: { p_latitude: number; p_longitude: number; p_radius_km?: number }

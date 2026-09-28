@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "verify": "node scripts/verify-foundation.mjs && node scripts/verify-auth-flow.mjs && node scripts/verify-onboarding-flow.mjs && node scripts/verify-member-invitations.mjs && node scripts/verify-beneficiary-flow.mjs && node scripts/verify-audit-logs.mjs && node scripts/verify-hardening-and-security.mjs && node scripts/verify-donation-claim-and-intake.mjs",
+    "verify": "node scripts/verify-foundation.mjs && node scripts/verify-auth-flow.mjs && node scripts/verify-onboarding-flow.mjs && node scripts/verify-member-invitations.mjs && node scripts/verify-beneficiary-flow.mjs && node scripts/verify-audit-logs.mjs && node scripts/verify-hardening-and-security.mjs && node scripts/verify-donation-claim-and-intake.mjs && node scripts/verify-resource-allocation-and-distribution.mjs",
     "db:migrate": "node scripts/migrate.mjs",
     "db:types": "node scripts/gen-types.mjs"
   },

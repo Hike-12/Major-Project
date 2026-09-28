@@ -247,7 +247,7 @@ export function NgoAvailableDonationsView({
       {/* Tab panels */}
       {activeTab === "available" && renderAvailableContent()}
       {activeTab === "claimed" && <NgoDonationClaimsView isAdmin={isAdmin} />}
-      {activeTab === "resources" && <NgoResourcesView />}
+      {activeTab === "resources" && <NgoResourcesView isAdmin={isAdmin} />}
 
       {/* Claim modal */}
       <NgoClaimModal
