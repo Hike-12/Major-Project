@@ -16,6 +16,7 @@ import {
   IconWorld,
   IconClipboardCheck,
   IconUsersGroup,
+  IconMapPin,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -57,6 +58,11 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
           href: "/admin/audit",
           icon: IconHistory,
         },
+        {
+          label: "Geospatial Map",
+          href: "/admin/map",
+          icon: IconMapPin,
+        },
       ],
     };
   }
@@ -70,6 +76,12 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
         href: "/ngo",
         icon: IconLayoutDashboard,
         exact: true,
+      },
+      {
+        label: "Geospatial Map",
+        href: "/ngo?tab=map",
+        icon: IconMapPin,
+        badge: "Live",
       },
       {
         label: "Beneficiaries",
@@ -126,6 +138,12 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
         href: "/dashboard",
         icon: IconLayoutDashboard,
         exact: true,
+      },
+      {
+        label: "Explore Map",
+        href: "/dashboard/map",
+        icon: IconMapPin,
+        badge: "Live",
       },
       {
         label: "My Volunteering",

@@ -1066,6 +1066,10 @@ export type Database = {
         Args: { p_resource_id: string; p_beneficiary_id: string; p_quantity: number; p_notes?: string; p_override_duplicate?: unknown }
         Returns: Json
       }
+      calculate_haversine_distance: {
+        Args: { lat1: number; lon1: number; lat2: number; lon2: number }
+        Returns: number
+      }
       cancel_drive_registration: {
         Args: { p_drive_id: string }
         Returns: Json

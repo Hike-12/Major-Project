@@ -17,6 +17,7 @@ import { NgoVolunteerApplicationsView } from "@/features/volunteers/components/N
 import { NgoGroupApplicationsView } from "@/features/volunteers/components/NgoGroupApplicationsView";
 import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
 import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
+import { GeospatialIntelligenceView } from "@/features/maps";
 
 interface NgoOverviewDashboardProps {
   ngo: NonNullable<ReturnType<typeof useAuth>["ngo"]>;
@@ -115,7 +116,25 @@ function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Ele
       {/* Portal Operations Quick Links */}
       <div className="rounded-lg border border-border bg-card p-5 shadow-2xs space-y-4">
         <h3 className="text-sm font-semibold text-foreground">Workspace Operations</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <Link
+            href="/ngo?tab=map"
+            className="flex flex-col justify-between p-4 rounded-md border border-border/80 bg-primary/5 hover:bg-primary/10 transition-colors text-xs"
+          >
+            <div>
+              <p className="font-semibold text-foreground flex items-center gap-1.5">
+                <IconMapPin size={14} className="text-primary" />
+                <span>Geospatial Map</span>
+              </p>
+              <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                Visualize nearby donations, beneficiary need, and local relief operations.
+              </p>
+            </div>
+            <span className="text-[10px] text-primary font-semibold mt-3 inline-block">
+              Open Map &rarr;
+            </span>
+          </Link>
+
           <Link
             href="/ngo?tab=beneficiaries"
             className="flex flex-col justify-between p-4 rounded-md border border-border/80 bg-muted/10 hover:bg-muted/30 transition-colors text-xs"
@@ -175,19 +194,21 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
   const isNgoAdmin = ngo?.role === "NGO_ADMIN";
 
   const activeTab =
-    tabParam === "members"
-      ? "members"
-      : tabParam === "volunteers" && isNgoAdmin
-        ? "volunteers"
-        : tabParam === "group-volunteers" && isNgoAdmin
-          ? "group-volunteers"
-          : tabParam === "donations"
-            ? "donations"
-            : tabParam === "drives" && isNgoAdmin
-              ? "drives"
-              : tabParam === "beneficiaries"
-                ? "beneficiaries"
-                : "overview";
+    tabParam === "map"
+      ? "map"
+      : tabParam === "members"
+        ? "members"
+        : tabParam === "volunteers" && isNgoAdmin
+          ? "volunteers"
+          : tabParam === "group-volunteers" && isNgoAdmin
+            ? "group-volunteers"
+            : tabParam === "donations"
+              ? "donations"
+              : tabParam === "drives" && isNgoAdmin
+                ? "drives"
+                : tabParam === "beneficiaries"
+                  ? "beneficiaries"
+                  : "overview";
 
   return (
     <div className="space-y-6">
@@ -195,6 +216,13 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
         <>
           {activeTab === "overview" ? (
             <NgoOverviewDashboard ngo={ngo} />
+          ) : activeTab === "map" ? (
+            <GeospatialIntelligenceView
+              initialCenterLat={ngo.latitude ?? undefined}
+              initialCenterLng={ngo.longitude ?? undefined}
+              contextTitle={`${ngo.name} — Geospatial Intelligence`}
+              contextDescription="Discover available donations within proximity, track beneficiary need distribution, and coordinate verified community partners."
+            />
           ) : activeTab === "beneficiaries" ? (
             <BeneficiaryListView />
           ) : activeTab === "members" ? (
