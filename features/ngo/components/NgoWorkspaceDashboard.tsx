@@ -202,7 +202,7 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
           ) : activeTab === "drives" ? (
             <NgoDrivesView />
           ) : activeTab === "donations" ? (
-            <NgoAvailableDonationsView />
+            <NgoAvailableDonationsView isAdmin={isNgoAdmin} />
           ) : activeTab === "group-volunteers" ? (
             <NgoGroupApplicationsView />
           ) : (

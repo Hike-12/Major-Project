@@ -153,3 +153,21 @@ export async function requireVerifiedNgoUser(): Promise<NgoUserContext> {
   }
   return ctx;
 }
+
+/**
+ * Require the signed-in user to be an admin of a verified NGO.
+ * Used to protect high-privilege NGO operations such as claiming donations.
+ */
+export async function requireVerifiedNgoAdmin(): Promise<NgoAdminContext> {
+  const ctx = await requireNgoAdmin();
+  if (!isNgoVerified(ctx.ngo.ngo)) {
+    throw new ForbiddenError(
+      ctx.ngo.ngo.verification_status === "PENDING"
+        ? "NGO verification is pending review."
+        : ctx.ngo.ngo.verification_status === "SUSPENDED"
+          ? "NGO organization is currently suspended."
+          : "NGO verification was rejected.",
+    );
+  }
+  return ctx;
+}
