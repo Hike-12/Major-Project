@@ -20,6 +20,7 @@ import { AnalyticsTimeWindowSelector } from "./AnalyticsTimeWindowSelector";
 import { AnalyticsTimeSeriesChart } from "./AnalyticsTimeSeriesChart";
 import { CategoryVolumeBarChart } from "./CategoryVolumeBarChart";
 import { DistributionBreakdownChart } from "./DistributionBreakdownChart";
+import { AiExecutiveSummaryCard, AskResourceBridgeWidget } from "@/features/ai";
 
 export function PlatformAnalyticsDashboard(): React.JSX.Element {
   const [timeWindow, setTimeWindow] = useState<AnalyticsTimeWindow>("30d");
@@ -80,6 +81,15 @@ export function PlatformAnalyticsDashboard(): React.JSX.Element {
           </button>
         </div>
       </div>
+
+      {/* AI Executive Summary Card */}
+      <AiExecutiveSummaryCard
+        scope="PLATFORM"
+        windowDays={timeWindow === "7d" ? 7 : timeWindow === "90d" ? 90 : 30}
+      />
+
+      {/* Natural Language Analytics Assistant */}
+      <AskResourceBridgeWidget defaultExpanded={false} />
 
       {/* Row 1: Core Flow KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -18,6 +18,7 @@ import { AnalyticsTimeWindowSelector } from "./AnalyticsTimeWindowSelector";
 import { AnalyticsTimeSeriesChart } from "./AnalyticsTimeSeriesChart";
 import { CategoryVolumeBarChart } from "./CategoryVolumeBarChart";
 import { DistributionBreakdownChart } from "./DistributionBreakdownChart";
+import { AiExecutiveSummaryCard, AskResourceBridgeWidget } from "@/features/ai";
 
 interface NgoAnalyticsDashboardProps {
   ngoId: string;
@@ -86,6 +87,16 @@ export function NgoAnalyticsDashboard({
           </button>
         </div>
       </div>
+
+      {/* AI Executive Summary Card */}
+      <AiExecutiveSummaryCard
+        scope="NGO"
+        ngoId={ngoId}
+        windowDays={timeWindow === "7d" ? 7 : timeWindow === "90d" ? 90 : 30}
+      />
+
+      {/* Natural Language Analytics Assistant */}
+      <AskResourceBridgeWidget ngoId={ngoId} defaultExpanded={false} />
 
       {/* Row 1: Donation Intake KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -19,10 +19,7 @@ import {
   calculateExpiryUrgencyScore,
   MATCH_WEIGHTS,
 } from "../features/intelligence/services/recommendation-matcher.service.ts";
-import {
-  calculateResourceDepletion,
-  FORECAST_THRESHOLDS,
-} from "../features/intelligence/services/resource-forecaster.service.ts";
+import { calculateResourceDepletion } from "../features/intelligence/services/resource-forecaster.service.ts";
 
 let testNum = 0;
 let failures = 0;
