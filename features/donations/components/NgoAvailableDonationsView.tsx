@@ -29,12 +29,14 @@ const formatDate = (value: string): string =>
 
 interface NgoAvailableDonationsViewProps {
   isAdmin: boolean;
+  initialTab?: SubTab;
 }
 
 export function NgoAvailableDonationsView({
   isAdmin,
+  initialTab = "available",
 }: NgoAvailableDonationsViewProps): React.JSX.Element {
-  const [activeTab, setActiveTab] = useState<SubTab>("available");
+  const [activeTab, setActiveTab] = useState<SubTab>(initialTab);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [claimTarget, setClaimTarget] = useState<NearbyDonation | null>(null);
   const queryClient = useQueryClient();

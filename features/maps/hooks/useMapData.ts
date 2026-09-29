@@ -73,10 +73,10 @@ export function useMapData(initialFilters?: Partial<MapFilterState>) {
 
       const res = await fetch(`/api/map/points?${params.toString()}`);
       const json = await res.json();
-      if (!res.ok || !json.success) {
+      if (!res.ok) {
         throw new Error(json.error?.message || "Failed to fetch map points.");
       }
-      return json.data || [];
+      return (json.data as MapPoint[]) || [];
     },
     staleTime: 1000 * 60 * 2, // 2 minutes
   });
@@ -87,10 +87,10 @@ export function useMapData(initialFilters?: Partial<MapFilterState>) {
     queryFn: async (): Promise<MapSummaryStats> => {
       const res = await fetch("/api/map/stats");
       const json = await res.json();
-      if (!res.ok || !json.success) {
+      if (!res.ok) {
         throw new Error(json.error?.message || "Failed to fetch map statistics.");
       }
-      return json.data;
+      return json.data as MapSummaryStats;
     },
     staleTime: 1000 * 60 * 5,
   });

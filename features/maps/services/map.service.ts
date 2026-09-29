@@ -108,6 +108,9 @@ export async function getAuthorizedMapPoints(
     if (donErr) throw new AppError("DATABASE_ERROR", donErr.message, 500);
 
     for (const d of donations || []) {
+      // Skip donations without coordinates — they cannot be placed on the map
+      if (d.latitude === null || d.longitude === null) continue;
+
       const distance =
         centerLat !== undefined && centerLng !== undefined
           ? calculateDistanceKm(centerLat, centerLng, d.latitude, d.longitude)
@@ -132,7 +135,7 @@ export async function getAuthorizedMapPoints(
         category: d.donation_type,
         status: d.status,
         distanceKm: distance,
-        addressSummary: d.address,
+        addressSummary: d.address ?? "Location not specified",
         metadata: {
           quantity: Number(d.quantity),
           unit: d.unit,
@@ -293,6 +296,9 @@ export async function getAuthorizedMapPoints(
     if (driveErr) throw new AppError("DATABASE_ERROR", driveErr.message, 500);
 
     for (const drive of drives || []) {
+      // Skip drives without coordinates — they cannot be placed on the map
+      if (drive.latitude === null || drive.longitude === null) continue;
+
       const distance =
         centerLat !== undefined && centerLng !== undefined
           ? calculateDistanceKm(centerLat, centerLng, drive.latitude, drive.longitude)
@@ -317,7 +323,7 @@ export async function getAuthorizedMapPoints(
         category: drive.category,
         status: drive.status,
         distanceKm: distance,
-        addressSummary: drive.address,
+        addressSummary: drive.address ?? "Location not specified",
         metadata: {
           driveDate: drive.event_date,
           driveCategory: drive.category,
@@ -375,14 +381,13 @@ export async function getMapSummaryStats(auth: AuthContext): Promise<MapSummaryS
       .select("id", { count: "exact", head: true })
       .eq("verification_status", "VERIFIED"),
     auth.isPlatformAdmin || auth.ngoId
-      ? admin
-          .from("beneficiaries")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "ACTIVE")
-          .eq(
-            auth.isPlatformAdmin ? "status" : "ngo_id",
-            auth.isPlatformAdmin ? "ACTIVE" : auth.ngoId!,
-          )
+      ? (() => {
+          const q = admin
+            .from("beneficiaries")
+            .select("id", { count: "exact", head: true })
+            .eq("status", "ACTIVE");
+          return auth.isPlatformAdmin ? q : q.eq("ngo_id", auth.ngoId!);
+        })()
       : Promise.resolve({ count: 0 }),
     auth.isPlatformAdmin || auth.ngoId
       ? admin.from("resource_distributions").select("id", { count: "exact", head: true })

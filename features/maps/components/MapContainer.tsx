@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap, LayerGroup } from "leaflet";
+import "leaflet/dist/leaflet.css";
 import type { MapPoint } from "../types/map.types";
 import { createCustomMarkerHtml } from "../utils/marker.utils";
 import { formatDistance } from "../utils/geo.utils";
@@ -35,22 +36,30 @@ export function MapContainer({
   const initialCenterRef = useRef(mapCenter);
   const [isLeafletReady, setIsLeafletReady] = useState(false);
 
-  // 1. Initialize Leaflet Map Instance
+  // 1. Initialize Leaflet Map Instance on mount
   useEffect(() => {
     let isMounted = true;
+    let resizeObserver: ResizeObserver | null = null;
 
     async function initMap() {
-      if (!containerRef.current || mapInstanceRef.current) return;
+      const container = containerRef.current;
+      if (!container || mapInstanceRef.current) return;
 
       const L = await import("leaflet");
 
       if (!isMounted || !containerRef.current) return;
 
+      // Clean up any stale leaflet container markings
+      const existingContainer = container as HTMLDivElement & { _leaflet_id?: number };
+      if (existingContainer._leaflet_id) {
+        existingContainer._leaflet_id = undefined;
+      }
+
       const initialLat = initialCenterRef.current?.latitude || 12.9716;
       const initialLng = initialCenterRef.current?.longitude || 77.5946;
       const initialZoom = initialCenterRef.current?.zoom || 12;
 
-      const map = L.map(containerRef.current, {
+      const map = L.map(container, {
         center: [initialLat, initialLng],
         zoom: initialZoom,
         zoomControl: true,
@@ -66,13 +75,26 @@ export function MapContainer({
       const markersGroup = L.layerGroup().addTo(map);
       markersGroupRef.current = markersGroup;
       mapInstanceRef.current = map;
+
+      // Force recalculation of dimensions
+      requestAnimationFrame(() => {
+        map.invalidateSize();
+      });
+
+      resizeObserver = new ResizeObserver(() => {
+        map.invalidateSize();
+      });
+      resizeObserver.observe(container);
+
       setIsLeafletReady(true);
     }
 
-    initMap();
+    void initMap();
 
     return () => {
       isMounted = false;
+      resizeObserver?.disconnect();
+      setIsLeafletReady(false);
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
@@ -192,45 +214,51 @@ export function MapContainer({
     );
   }, [mapCenter]);
 
-  // Loading State
-  if (isLoading) {
-    return (
-      <div className="w-full h-full min-h-[420px] rounded-xl border border-border bg-muted/20 flex flex-col items-center justify-center p-6 space-y-3 animate-pulse">
-        <div className="w-10 h-10 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-        <p className="text-xs font-medium text-muted-foreground">
-          Loading geospatial intelligence map...
-        </p>
-      </div>
-    );
-  }
-
-  // Error State
-  if (isError) {
-    return (
-      <div className="w-full h-full min-h-[420px] rounded-xl border border-destructive/20 bg-destructive/5 flex flex-col items-center justify-center p-6 text-center space-y-3">
-        <IconAlertCircle className="w-10 h-10 text-destructive stroke-1" />
-        <h4 className="text-sm font-semibold text-destructive">Map Failed to Load</h4>
-        <p className="text-xs text-muted-foreground max-w-sm">
-          {error?.message ||
-            "Unable to render the map at this time. Please check your internet connection."}
-        </p>
-        {onRetry && (
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-destructive text-destructive-foreground text-xs font-semibold hover:bg-destructive/90 transition-colors shadow-2xs"
-          >
-            <IconRefresh size={14} />
-            <span>Retry Connection</span>
-          </button>
-        )}
-      </div>
-    );
-  }
+  // 4. Invalidate map size when loading finishes or window resizes
+  useEffect(() => {
+    if (!isLoading && mapInstanceRef.current) {
+      requestAnimationFrame(() => {
+        mapInstanceRef.current?.invalidateSize();
+      });
+    }
+  }, [isLoading]);
 
   return (
-    <div className="relative w-full h-full min-h-[420px] rounded-xl overflow-hidden border border-border shadow-xs">
-      <div ref={containerRef} className="w-full h-full min-h-[420px]" />
+    <div className="relative w-full h-full min-h-[420px] rounded-xl border border-border shadow-xs isolate">
+      {/* Map DOM Element - ALWAYS MOUNTED so Leaflet has a persistent target */}
+      <div ref={containerRef} className="w-full h-full min-h-[420px] rounded-xl" />
+
+      {/* Loading Overlay */}
+      {isLoading && (
+        <div className="absolute inset-0 z-30 bg-background/80 backdrop-blur-xs flex flex-col items-center justify-center p-6 space-y-3 rounded-xl pointer-events-auto">
+          <div className="w-10 h-10 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+          <p className="text-xs font-medium text-muted-foreground">
+            Loading geospatial intelligence map...
+          </p>
+        </div>
+      )}
+
+      {/* Error Overlay */}
+      {isError && (
+        <div className="absolute inset-0 z-30 bg-background/95 flex flex-col items-center justify-center p-6 text-center space-y-3 rounded-xl pointer-events-auto">
+          <IconAlertCircle className="w-10 h-10 text-destructive stroke-1" />
+          <h4 className="text-sm font-semibold text-destructive">Map Failed to Load</h4>
+          <p className="text-xs text-muted-foreground max-w-sm">
+            {error?.message ||
+              "Unable to render the map at this time. Please check your internet connection."}
+          </p>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-destructive text-destructive-foreground text-xs font-semibold hover:bg-destructive/90 transition-colors shadow-2xs"
+            >
+              <IconRefresh size={14} />
+              <span>Retry Connection</span>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Recenter / Zoom Helpers */}
       <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-1.5">

@@ -18,6 +18,7 @@ import { NgoGroupApplicationsView } from "@/features/volunteers/components/NgoGr
 import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
 import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
 import { GeospatialIntelligenceView } from "@/features/maps";
+import { NgoAnalyticsDashboard } from "@/features/analytics";
 
 interface NgoOverviewDashboardProps {
   ngo: NonNullable<ReturnType<typeof useAuth>["ngo"]>;
@@ -196,19 +197,23 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
   const activeTab =
     tabParam === "map"
       ? "map"
-      : tabParam === "members"
-        ? "members"
-        : tabParam === "volunteers" && isNgoAdmin
-          ? "volunteers"
-          : tabParam === "group-volunteers" && isNgoAdmin
-            ? "group-volunteers"
-            : tabParam === "donations"
-              ? "donations"
-              : tabParam === "drives" && isNgoAdmin
-                ? "drives"
-                : tabParam === "beneficiaries"
-                  ? "beneficiaries"
-                  : "overview";
+      : tabParam === "analytics"
+        ? "analytics"
+        : tabParam === "members"
+          ? "members"
+          : tabParam === "volunteers" && isNgoAdmin
+            ? "volunteers"
+            : tabParam === "group-volunteers" && isNgoAdmin
+              ? "group-volunteers"
+              : tabParam === "donations"
+                ? "donations"
+                : tabParam === "resources"
+                  ? "resources"
+                  : tabParam === "drives" && isNgoAdmin
+                    ? "drives"
+                    : tabParam === "beneficiaries"
+                      ? "beneficiaries"
+                      : "overview";
 
   return (
     <div className="space-y-6">
@@ -223,6 +228,8 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
               contextTitle={`${ngo.name} — Geospatial Intelligence`}
               contextDescription="Discover available donations within proximity, track beneficiary need distribution, and coordinate verified community partners."
             />
+          ) : activeTab === "analytics" ? (
+            <NgoAnalyticsDashboard ngoId={ngo.id} ngoName={ngo.name} />
           ) : activeTab === "beneficiaries" ? (
             <BeneficiaryListView />
           ) : activeTab === "members" ? (
@@ -230,7 +237,17 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
           ) : activeTab === "drives" ? (
             <NgoDrivesView />
           ) : activeTab === "donations" ? (
-            <NgoAvailableDonationsView isAdmin={isNgoAdmin} />
+            <NgoAvailableDonationsView
+              key="donations"
+              isAdmin={isNgoAdmin}
+              initialTab="available"
+            />
+          ) : activeTab === "resources" ? (
+            <NgoAvailableDonationsView
+              key="resources"
+              isAdmin={isNgoAdmin}
+              initialTab="resources"
+            />
           ) : activeTab === "group-volunteers" ? (
             <NgoGroupApplicationsView />
           ) : (

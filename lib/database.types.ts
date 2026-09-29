@@ -1094,6 +1094,22 @@ export type Database = {
         Args: { p_beneficiary_id: string }
         Returns: Json
       }
+      get_ngo_analytics_kpis: {
+        Args: { p_ngo_id: string; p_days?: unknown }
+        Returns: Json
+      }
+      get_ngo_analytics_trends: {
+        Args: { p_ngo_id: string; p_days?: unknown }
+        Returns: Json
+      }
+      get_platform_analytics_kpis: {
+        Args: { p_days?: unknown }
+        Returns: Json
+      }
+      get_platform_analytics_trends: {
+        Args: { p_days?: unknown }
+        Returns: Json
+      }
       is_donation_nearby: {
         Args: { p_latitude: number; p_longitude: number; p_radius_km?: number }
         Returns: boolean

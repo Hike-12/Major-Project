@@ -17,6 +17,7 @@ import {
   IconClipboardCheck,
   IconUsersGroup,
   IconMapPin,
+  IconPackage,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -111,6 +112,11 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
     }
 
     items.push(
+      {
+        label: "Received Resources",
+        href: "/ngo?tab=resources",
+        icon: IconPackage,
+      },
       {
         label: "Available Donations",
         href: "/ngo?tab=donations",
