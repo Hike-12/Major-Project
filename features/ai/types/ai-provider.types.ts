@@ -3,6 +3,7 @@ export interface AiMessage {
   content: string;
   name?: string;
   tool_call_id?: string;
+  tool_calls?: AiToolCall[];
 }
 
 export interface AiToolFunctionParameterProperty {

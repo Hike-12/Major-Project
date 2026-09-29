@@ -106,6 +106,20 @@ export class GroqProvider implements IAiProvider {
             tool_call_id: m.tool_call_id || "tool_call_unknown",
           };
         }
+        if (m.role === "assistant" && m.tool_calls && m.tool_calls.length > 0) {
+          return {
+            role: "assistant" as const,
+            content: m.content || "",
+            tool_calls: m.tool_calls.map((tc) => ({
+              id: tc.id,
+              type: "function" as const,
+              function: {
+                name: tc.function.name,
+                arguments: tc.function.arguments,
+              },
+            })),
+          };
+        }
         return {
           role: m.role,
           content: m.content,

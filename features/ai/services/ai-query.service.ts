@@ -106,6 +106,7 @@ After calling a tool, explain the exact findings in a clear, professional, and c
         messages.push({
           role: "assistant",
           content: completion.content || "",
+          tool_calls: completion.toolCalls,
         });
 
         // Append tool execution result

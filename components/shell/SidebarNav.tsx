@@ -18,6 +18,7 @@ import {
   IconUsersGroup,
   IconMapPin,
   IconPackage,
+  IconChartBar,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -55,6 +56,12 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
           exact: true,
         },
         {
+          label: "Platform Analytics",
+          href: "/admin?tab=analytics",
+          icon: IconChartBar,
+          badge: "AI",
+        },
+        {
           label: "Platform Audit",
           href: "/admin/audit",
           icon: IconHistory,
@@ -77,6 +84,12 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
         href: "/ngo",
         icon: IconLayoutDashboard,
         exact: true,
+      },
+      {
+        label: "Operational Analytics",
+        href: "/ngo?tab=analytics",
+        icon: IconChartBar,
+        badge: "AI",
       },
       {
         label: "Geospatial Map",
@@ -209,6 +222,9 @@ export function SidebarNav({
     if (item.exact) {
       if (item.href === "/ngo") {
         return pathname === "/ngo" && !currentTab;
+      }
+      if (item.href === "/admin") {
+        return pathname === "/admin" && !currentTab;
       }
       return pathname === item.href;
     }

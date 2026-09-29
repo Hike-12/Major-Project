@@ -33,7 +33,10 @@ const admin = createClient(url, secretKey, {
 
 async function main() {
   console.log("1. Finding or creating users...");
-  const { data: listData, error: listErr } = await admin.auth.admin.listUsers();
+  const { data: listData, error: listErr } = await admin.auth.admin.listUsers({
+    page: 1,
+    perPage: 1000,
+  });
   if (listErr) console.error("List users error:", listErr);
   const users = listData?.users || [];
 
@@ -172,7 +175,11 @@ async function main() {
   if (volunteerProfErr)
     throw new Error(`Failed to upsert volunteer profile: ${volunteerProfErr.message}`);
 
-  console.log("Cleaning up existing seeded NGO...");
+  console.log("Cleaning up existing seeded NGO and memberships...");
+  await admin
+    .from("ngo_members")
+    .delete()
+    .in("user_id", [ngoId, memberId, adminId, volunteerId]);
   await admin.from("ngos").delete().eq("name", "Hope Relief Network");
 
   console.log("\n3.5 Creating seeded NGO and linking to ngo@gmail.com...");

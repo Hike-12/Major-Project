@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
-import { calculateDistanceKm } from "@/features/maps/utils/geo.utils";
+import { calculateDistanceKm } from "../../maps/utils/geo.utils";
 import type {
   DonationRecommendationDTO,
   RecommendationConfidence,

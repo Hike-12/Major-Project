@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import {
   IconClock,
   IconShieldCheck,
@@ -23,7 +24,18 @@ import type {
 type AdminTab = "governance" | "analytics";
 
 export function AdminDashboard(): React.JSX.Element {
-  const [adminTab, setAdminTab] = useState<AdminTab>("governance");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const tabParam = searchParams.get("tab");
+  const adminTab: AdminTab = tabParam === "analytics" ? "analytics" : "governance";
+
+  const setAdminTab = (tab: AdminTab) => {
+    if (tab === "analytics") {
+      router.push("/admin?tab=analytics");
+    } else {
+      router.push("/admin");
+    }
+  };
   const [selectedStatus, setSelectedStatus] = useState<NgoVerificationStatus | "ALL">(
     "PENDING",
   );

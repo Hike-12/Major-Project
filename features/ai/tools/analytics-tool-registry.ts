@@ -1,9 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 import type { AiToolDefinition } from "../types/ai-provider.types";
-import { generateNgoResourceForecasts } from "@/features/intelligence/services/resource-forecaster.service";
-import { generateDonationRecommendations } from "@/features/intelligence/services/recommendation-matcher.service";
-import { detectOperationalAnomalies } from "@/features/intelligence/services/anomaly-detector.service";
+import { generateNgoResourceForecasts } from "../../intelligence/services/resource-forecaster.service";
+import { generateDonationRecommendations } from "../../intelligence/services/recommendation-matcher.service";
+import { detectOperationalAnomalies } from "../../intelligence/services/anomaly-detector.service";
 
 /**
  * Tool definitions exposed to Groq Qwen 3.8 27B model for function calling.
