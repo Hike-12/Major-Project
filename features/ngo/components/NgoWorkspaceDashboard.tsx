@@ -19,6 +19,7 @@ import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAv
 import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
 import { GeospatialIntelligenceView } from "@/features/maps";
 import { NgoAnalyticsDashboard } from "@/features/analytics";
+import { AnomalyAlertBanner } from "@/features/intelligence";
 
 interface NgoOverviewDashboardProps {
   ngo: NonNullable<ReturnType<typeof useAuth>["ngo"]>;
@@ -27,6 +28,8 @@ interface NgoOverviewDashboardProps {
 function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Element {
   return (
     <div className="space-y-6">
+      <AnomalyAlertBanner ngoId={ngo.id} />
+
       <div>
         <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
           Workspace Overview

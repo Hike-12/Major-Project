@@ -17,6 +17,12 @@ import {
   ResourceDistributionHistoryModal,
   type TargetResource,
 } from "@/features/allocations";
+import {
+  useResourceForecasts,
+  ResourceStockoutBadge,
+  ResourceForecastModal,
+  type ResourceForecastDTO,
+} from "@/features/intelligence";
 
 interface NgoResource {
   id: string;
@@ -46,7 +52,12 @@ export function NgoResourcesView({
 }: NgoResourcesViewProps): React.JSX.Element {
   const [allocatingTarget, setAllocatingTarget] = useState<TargetResource | null>(null);
   const [historyTarget, setHistoryTarget] = useState<TargetResource | null>(null);
+  const [selectedForecast, setSelectedForecast] = useState<ResourceForecastDTO | null>(
+    null,
+  );
   const queryClient = useQueryClient();
+
+  const { data: forecastData } = useResourceForecasts();
 
   const resources = useQuery({
     queryKey: ["ngo-resources"],
@@ -167,6 +178,17 @@ export function NgoResourcesView({
                           ? "PARTIALLY ALLOCATED"
                           : "AVAILABLE"}
                     </span>
+                    {(() => {
+                      const forecast = forecastData?.forecasts.find(
+                        (f) => f.resourceId === resource.id,
+                      );
+                      return (
+                        <ResourceStockoutBadge
+                          forecast={forecast}
+                          onClick={() => forecast && setSelectedForecast(forecast)}
+                        />
+                      );
+                    })()}
                   </div>
                   <p className="text-xs text-muted-foreground">
                     Category:{" "}
@@ -245,6 +267,12 @@ export function NgoResourcesView({
         resource={historyTarget}
         isOpen={historyTarget !== null}
         onClose={() => setHistoryTarget(null)}
+      />
+
+      <ResourceForecastModal
+        forecast={selectedForecast}
+        isOpen={selectedForecast !== null}
+        onClose={() => setSelectedForecast(null)}
       />
     </>
   );

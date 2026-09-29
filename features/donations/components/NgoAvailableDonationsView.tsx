@@ -15,6 +15,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { NgoClaimModal, type NearbyDonation } from "./NgoClaimModal";
 import { NgoDonationClaimsView } from "./NgoDonationClaimsView";
 import { NgoResourcesView } from "./NgoResourcesView";
+import { RecommendedDonationsBanner } from "@/features/intelligence";
 
 type SubTab = "available" | "claimed" | "resources";
 
@@ -93,11 +94,20 @@ export function NgoAvailableDonationsView({
     }
 
     return (
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
-            {donations.data.length} nearby donation
-            {donations.data.length === 1 ? "" : "s"}
+      <div className="space-y-5">
+        <RecommendedDonationsBanner
+          isAdmin={isAdmin}
+          onClaimDonation={(donationId) => {
+            const match = donations.data?.find((d) => d.id === donationId);
+            if (match) {
+              setClaimTarget(match);
+            }
+          }}
+        />
+
+        <div className="flex items-center justify-between pt-1">
+          <p className="text-sm font-medium text-foreground">
+            All Nearby Donations ({donations.data.length})
           </p>
           <button
             onClick={() => void donations.refetch()}

@@ -14,6 +14,7 @@ import { useAdminNgos } from "@/features/admin/hooks/useAdminNgos";
 import { NgoVerificationTable } from "./NgoVerificationTable";
 import { NgoReviewModal } from "./NgoReviewModal";
 import { PlatformAnalyticsDashboard } from "@/features/analytics";
+import { AnomalyAlertBanner } from "@/features/intelligence";
 import type {
   AdminNgoItem,
   NgoVerificationStatus,
@@ -102,6 +103,8 @@ export function AdminDashboard(): React.JSX.Element {
       {/* Governance Tab */}
       {adminTab === "governance" && (
         <div className="space-y-6">
+          <AnomalyAlertBanner />
+
           {/* Page Title & Overview */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
