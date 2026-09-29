@@ -13,10 +13,10 @@ import {
   IconEdit,
   IconPower,
   IconLoader,
-  IconPackageOff,
 } from "@tabler/icons-react";
 import { toast } from "@/lib/toast";
 import type { BeneficiaryRow } from "@/features/beneficiaries/services/beneficiary.service";
+import { BeneficiaryAssistanceHistorySection } from "./BeneficiaryAssistanceHistorySection";
 
 interface BeneficiaryDetailModalProps {
   beneficiary: (BeneficiaryRow & { created_by_name?: string }) | null;
@@ -195,22 +195,8 @@ export function BeneficiaryDetailModal({
           )}
         </div>
 
-        {/* Future Resource Distribution Section Placeholder */}
-        <div className="mt-6 border-t border-border pt-4">
-          <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-foreground mb-2">
-            Resource Distribution History
-          </h3>
-          <div className="rounded-md border border-dashed border-border bg-card p-6 text-center text-xs text-muted-foreground flex flex-col items-center gap-1.5">
-            <IconPackageOff size={24} className="text-muted-foreground/60" />
-            <p className="font-medium text-foreground">
-              No resource distribution records yet.
-            </p>
-            <p className="text-[11px] text-muted-foreground/80 max-w-sm">
-              When food relief packages and supplies are allocated to this beneficiary,
-              verified distribution logs will appear here.
-            </p>
-          </div>
-        </div>
+        {/* Resource Distribution History */}
+        <BeneficiaryAssistanceHistorySection beneficiaryId={beneficiary.id} />
 
         {/* Modal Actions */}
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-border pt-4">

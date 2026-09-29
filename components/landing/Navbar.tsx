@@ -5,11 +5,11 @@ import { useState, useEffect, useCallback } from "react";
 import { IconMenu2, IconX } from "@tabler/icons-react";
 
 const NAV_LINKS = [
+  { href: "/map", label: "Relief Map" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#platform", label: "Platform" },
   { href: "#ngos", label: "NGOs" },
   { href: "#volunteers", label: "Volunteers" },
-  { href: "#about", label: "AI Agents" },
 ] as const;
 
 export function Navbar(): React.JSX.Element {

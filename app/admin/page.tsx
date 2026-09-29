@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { AdminDashboard } from "@/features/admin/components/AdminDashboard";
 
 export const metadata = {
@@ -7,5 +7,16 @@ export const metadata = {
 };
 
 export default function AdminPage(): React.JSX.Element {
-  return <AdminDashboard />;
+  return (
+    <Suspense
+      fallback={
+        <div className="space-y-4 p-6 animate-pulse">
+          <div className="h-8 w-1/3 rounded-md bg-muted" />
+          <div className="h-32 rounded-xl bg-muted" />
+        </div>
+      }
+    >
+      <AdminDashboard />
+    </Suspense>
+  );
 }

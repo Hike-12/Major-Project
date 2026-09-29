@@ -107,6 +107,48 @@ export type Database = {
         }
         Relationships: [{"foreignKeyName":"beneficiaries_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"beneficiaries_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
       }
+      donation_claims: {
+        Row: {
+          id: string;
+          donation_id: string;
+          ngo_id: string;
+          claimed_by: string;
+          claimed_at: string;
+          status: string;
+          received_at: string | null;
+          received_by: string | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          donation_id: string;
+          ngo_id: string;
+          claimed_by: string;
+          claimed_at?: string;
+          status?: string;
+          received_at?: string | null;
+          received_by?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          donation_id?: string;
+          ngo_id?: string;
+          claimed_by?: string;
+          claimed_at?: string;
+          status?: string;
+          received_at?: string | null;
+          received_by?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"donation_claims_claimed_by_fkey","columns":["claimed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"donation_claims_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},{"foreignKeyName":"donation_claims_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"donation_claims_received_by_fkey","columns":["received_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
       donations: {
         Row: {
           id: string;
@@ -176,90 +218,6 @@ export type Database = {
         }
         Relationships: [{"foreignKeyName":"donations_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
       }
-      drives: {
-        Row: {
-          id: string;
-          ngo_id: string;
-          created_by: string;
-          title: string;
-          category: Database["public"]["Enums"]["drive_category"];
-          description: string;
-          cover_image: string | null;
-          location_name: string;
-          address: string;
-          latitude: number;
-          longitude: number;
-          event_date: string;
-          start_time: string;
-          end_time: string;
-          registration_deadline: string;
-          max_volunteers: number;
-          min_volunteers: number;
-          required_skills: string[];
-          age_requirement: string | null;
-          volunteer_requirements: string | null;
-          equipment_provided: string | null;
-          special_instructions: string | null;
-          status: Database["public"]["Enums"]["drive_status"];
-          created_at: string;
-          updated_at: string;
-        }
-        Insert: {
-          id?: string;
-          ngo_id: string;
-          created_by: string;
-          title: string;
-          category: Database["public"]["Enums"]["drive_category"];
-          description: string;
-          cover_image?: string | null;
-          location_name: string;
-          address: string;
-          latitude: number;
-          longitude: number;
-          event_date: string;
-          start_time: string;
-          end_time: string;
-          registration_deadline: string;
-          max_volunteers: number;
-          min_volunteers?: number;
-          required_skills?: string[];
-          age_requirement?: string | null;
-          volunteer_requirements?: string | null;
-          equipment_provided?: string | null;
-          special_instructions?: string | null;
-          status?: Database["public"]["Enums"]["drive_status"];
-          created_at?: string;
-          updated_at?: string;
-        }
-        Update: {
-          id?: string;
-          ngo_id?: string;
-          created_by?: string;
-          title?: string;
-          category?: Database["public"]["Enums"]["drive_category"];
-          description?: string;
-          cover_image?: string | null;
-          location_name?: string;
-          address?: string;
-          latitude?: number;
-          longitude?: number;
-          event_date?: string;
-          start_time?: string;
-          end_time?: string;
-          registration_deadline?: string;
-          max_volunteers?: number;
-          min_volunteers?: number;
-          required_skills?: string[];
-          age_requirement?: string | null;
-          volunteer_requirements?: string | null;
-          equipment_provided?: string | null;
-          special_instructions?: string | null;
-          status?: Database["public"]["Enums"]["drive_status"];
-          created_at?: string;
-          updated_at?: string;
-        }
-        Relationships: [{"foreignKeyName":"drives_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"drives_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
-      }
       drive_registrations: {
         Row: {
           id: string;
@@ -292,6 +250,90 @@ export type Database = {
           cancelled_at?: string | null;
         }
         Relationships: [{"foreignKeyName":"drive_registrations_drive_id_fkey","columns":["drive_id"],"isOneToOne":false,"referencedRelation":"drives","referencedColumns":["id"]},{"foreignKeyName":"drive_registrations_volunteer_id_fkey","columns":["volunteer_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
+      drives: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          created_by: string;
+          title: string;
+          category: Database["public"]["Enums"]["drive_category"];
+          description: string;
+          cover_image: string | null;
+          location_name: string;
+          address: string;
+          latitude: number;
+          longitude: number;
+          event_date: string;
+          start_time: string;
+          end_time: string;
+          registration_deadline: string;
+          max_volunteers: number;
+          min_volunteers: number;
+          required_skills: unknown;
+          age_requirement: string | null;
+          volunteer_requirements: string | null;
+          equipment_provided: string | null;
+          special_instructions: string | null;
+          status: Database["public"]["Enums"]["drive_status"];
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          created_by: string;
+          title: string;
+          category: Database["public"]["Enums"]["drive_category"];
+          description: string;
+          cover_image?: string | null;
+          location_name: string;
+          address: string;
+          latitude: number;
+          longitude: number;
+          event_date: string;
+          start_time: string;
+          end_time: string;
+          registration_deadline: string;
+          max_volunteers: number;
+          min_volunteers?: number;
+          required_skills?: unknown;
+          age_requirement?: string | null;
+          volunteer_requirements?: string | null;
+          equipment_provided?: string | null;
+          special_instructions?: string | null;
+          status?: Database["public"]["Enums"]["drive_status"];
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          created_by?: string;
+          title?: string;
+          category?: Database["public"]["Enums"]["drive_category"];
+          description?: string;
+          cover_image?: string | null;
+          location_name?: string;
+          address?: string;
+          latitude?: number;
+          longitude?: number;
+          event_date?: string;
+          start_time?: string;
+          end_time?: string;
+          registration_deadline?: string;
+          max_volunteers?: number;
+          min_volunteers?: number;
+          required_skills?: unknown;
+          age_requirement?: string | null;
+          volunteer_requirements?: string | null;
+          equipment_provided?: string | null;
+          special_instructions?: string | null;
+          status?: Database["public"]["Enums"]["drive_status"];
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"drives_created_by_fkey","columns":["created_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"drives_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
       }
       ngo_invitations: {
         Row: {
@@ -355,6 +397,60 @@ export type Database = {
           created_at?: string;
         }
         Relationships: [{"foreignKeyName":"ngo_members_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"ngo_members_user_id_fkey","columns":["user_id"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
+      ngo_resources: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          donation_id: string;
+          claim_id: string;
+          title: string;
+          category: Database["public"]["Enums"]["donation_type"];
+          description: string | null;
+          quantity: number;
+          unit: string;
+          status: string;
+          received_at: string;
+          received_by: string;
+          created_at: string;
+          updated_at: string;
+          allocated_quantity: number;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          donation_id: string;
+          claim_id: string;
+          title: string;
+          category: Database["public"]["Enums"]["donation_type"];
+          description?: string | null;
+          quantity: number;
+          unit: string;
+          status?: string;
+          received_at?: string;
+          received_by: string;
+          created_at?: string;
+          updated_at?: string;
+          allocated_quantity?: number;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          donation_id?: string;
+          claim_id?: string;
+          title?: string;
+          category?: Database["public"]["Enums"]["donation_type"];
+          description?: string | null;
+          quantity?: number;
+          unit?: string;
+          status?: string;
+          received_at?: string;
+          received_by?: string;
+          created_at?: string;
+          updated_at?: string;
+          allocated_quantity?: number;
+        }
+        Relationships: [{"foreignKeyName":"ngo_resources_claim_id_fkey","columns":["claim_id"],"isOneToOne":false,"referencedRelation":"donation_claims","referencedColumns":["id"]},{"foreignKeyName":"ngo_resources_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},{"foreignKeyName":"ngo_resources_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"ngo_resources_received_by_fkey","columns":["received_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]}]
       }
       ngos: {
         Row: {
@@ -433,6 +529,105 @@ export type Database = {
           updated_at?: string;
         }
         Relationships: []
+      }
+      resource_allocations: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          resource_id: string;
+          beneficiary_id: string;
+          allocated_by: string;
+          quantity: number;
+          unit: string;
+          status: string;
+          notes: string | null;
+          allocated_at: string;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          resource_id: string;
+          beneficiary_id: string;
+          allocated_by: string;
+          quantity: number;
+          unit: string;
+          status?: string;
+          notes?: string | null;
+          allocated_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          resource_id?: string;
+          beneficiary_id?: string;
+          allocated_by?: string;
+          quantity?: number;
+          unit?: string;
+          status?: string;
+          notes?: string | null;
+          allocated_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"resource_allocations_allocated_by_fkey","columns":["allocated_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"resource_allocations_beneficiary_id_fkey","columns":["beneficiary_id"],"isOneToOne":false,"referencedRelation":"beneficiaries","referencedColumns":["id"]},{"foreignKeyName":"resource_allocations_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"resource_allocations_resource_id_fkey","columns":["resource_id"],"isOneToOne":false,"referencedRelation":"ngo_resources","referencedColumns":["id"]}]
+      }
+      resource_distributions: {
+        Row: {
+          id: string;
+          allocation_id: string;
+          ngo_id: string;
+          resource_id: string;
+          donation_id: string;
+          beneficiary_id: string;
+          distributed_by: string;
+          category: Database["public"]["Enums"]["donation_type"];
+          quantity: number;
+          unit: string;
+          status: string;
+          notes: string | null;
+          distributed_at: string;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          allocation_id: string;
+          ngo_id: string;
+          resource_id: string;
+          donation_id: string;
+          beneficiary_id: string;
+          distributed_by: string;
+          category: Database["public"]["Enums"]["donation_type"];
+          quantity: number;
+          unit: string;
+          status?: string;
+          notes?: string | null;
+          distributed_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          allocation_id?: string;
+          ngo_id?: string;
+          resource_id?: string;
+          donation_id?: string;
+          beneficiary_id?: string;
+          distributed_by?: string;
+          category?: Database["public"]["Enums"]["donation_type"];
+          quantity?: number;
+          unit?: string;
+          status?: string;
+          notes?: string | null;
+          distributed_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"resource_distributions_allocation_id_fkey","columns":["allocation_id"],"isOneToOne":false,"referencedRelation":"resource_allocations","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_beneficiary_id_fkey","columns":["beneficiary_id"],"isOneToOne":false,"referencedRelation":"beneficiaries","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_distributed_by_fkey","columns":["distributed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_resource_id_fkey","columns":["resource_id"],"isOneToOne":false,"referencedRelation":"ngo_resources","referencedColumns":["id"]}]
       }
       volunteer_applications: {
         Row: {
@@ -867,17 +1062,53 @@ export type Database = {
         Args: { p_token: string; p_user_id: string }
         Returns: Json
       }
+      allocate_and_distribute_resource: {
+        Args: { p_resource_id: string; p_beneficiary_id: string; p_quantity: number; p_notes?: string; p_override_duplicate?: unknown }
+        Returns: Json
+      }
+      calculate_haversine_distance: {
+        Args: { lat1: number; lon1: number; lat2: number; lon2: number }
+        Returns: number
+      }
       cancel_drive_registration: {
         Args: { p_drive_id: string }
         Returns: Json
       }
-      register_for_drive: {
-        Args: { p_drive_id: string }
+      check_beneficiary_recent_assistance: {
+        Args: { p_beneficiary_id: string; p_days?: unknown }
+        Returns: Json
+      }
+      claim_donation: {
+        Args: { p_donation_id: string; p_notes?: string }
+        Returns: Json
+      }
+      confirm_donation_receipt: {
+        Args: { p_donation_id: string }
         Returns: Json
       }
       create_ngo: {
         Args: { p_name: string; p_description?: string; p_email?: string; p_phone?: string; p_address?: string; p_latitude?: number; p_longitude?: number; p_proof_path?: string }
         Returns: { id: string; name: string; description: string | null; email: string | null; phone: string | null; address: string | null; latitude: number | null; longitude: number | null; verification_status: Database["public"]["Enums"]["ngo_verification_status"]; verification_proof_path: string | null; verification_reviewed_by: string | null; verification_reviewed_at: string | null; verification_rejection_reason: string | null; created_at: string; updated_at: string }
+      }
+      get_beneficiary_assistance_history: {
+        Args: { p_beneficiary_id: string }
+        Returns: Json
+      }
+      get_ngo_analytics_kpis: {
+        Args: { p_ngo_id: string; p_days?: unknown }
+        Returns: Json
+      }
+      get_ngo_analytics_trends: {
+        Args: { p_ngo_id: string; p_days?: unknown }
+        Returns: Json
+      }
+      get_platform_analytics_kpis: {
+        Args: { p_days?: unknown }
+        Returns: Json
+      }
+      get_platform_analytics_trends: {
+        Args: { p_days?: unknown }
+        Returns: Json
       }
       is_donation_nearby: {
         Args: { p_latitude: number; p_longitude: number; p_radius_km?: number }
@@ -902,6 +1133,10 @@ export type Database = {
       prevent_audit_logs_mutation: {
         Args: {  }
         Returns: unknown
+      }
+      register_for_drive: {
+        Args: { p_drive_id: string }
+        Returns: Json
       }
       remove_volunteer_connection: {
         Args: { p_relationship_id: string }
@@ -930,12 +1165,12 @@ export type Database = {
     }
     Enums: {
       beneficiary_status: "ACTIVE" | "INACTIVE"
-      donation_status: "ACTIVE" | "EXPIRED" | "CANCELLED"
+      donation_status: "ACTIVE" | "EXPIRED" | "CANCELLED" | "CLAIMED" | "RECEIVED"
       donation_type: "FOOD" | "CLOTHES" | "MEDICINES" | "BOOKS" | "ELECTRONICS" | "HOUSEHOLD_ITEMS" | "OTHER"
-      drive_category: "BEACH_CLEANUP" | "TREE_PLANTATION" | "FOOD_DISTRIBUTION" | "BLOOD_DONATION" | "COMMUNITY_CLEANUP" | "EDUCATION" | "MEDICAL" | "DISASTER_RELIEF" | "DONATION_DISTRIBUTION" | "OTHER"
-      drive_status: "DRAFT" | "PUBLISHED" | "REGISTRATION_CLOSED" | "ONGOING" | "COMPLETED" | "CANCELLED"
-      drive_registration_status: "REGISTERED" | "CANCELLED"
       drive_attendance_status: "PENDING" | "PRESENT" | "ABSENT"
+      drive_category: "BEACH_CLEANUP" | "TREE_PLANTATION" | "FOOD_DISTRIBUTION" | "BLOOD_DONATION" | "COMMUNITY_CLEANUP" | "EDUCATION" | "MEDICAL" | "DISASTER_RELIEF" | "DONATION_DISTRIBUTION" | "OTHER"
+      drive_registration_status: "REGISTERED" | "CANCELLED"
+      drive_status: "DRAFT" | "PUBLISHED" | "REGISTRATION_CLOSED" | "ONGOING" | "COMPLETED" | "CANCELLED"
       ngo_invitation_status: "PENDING" | "ACCEPTED" | "EXPIRED" | "CANCELLED"
       ngo_role: "NGO_ADMIN" | "NGO_MEMBER"
       ngo_verification_status: "PENDING" | "VERIFIED" | "REJECTED" | "SUSPENDED"

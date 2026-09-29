@@ -16,6 +16,9 @@ import {
   IconWorld,
   IconClipboardCheck,
   IconUsersGroup,
+  IconMapPin,
+  IconPackage,
+  IconChartBar,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -53,9 +56,20 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
           exact: true,
         },
         {
+          label: "Platform Analytics",
+          href: "/admin?tab=analytics",
+          icon: IconChartBar,
+          badge: "AI",
+        },
+        {
           label: "Platform Audit",
           href: "/admin/audit",
           icon: IconHistory,
+        },
+        {
+          label: "Geospatial Map",
+          href: "/admin/map",
+          icon: IconMapPin,
         },
       ],
     };
@@ -70,6 +84,18 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
         href: "/ngo",
         icon: IconLayoutDashboard,
         exact: true,
+      },
+      {
+        label: "Operational Analytics",
+        href: "/ngo?tab=analytics",
+        icon: IconChartBar,
+        badge: "AI",
+      },
+      {
+        label: "Geospatial Map",
+        href: "/ngo?tab=map",
+        icon: IconMapPin,
+        badge: "Live",
       },
       {
         label: "Beneficiaries",
@@ -100,6 +126,11 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
 
     items.push(
       {
+        label: "Received Resources",
+        href: "/ngo?tab=resources",
+        icon: IconPackage,
+      },
+      {
         label: "Available Donations",
         href: "/ngo?tab=donations",
         icon: IconBoxSeam,
@@ -126,6 +157,12 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
         href: "/dashboard",
         icon: IconLayoutDashboard,
         exact: true,
+      },
+      {
+        label: "Explore Map",
+        href: "/dashboard/map",
+        icon: IconMapPin,
+        badge: "Live",
       },
       {
         label: "My Volunteering",
@@ -185,6 +222,9 @@ export function SidebarNav({
     if (item.exact) {
       if (item.href === "/ngo") {
         return pathname === "/ngo" && !currentTab;
+      }
+      if (item.href === "/admin") {
+        return pathname === "/admin" && !currentTab;
       }
       return pathname === item.href;
     }

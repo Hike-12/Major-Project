@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Application error hierarchy.
  *
  * Route handlers catch these and map them to the platform's API response
@@ -48,5 +48,12 @@ export class ConflictError extends AppError {
   constructor(message = "The request conflicts with the current state.") {
     super("CONFLICT", message, 409);
     this.name = "ConflictError";
+  }
+}
+
+export class TooManyRequestsError extends AppError {
+  constructor(message = "Too many requests. Please try again later.") {
+    super("TOO_MANY_REQUESTS", message, 429);
+    this.name = "TooManyRequestsError";
   }
 }
