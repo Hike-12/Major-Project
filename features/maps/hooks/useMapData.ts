@@ -17,7 +17,7 @@ export const mapQueryKeys = {
 };
 
 const DEFAULT_FILTERS: MapFilterState = {
-  selectedLayers: ["DONATION", "NGO", "BENEFICIARY", "DISTRIBUTION", "DRIVE"],
+  selectedLayers: ["DONATION", "NGO", "BENEFICIARY", "DISTRIBUTION", "DRIVE", "SLUM"],
   searchQuery: "",
   categoryFilter: "ALL",
   radiusKm: "ALL",

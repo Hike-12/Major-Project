@@ -2,7 +2,8 @@
  * Maps & Geospatial Intelligence Layer Types.
  */
 
-export type MapEntityType = "DONATION" | "NGO" | "BENEFICIARY" | "DISTRIBUTION" | "DRIVE";
+export type MapEntityType =
+  "DONATION" | "NGO" | "BENEFICIARY" | "DISTRIBUTION" | "DRIVE" | "SLUM";
 
 export type DonationCategory =
   | "FOOD"
@@ -58,6 +59,19 @@ export interface MapPoint {
     driveCategory?: string;
     maxVolunteers?: number;
     registeredVolunteers?: number;
+    // Slum Clusters
+    clusterId?: string;
+    ward?: string;
+    village?: string;
+    taluka?: string;
+    areaSqM?: number;
+    estimatedPopulation?: number;
+    estimatedMalePopulation?: number;
+    estimatedFemalePopulation?: number;
+    estimatedSexRatio?: number;
+    populationWarning?: string;
+    geometry?: Record<string, unknown>;
+    geometryMatchStatus?: string;
   };
   actionUrl?: string;
 }
@@ -78,6 +92,7 @@ export interface MapSummaryStats {
   activeBeneficiariesCount: number;
   totalDistributionsCount: number;
   upcomingDrivesCount: number;
+  slumClustersCount: number;
 }
 
 export interface MapClusterPoint {

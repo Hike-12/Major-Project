@@ -42,6 +42,7 @@ export async function getAuthorizedMapPoints(
     "BENEFICIARY",
     "DISTRIBUTION",
     "DRIVE",
+    "SLUM",
   ];
 
   // 1. NGOs Layer
@@ -334,6 +335,71 @@ export async function getAuthorizedMapPoints(
     }
   }
 
+  // 6. Slum Clusters Layer (Public)
+  if (allowedLayers.includes("SLUM")) {
+    const { data: slums, error: slumErr } = await admin
+      .from("slum_clusters")
+      .select(
+        "id, cluster_id, slum_name, ward, village_division, taluka, shape_area_sq_m, latitude, longitude, estimated_population, estimated_male_pop, estimated_female_pop, estimated_sex_ratio, population_warning, geometry, geometry_match_status",
+      )
+      .eq("data_status", "ACTIVE")
+      .not("latitude", "is", null)
+      .not("longitude", "is", null);
+
+    if (slumErr) throw new AppError("DATABASE_ERROR", slumErr.message, 500);
+
+    for (const slum of slums || []) {
+      if (slum.latitude === null || slum.longitude === null) continue;
+
+      const distance =
+        centerLat !== undefined && centerLng !== undefined
+          ? calculateDistanceKm(centerLat, centerLng, slum.latitude, slum.longitude)
+          : undefined;
+
+      if (
+        radiusKm &&
+        radiusKm !== "ALL" &&
+        distance !== undefined &&
+        distance > radiusKm
+      ) {
+        continue;
+      }
+
+      const title = slum.slum_name || `Slum Cluster ${slum.cluster_id}`;
+      let subtitle = `Ward: ${slum.ward}`;
+      if (slum.estimated_population) {
+        subtitle += ` • Est. Pop: ${slum.estimated_population.toLocaleString()}`;
+      }
+
+      points.push({
+        id: `slum-${slum.id}`,
+        entityType: "SLUM",
+        title: title,
+        subtitle: subtitle,
+        latitude: slum.latitude,
+        longitude: slum.longitude,
+        category: "SLUM",
+        status: "ACTIVE",
+        distanceKm: distance,
+        addressSummary: `${slum.village_division || "Unknown Village"}, ${slum.taluka || "Unknown Taluka"}`,
+        metadata: {
+          clusterId: slum.cluster_id,
+          ward: slum.ward,
+          village: slum.village_division || undefined,
+          taluka: slum.taluka || undefined,
+          areaSqM: slum.shape_area_sq_m || undefined,
+          estimatedPopulation: slum.estimated_population || undefined,
+          estimatedMalePopulation: slum.estimated_male_pop || undefined,
+          estimatedFemalePopulation: slum.estimated_female_pop || undefined,
+          estimatedSexRatio: slum.estimated_sex_ratio || undefined,
+          populationWarning: slum.population_warning || undefined,
+          geometry: (slum.geometry as Record<string, unknown>) || undefined,
+          geometryMatchStatus: slum.geometry_match_status || undefined,
+        },
+      });
+    }
+  }
+
   // Apply Search Query Filter if supplied
   let filtered = points;
   if (filters.searchQuery && filters.searchQuery.trim().length > 0) {
@@ -369,7 +435,7 @@ export async function getMapSummaryStats(auth: AuthContext): Promise<MapSummaryS
   const admin = createAdminClient();
   const now = new Date().toISOString();
 
-  const [donRes, ngoRes, benRes, distRes, driveRes] = await Promise.all([
+  const [donRes, ngoRes, benRes, distRes, driveRes, slumRes] = await Promise.all([
     admin
       .from("donations")
       .select("id", { count: "exact", head: true })
@@ -397,6 +463,10 @@ export async function getMapSummaryStats(auth: AuthContext): Promise<MapSummaryS
       .select("id", { count: "exact", head: true })
       .eq("status", "PUBLISHED")
       .gte("event_date", now.split("T")[0]),
+    admin
+      .from("slum_clusters")
+      .select("id", { count: "exact", head: true })
+      .eq("data_status", "ACTIVE"),
   ]);
 
   return {
@@ -405,5 +475,6 @@ export async function getMapSummaryStats(auth: AuthContext): Promise<MapSummaryS
     activeBeneficiariesCount: benRes.count || 0,
     totalDistributionsCount: distRes.count || 0,
     upcomingDrivesCount: driveRes.count || 0,
+    slumClustersCount: slumRes.count || 0,
   };
 }

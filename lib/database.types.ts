@@ -629,6 +629,90 @@ export type Database = {
         }
         Relationships: [{"foreignKeyName":"resource_distributions_allocation_id_fkey","columns":["allocation_id"],"isOneToOne":false,"referencedRelation":"resource_allocations","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_beneficiary_id_fkey","columns":["beneficiary_id"],"isOneToOne":false,"referencedRelation":"beneficiaries","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_distributed_by_fkey","columns":["distributed_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]},{"foreignKeyName":"resource_distributions_resource_id_fkey","columns":["resource_id"],"isOneToOne":false,"referencedRelation":"ngo_resources","referencedColumns":["id"]}]
       }
+      slum_clusters: {
+        Row: {
+          id: string;
+          cluster_id: string;
+          slum_name: string | null;
+          ward: string;
+          village_division: string | null;
+          taluka: string | null;
+          shape_area_sq_m: number | null;
+          shape_area_acres: number | null;
+          latitude: number;
+          longitude: number;
+          coordinate_source: string | null;
+          estimated_population: number | null;
+          estimated_male_pop: number | null;
+          estimated_female_pop: number | null;
+          estimated_sex_ratio: number | null;
+          population_method: string | null;
+          population_year: string | null;
+          population_warning: string | null;
+          data_status: string;
+          created_at: string;
+          updated_at: string;
+          geometry: Json | null;
+          geometry_source: string | null;
+          geometry_year: string | null;
+          geometry_match_status: string | null;
+        }
+        Insert: {
+          id?: string;
+          cluster_id: string;
+          slum_name?: string | null;
+          ward: string;
+          village_division?: string | null;
+          taluka?: string | null;
+          shape_area_sq_m?: number | null;
+          shape_area_acres?: number | null;
+          latitude: number;
+          longitude: number;
+          coordinate_source?: string | null;
+          estimated_population?: number | null;
+          estimated_male_pop?: number | null;
+          estimated_female_pop?: number | null;
+          estimated_sex_ratio?: number | null;
+          population_method?: string | null;
+          population_year?: string | null;
+          population_warning?: string | null;
+          data_status?: string;
+          created_at?: string;
+          updated_at?: string;
+          geometry?: Json | null;
+          geometry_source?: string | null;
+          geometry_year?: string | null;
+          geometry_match_status?: string | null;
+        }
+        Update: {
+          id?: string;
+          cluster_id?: string;
+          slum_name?: string | null;
+          ward?: string;
+          village_division?: string | null;
+          taluka?: string | null;
+          shape_area_sq_m?: number | null;
+          shape_area_acres?: number | null;
+          latitude?: number;
+          longitude?: number;
+          coordinate_source?: string | null;
+          estimated_population?: number | null;
+          estimated_male_pop?: number | null;
+          estimated_female_pop?: number | null;
+          estimated_sex_ratio?: number | null;
+          population_method?: string | null;
+          population_year?: string | null;
+          population_warning?: string | null;
+          data_status?: string;
+          created_at?: string;
+          updated_at?: string;
+          geometry?: Json | null;
+          geometry_source?: string | null;
+          geometry_year?: string | null;
+          geometry_match_status?: string | null;
+        }
+        Relationships: []
+      }
       volunteer_applications: {
         Row: {
           id: string;

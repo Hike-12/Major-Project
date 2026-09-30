@@ -10,6 +10,7 @@ import {
   IconUsers,
   IconTruckDelivery,
   IconWorld,
+  IconHome2,
 } from "@tabler/icons-react";
 import { useMapData } from "../hooks/useMapData";
 import { MapContainer } from "./MapContainer";
@@ -111,7 +112,7 @@ export function GeospatialIntelligenceView({
 
       {/* KPI Stats Ribbon */}
       {stats && (
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
             <div className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600">
               <IconGift size={18} />
@@ -181,6 +182,20 @@ export function GeospatialIntelligenceView({
               </div>
             </div>
           </div>
+
+          <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5 col-span-2 sm:col-span-1">
+            <div className="p-1.5 rounded-md bg-rose-500/10 text-rose-600">
+              <IconHome2 size={18} />
+            </div>
+            <div>
+              <div className="text-base font-bold text-foreground leading-tight">
+                {stats.slumClustersCount}
+              </div>
+              <div className="text-[10px] uppercase font-semibold text-muted-foreground">
+                Slum Clusters
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
@@ -195,7 +210,18 @@ export function GeospatialIntelligenceView({
       />
 
       {/* Layer Toggles */}
-      <MapLegend selectedLayers={filters.selectedLayers} onToggleLayer={toggleLayer} />
+      <MapLegend
+        selectedLayers={filters.selectedLayers}
+        onToggleLayer={toggleLayer}
+        counts={{
+          donations: stats?.availableDonationsCount,
+          ngos: stats?.verifiedNgosCount,
+          beneficiaries: stats?.activeBeneficiariesCount,
+          distributions: stats?.totalDistributionsCount,
+          drives: stats?.upcomingDrivesCount,
+          slums: stats?.slumClustersCount,
+        }}
+      />
 
       {/* Main Split Layout: Map + Synchronized List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start min-h-[500px]">

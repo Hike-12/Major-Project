@@ -7,7 +7,7 @@ export const MapFilterQuerySchema = z.object({
     .transform((val) =>
       val
         ? (val.split(",") as (
-            "DONATION" | "NGO" | "BENEFICIARY" | "DISTRIBUTION" | "DRIVE"
+            "DONATION" | "NGO" | "BENEFICIARY" | "DISTRIBUTION" | "DRIVE" | "SLUM"
           )[])
         : undefined,
     ),
