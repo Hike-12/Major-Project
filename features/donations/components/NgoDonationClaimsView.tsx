@@ -8,9 +8,12 @@ import {
   IconUser,
   IconClock,
   IconRefresh,
+  IconSparkles,
+  IconTruck,
 } from "@tabler/icons-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { NgoReceiptModal, type DonationClaim } from "./NgoReceiptModal";
+import { DonationCollectorRecommendationModal } from "@/features/assignments";
 
 const formatDate = (value: string): string =>
   new Date(value).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
@@ -28,6 +31,9 @@ export function NgoDonationClaimsView({
   isAdmin,
 }: NgoDonationClaimsViewProps): React.JSX.Element {
   const [selectedClaim, setSelectedClaim] = useState<DonationClaim | null>(null);
+  const [recommendationDonationId, setRecommendationDonationId] = useState<string | null>(
+    null,
+  );
   const queryClient = useQueryClient();
 
   const claims = useQuery({
@@ -43,6 +49,7 @@ export function NgoDonationClaimsView({
   const handleReceiptSuccess = () => {
     void queryClient.invalidateQueries({ queryKey: ["ngo-donation-claims"] });
     void queryClient.invalidateQueries({ queryKey: ["ngo-resources"] });
+    void queryClient.invalidateQueries({ queryKey: ["member-assignments"] });
   };
 
   if (claims.isLoading) {
@@ -113,6 +120,8 @@ export function NgoDonationClaimsView({
         {claims.data.map((claim) => {
           const d = claim.donation;
           const isPending = claim.status === "CLAIMED";
+          const activeAssignment = claim.active_assignment;
+
           return (
             <article
               key={claim.id}
@@ -144,15 +153,45 @@ export function NgoDonationClaimsView({
                 </div>
 
                 {isAdmin && isPending && (
-                  <button
-                    onClick={() => setSelectedClaim(claim)}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-                  >
-                    <IconPackage size={14} />
-                    Confirm Receipt
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      onClick={() => setRecommendationDonationId(claim.donation_id)}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-primary/30 bg-card px-3.5 text-xs font-semibold text-primary hover:bg-primary/5 transition-colors shadow-xs"
+                    >
+                      <IconSparkles size={14} />
+                      AI Assign Collector
+                    </button>
+                    <button
+                      onClick={() => setSelectedClaim(claim)}
+                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-xs"
+                    >
+                      <IconPackage size={14} />
+                      Confirm Receipt
+                    </button>
+                  </div>
                 )}
               </div>
+
+              {/* Assigned Collector Banner if active */}
+              {activeAssignment && (
+                <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50/60 p-2.5 text-xs text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-300 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <IconTruck
+                      size={14}
+                      className="text-emerald-600 dark:text-emerald-400"
+                    />
+                    <span>
+                      Assigned Collector:{" "}
+                      <strong>
+                        {activeAssignment.assigned_to_profile?.full_name || "Team Member"}
+                      </strong>
+                    </span>
+                  </div>
+                  <span className="rounded bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 text-[10px] font-bold uppercase">
+                    {activeAssignment.status.replace("_", " ")}
+                  </span>
+                </div>
+              )}
 
               <div className="mt-3 grid gap-1.5 text-xs text-muted-foreground sm:grid-cols-2">
                 {claim.claimed_by_profile && (
@@ -182,6 +221,13 @@ export function NgoDonationClaimsView({
         isOpen={selectedClaim !== null}
         onClose={() => setSelectedClaim(null)}
         onReceiptSuccess={handleReceiptSuccess}
+      />
+
+      <DonationCollectorRecommendationModal
+        donationId={recommendationDonationId}
+        isOpen={recommendationDonationId !== null}
+        onClose={() => setRecommendationDonationId(null)}
+        onAssigned={() => void claims.refetch()}
       />
     </>
   );

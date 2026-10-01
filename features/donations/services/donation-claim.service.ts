@@ -195,7 +195,35 @@ export async function listNgoClaims(ngoId: string) {
     .order("claimed_at", { ascending: false });
 
   if (error) throw new AppError("DATABASE_ERROR", error.message, 500);
-  return data || [];
+
+  const donationIds = (data || []).map((c) => c.donation_id);
+  const { data: assignments } = donationIds.length
+    ? await admin
+        .from("member_assignments")
+        .select(
+          `
+          id,
+          donation_id,
+          assigned_to,
+          status,
+          assigned_to_profile:profiles!member_assignments_assigned_to_fkey (
+            id,
+            full_name
+          )
+        `,
+        )
+        .in("donation_id", donationIds)
+        .in("status", ["ASSIGNED", "IN_PROGRESS", "COMPLETED"])
+    : { data: [] };
+
+  const assignmentByDonation = new Map(
+    (assignments || []).map((a) => [a.donation_id, a]),
+  );
+
+  return (data || []).map((claim) => ({
+    ...claim,
+    active_assignment: assignmentByDonation.get(claim.donation_id) || null,
+  }));
 }
 
 /**

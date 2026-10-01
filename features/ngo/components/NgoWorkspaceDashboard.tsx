@@ -23,6 +23,7 @@ import { GeospatialIntelligenceView } from "@/features/maps";
 import { NgoAnalyticsDashboard } from "@/features/analytics";
 import { AnomalyAlertBanner } from "@/features/intelligence";
 import { MemberAvailabilityDashboard, AvailabilityToggle } from "@/features/availability";
+import { MemberAssignmentsView } from "@/features/assignments";
 
 interface NgoOverviewDashboardProps {
   ngo: NonNullable<ReturnType<typeof useAuth>["ngo"]>;
@@ -43,8 +44,11 @@ function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Ele
         </p>
       </div>
 
-      {/* Member Availability Toggle */}
-      <AvailabilityToggle />
+      {/* Member Availability Toggle & Active Assignments */}
+      <div className="space-y-4">
+        <AvailabilityToggle />
+        <MemberAssignmentsView />
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Profile Card */}

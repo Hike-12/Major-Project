@@ -29,6 +29,13 @@ export interface DonationClaim {
   } | null;
   claimed_by_profile: { id: string; full_name: string } | null;
   received_by_profile: { id: string; full_name: string } | null;
+  active_assignment?: {
+    id: string;
+    donation_id: string;
+    assigned_to: string;
+    status: string;
+    assigned_to_profile?: { id: string; full_name: string } | null;
+  } | null;
 }
 
 interface NgoReceiptModalProps {

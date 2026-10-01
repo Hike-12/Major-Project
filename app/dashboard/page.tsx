@@ -15,6 +15,7 @@ import {
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { AvailabilityToggle } from "@/features/availability";
+import { MemberAssignmentsView } from "@/features/assignments";
 
 export default function DashboardPage(): React.JSX.Element {
   const { profile, ngo, isPlatformAdmin, isNgoUser } = useAuth();
@@ -92,8 +93,9 @@ export default function DashboardPage(): React.JSX.Element {
 
       {/* Availability Toggle — for volunteers and NGO members */}
       {!isPlatformAdmin && (
-        <div className="mb-2">
+        <div className="space-y-4 mb-2">
           <AvailabilityToggle />
+          <MemberAssignmentsView />
         </div>
       )}
 

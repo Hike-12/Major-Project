@@ -395,6 +395,69 @@ export type Database = {
         }
         Relationships: [{"foreignKeyName":"member_availability_user_id_fkey","columns":["user_id"],"isOneToOne":true,"referencedRelation":"profiles","referencedColumns":["id"]}]
       }
+      member_assignments: {
+        Row: {
+          id: string;
+          ngo_id: string;
+          assigned_to: string;
+          assigned_by: string;
+          assignment_type: "DONATION_COLLECTION" | "DRIVE_TASK";
+          donation_id: string | null;
+          drive_id: string | null;
+          status: "ASSIGNED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+          notes: string | null;
+          scheduled_date: string | null;
+          scheduled_start_time: string | null;
+          scheduled_end_time: string | null;
+          started_at: string | null;
+          completed_at: string | null;
+          created_at: string;
+          updated_at: string;
+        }
+        Insert: {
+          id?: string;
+          ngo_id: string;
+          assigned_to: string;
+          assigned_by: string;
+          assignment_type: "DONATION_COLLECTION" | "DRIVE_TASK";
+          donation_id?: string | null;
+          drive_id?: string | null;
+          status?: "ASSIGNED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+          notes?: string | null;
+          scheduled_date?: string | null;
+          scheduled_start_time?: string | null;
+          scheduled_end_time?: string | null;
+          started_at?: string | null;
+          completed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Update: {
+          id?: string;
+          ngo_id?: string;
+          assigned_to?: string;
+          assigned_by?: string;
+          assignment_type?: "DONATION_COLLECTION" | "DRIVE_TASK";
+          donation_id?: string | null;
+          drive_id?: string | null;
+          status?: "ASSIGNED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+          notes?: string | null;
+          scheduled_date?: string | null;
+          scheduled_start_time?: string | null;
+          scheduled_end_time?: string | null;
+          started_at?: string | null;
+          completed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        }
+        Relationships: [
+          {"foreignKeyName":"member_assignments_assigned_by_fkey","columns":["assigned_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},
+          {"foreignKeyName":"member_assignments_assigned_to_fkey","columns":["assigned_to"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},
+          {"foreignKeyName":"member_assignments_donation_id_fkey","columns":["donation_id"],"isOneToOne":false,"referencedRelation":"donations","referencedColumns":["id"]},
+          {"foreignKeyName":"member_assignments_drive_id_fkey","columns":["drive_id"],"isOneToOne":false,"referencedRelation":"drives","referencedColumns":["id"]},
+          {"foreignKeyName":"member_assignments_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}
+        ]
+      }
       ngo_members: {
         Row: {
           ngo_id: string;
@@ -1258,6 +1321,18 @@ export type Database = {
       }
       review_solo_volunteer_application: {
         Args: { p_application_id: string; p_decision: string; p_review_notes?: string }
+        Returns: Json
+      }
+      assign_donation_collector: {
+        Args: { p_donation_id: string; p_member_user_id: string; p_notes?: string }
+        Returns: Json
+      }
+      assign_drive_volunteers: {
+        Args: { p_drive_id: string; p_volunteer_user_ids: string[]; p_notes?: string }
+        Returns: Json
+      }
+      update_member_assignment_status: {
+        Args: { p_assignment_id: string; p_status: string; p_notes?: string }
         Returns: Json
       }
       set_member_availability: {
