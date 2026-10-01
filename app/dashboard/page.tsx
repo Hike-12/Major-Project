@@ -14,6 +14,7 @@ import {
 } from "@tabler/icons-react";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
+import { AvailabilityToggle } from "@/features/availability";
 
 export default function DashboardPage(): React.JSX.Element {
   const { profile, ngo, isPlatformAdmin, isNgoUser } = useAuth();
@@ -88,6 +89,13 @@ export default function DashboardPage(): React.JSX.Element {
           )}
         </div>
       </div>
+
+      {/* Availability Toggle — for volunteers and NGO members */}
+      {!isPlatformAdmin && (
+        <div className="mb-2">
+          <AvailabilityToggle />
+        </div>
+      )}
 
       {/* Activity & Participation Overview Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">

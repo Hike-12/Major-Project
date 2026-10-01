@@ -23,6 +23,8 @@ export interface NgoMemberItem {
   email: string;
   role: "NGO_ADMIN" | "NGO_MEMBER" | "VOLUNTEER";
   createdAt: string;
+  /** Current online/offline status from member_availability table. */
+  isOnline?: boolean;
   volunteerDetails?: {
     relationshipId: string;
     phone: string;
@@ -102,6 +104,19 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
   const { data: usersData } = await admin.auth.admin.listUsers();
   const emailMap = new Map((usersData?.users || []).map((u) => [u.id, u.email]));
 
+  // Fetch availability for all formal members in one query
+  const formalUserIds = (members || []).map((m) => m.user_id);
+  const { data: availabilityRows } =
+    formalUserIds.length > 0
+      ? await admin
+          .from("member_availability")
+          .select("user_id, is_online")
+          .in("user_id", formalUserIds)
+      : { data: [] };
+  const onlineMap = new Map(
+    (availabilityRows || []).map((r) => [r.user_id, r.is_online]),
+  );
+
   const teamMembers: NgoMemberItem[] = (members || []).map((m) => {
     const profile = Array.isArray(m.profiles) ? m.profiles[0] : m.profiles;
     return {
@@ -110,6 +125,7 @@ export async function listNgoMembers(ngoId: string): Promise<NgoMembersResult> {
       email: emailMap.get(m.user_id) || "—",
       role: m.role,
       createdAt: m.created_at,
+      isOnline: onlineMap.get(m.user_id) ?? false,
     };
   });
 

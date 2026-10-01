@@ -377,6 +377,24 @@ export type Database = {
         }
         Relationships: [{"foreignKeyName":"ngo_invitations_invited_by_fkey","columns":["invited_by"],"isOneToOne":false,"referencedRelation":"profiles","referencedColumns":["id"]},{"foreignKeyName":"ngo_invitations_ngo_id_fkey","columns":["ngo_id"],"isOneToOne":false,"referencedRelation":"ngos","referencedColumns":["id"]}]
       }
+      member_availability: {
+        Row: {
+          user_id: string;
+          is_online: boolean;
+          updated_at: string;
+        }
+        Insert: {
+          user_id: string;
+          is_online?: boolean;
+          updated_at?: string;
+        }
+        Update: {
+          user_id?: string;
+          is_online?: boolean;
+          updated_at?: string;
+        }
+        Relationships: [{"foreignKeyName":"member_availability_user_id_fkey","columns":["user_id"],"isOneToOne":true,"referencedRelation":"profiles","referencedColumns":["id"]}]
+      }
       ngo_members: {
         Row: {
           ngo_id: string;
@@ -1158,8 +1176,16 @@ export type Database = {
         Args: { p_application_id: string; p_decision: string; p_review_notes?: string }
         Returns: Json
       }
+      set_member_availability: {
+        Args: { p_is_online: boolean }
+        Returns: undefined
+      }
+      get_member_is_online: {
+        Args: { p_user_id: string }
+        Returns: boolean
+      }
       user_ngo_id: {
-        Args: {  }
+        Args: Record<PropertyKey, never>
         Returns: string
       }
     }

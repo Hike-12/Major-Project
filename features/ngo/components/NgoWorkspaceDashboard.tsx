@@ -9,6 +9,7 @@ import {
   IconMail,
   IconMapPin,
   IconChartBar,
+  IconWifi,
 } from "@tabler/icons-react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/features/auth/hooks/useAuth";
@@ -21,6 +22,7 @@ import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
 import { GeospatialIntelligenceView } from "@/features/maps";
 import { NgoAnalyticsDashboard } from "@/features/analytics";
 import { AnomalyAlertBanner } from "@/features/intelligence";
+import { MemberAvailabilityDashboard, AvailabilityToggle } from "@/features/availability";
 
 interface NgoOverviewDashboardProps {
   ngo: NonNullable<ReturnType<typeof useAuth>["ngo"]>;
@@ -40,6 +42,9 @@ function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Ele
           verification status.
         </p>
       </div>
+
+      {/* Member Availability Toggle */}
+      <AvailabilityToggle />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Profile Card */}
@@ -191,6 +196,29 @@ function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Ele
             </Link>
           )}
 
+          {ngo.role === "NGO_ADMIN" && (
+            <Link
+              href="/ngo?tab=availability"
+              className="flex flex-col justify-between p-4 rounded-md border border-emerald-200/60 bg-emerald-50/40 hover:bg-emerald-50/80 dark:border-emerald-800/40 dark:bg-emerald-900/10 dark:hover:bg-emerald-900/20 transition-colors text-xs"
+            >
+              <div>
+                <p className="font-semibold text-foreground flex items-center gap-1.5">
+                  <IconWifi
+                    size={14}
+                    className="text-emerald-600 dark:text-emerald-400"
+                  />
+                  <span>Member Availability</span>
+                </p>
+                <p className="text-[11px] text-muted-foreground mt-1 leading-snug">
+                  See who is online and available for task and drive assignments.
+                </p>
+              </div>
+              <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold mt-3 inline-block">
+                View Availability &rarr;
+              </span>
+            </Link>
+          )}
+
           <Link
             href="/ngo?tab=donations"
             className="flex flex-col justify-between p-4 rounded-md border border-border/80 bg-muted/10 hover:bg-muted/30 transition-colors text-xs"
@@ -224,19 +252,21 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
         ? "analytics"
         : tabParam === "members"
           ? "members"
-          : tabParam === "volunteers" && isNgoAdmin
-            ? "volunteers"
-            : tabParam === "group-volunteers" && isNgoAdmin
-              ? "group-volunteers"
-              : tabParam === "donations"
-                ? "donations"
-                : tabParam === "resources"
-                  ? "resources"
-                  : tabParam === "drives" && isNgoAdmin
-                    ? "drives"
-                    : tabParam === "beneficiaries"
-                      ? "beneficiaries"
-                      : "overview";
+          : tabParam === "availability" && isNgoAdmin
+            ? "availability"
+            : tabParam === "volunteers" && isNgoAdmin
+              ? "volunteers"
+              : tabParam === "group-volunteers" && isNgoAdmin
+                ? "group-volunteers"
+                : tabParam === "donations"
+                  ? "donations"
+                  : tabParam === "resources"
+                    ? "resources"
+                    : tabParam === "drives" && isNgoAdmin
+                      ? "drives"
+                      : tabParam === "beneficiaries"
+                        ? "beneficiaries"
+                        : "overview";
 
   return (
     <div className="space-y-6">
@@ -253,6 +283,8 @@ export function NgoWorkspaceDashboard(): React.JSX.Element {
             />
           ) : activeTab === "analytics" ? (
             <NgoAnalyticsDashboard ngoId={ngo.id} ngoName={ngo.name} />
+          ) : activeTab === "availability" ? (
+            <MemberAvailabilityDashboard />
           ) : activeTab === "beneficiaries" ? (
             <BeneficiaryListView />
           ) : activeTab === "members" ? (

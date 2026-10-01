@@ -10,6 +10,7 @@ import {
   IconUserMinus,
 } from "@tabler/icons-react";
 import { MemberDetailGrid, volunteerSections } from "./MemberDetailGrid";
+import { MemberStatusBadge } from "@/features/availability/components/MemberStatusBadge";
 
 export interface MemberItem {
   userId: string;
@@ -17,6 +18,8 @@ export interface MemberItem {
   email: string;
   role: "NGO_ADMIN" | "NGO_MEMBER" | "VOLUNTEER";
   createdAt: string;
+  /** Optional: persisted online/offline status from member_availability */
+  isOnline?: boolean;
   volunteerDetails?: {
     relationshipId: string;
     phone: string;
@@ -99,6 +102,9 @@ export function ActiveMembersSection({
                     <span className="text-xs text-muted-foreground hidden md:inline">
                       Joined {new Date(m.createdAt).toLocaleDateString()}
                     </span>
+                    {m.isOnline !== undefined && (
+                      <MemberStatusBadge isOnline={m.isOnline} />
+                    )}
                     {isVolunteer ? (
                       <button
                         type="button"

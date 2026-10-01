@@ -19,6 +19,7 @@ import {
   IconMapPin,
   IconPackage,
   IconChartBar,
+  IconWifi,
 } from "@tabler/icons-react";
 import type { AuthMeData } from "@/features/auth/hooks/useAuth";
 
@@ -120,6 +121,12 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
           label: "Group Applications",
           href: "/ngo?tab=group-volunteers",
           icon: IconUsersGroup,
+        },
+        {
+          label: "Member Availability",
+          href: "/ngo?tab=availability",
+          icon: IconWifi,
+          badge: "Live",
         },
       );
     }
