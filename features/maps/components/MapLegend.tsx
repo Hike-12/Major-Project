@@ -8,6 +8,7 @@ import {
   IconTruckDelivery,
   IconWorld,
   IconCheck,
+  IconHome2,
 } from "@tabler/icons-react";
 import type { MapEntityType } from "../types/map.types";
 
@@ -20,6 +21,7 @@ interface MapLegendProps {
     beneficiaries?: number;
     distributions?: number;
     drives?: number;
+    slums?: number;
   };
 }
 
@@ -59,6 +61,12 @@ const LAYERS: {
     color: "bg-teal-500",
     icon: IconWorld,
   },
+  {
+    id: "SLUM",
+    label: "Slum Clusters",
+    color: "bg-rose-500",
+    icon: IconHome2,
+  },
 ];
 
 export function MapLegend({
@@ -78,6 +86,8 @@ export function MapLegend({
         return counts.distributions;
       case "DRIVE":
         return counts.drives;
+      case "SLUM":
+        return counts.slums;
     }
   };
 

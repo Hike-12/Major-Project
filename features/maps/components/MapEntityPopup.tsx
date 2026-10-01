@@ -10,6 +10,8 @@ import {
   IconPackage,
   IconUser,
   IconBuildingCommunity,
+  IconIdBadge2,
+  IconChartPie,
 } from "@tabler/icons-react";
 import type { MapPoint } from "../types/map.types";
 import { formatDistance } from "../utils/geo.utils";
@@ -95,6 +97,67 @@ export function MapEntityPopup({ point }: MapEntityPopupProps): React.JSX.Elemen
             <span>
               Until: {new Date(point.metadata.availableUntil).toLocaleDateString()}
             </span>
+          </div>
+        )}
+
+        {/* Slum-specific Metadata */}
+        {point.metadata.clusterId && (
+          <div className="flex items-center gap-1.5 text-foreground font-medium">
+            <IconIdBadge2 size={14} className="shrink-0 text-rose-600" />
+            <span>Cluster ID: {point.metadata.clusterId}</span>
+          </div>
+        )}
+
+        {point.metadata.estimatedPopulation && (
+          <div className="space-y-1.5 mt-1 pt-1 border-t border-border/40">
+            <div className="flex items-center justify-between text-[11px]">
+              <span className="font-semibold text-foreground">Est. Population:</span>
+              <span className="font-bold text-foreground">
+                {point.metadata.estimatedPopulation.toLocaleString()}
+              </span>
+            </div>
+
+            {point.metadata.areaSqM && (
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-medium text-muted-foreground">Area:</span>
+                <span>{(point.metadata.areaSqM / 10000).toFixed(2)} hectares</span>
+              </div>
+            )}
+
+            {(point.metadata.estimatedMalePopulation ||
+              point.metadata.estimatedFemalePopulation ||
+              point.metadata.estimatedSexRatio) && (
+              <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+                {point.metadata.estimatedMalePopulation && (
+                  <div className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-blue-400" />
+                    <span>
+                      M: {point.metadata.estimatedMalePopulation.toLocaleString()}
+                    </span>
+                  </div>
+                )}
+                {point.metadata.estimatedFemalePopulation && (
+                  <div className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-pink-400" />
+                    <span>
+                      F: {point.metadata.estimatedFemalePopulation.toLocaleString()}
+                    </span>
+                  </div>
+                )}
+                {point.metadata.estimatedSexRatio && (
+                  <div className="flex items-center gap-1 border-l border-border/50 pl-2 ml-1">
+                    <span>Ratio: {point.metadata.estimatedSexRatio}/1000</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {point.metadata.populationWarning && (
+              <div className="flex items-start gap-1 mt-1 text-[9px] text-amber-600/90 leading-tight">
+                <IconChartPie size={11} className="shrink-0 mt-0.5" />
+                <span className="italic">{point.metadata.populationWarning}</span>
+              </div>
+            )}
           </div>
         )}
       </div>

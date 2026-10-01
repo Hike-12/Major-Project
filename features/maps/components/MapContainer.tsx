@@ -123,22 +123,44 @@ export function MapContainer({
         const isSelected = point.id === selectedPointId;
         const config = getEntityConfig(point.entityType);
 
-        const customIcon = L.divIcon({
-          html: createCustomMarkerHtml(
-            point.entityType,
-            isSelected,
-            Boolean(point.isApproximateLocation),
-          ),
-          className: "custom-leaflet-marker",
-          iconSize: [36, 36],
-          iconAnchor: [18, 36],
-          popupAnchor: [0, -36],
-        });
+        let mapLayer: L.Layer;
+        let isPolygon = false;
 
-        const marker = L.marker([point.latitude, point.longitude], {
-          icon: customIcon,
-          title: point.title,
-        });
+        if (
+          point.entityType === "SLUM" &&
+          point.metadata.geometryMatchStatus === "EXACT_CLUSTER_ID_MATCH" &&
+          point.metadata.geometry
+        ) {
+          isPolygon = true;
+          mapLayer = L.geoJSON(
+            point.metadata.geometry as unknown as import("geojson").GeoJsonObject,
+            {
+              style: {
+                color: "#be123c",
+                weight: 2,
+                fillColor: "#e11d48",
+                fillOpacity: 0.4,
+              },
+            },
+          );
+        } else {
+          const customIcon = L.divIcon({
+            html: createCustomMarkerHtml(
+              point.entityType,
+              isSelected,
+              Boolean(point.isApproximateLocation),
+            ),
+            className: "custom-leaflet-marker",
+            iconSize: [36, 36],
+            iconAnchor: [18, 36],
+            popupAnchor: [0, -36],
+          });
+
+          mapLayer = L.marker([point.latitude, point.longitude], {
+            icon: customIcon,
+            title: point.title,
+          });
+        }
 
         // Construct Rich Popup Content
         const popupHtml = `
@@ -172,6 +194,52 @@ export function MapContainer({
               📍 ${point.addressSummary}
             </div>
             ${
+              point.metadata.clusterId
+                ? `
+                <div style="margin-bottom: 10px; font-size: 11px; color: #334155; border-top: 1px solid #e2e8f0; padding-top: 6px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span style="font-weight: 600;">Cluster ID:</span>
+                    <span>${point.metadata.clusterId}</span>
+                  </div>
+                  ${
+                    point.metadata.estimatedPopulation
+                      ? `
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span style="font-weight: 600;">Est. Population:</span>
+                    <span>${point.metadata.estimatedPopulation.toLocaleString()}</span>
+                  </div>`
+                      : ""
+                  }
+                  ${
+                    point.metadata.areaSqM
+                      ? `
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span style="color: #64748b;">Area:</span>
+                    <span>${(point.metadata.areaSqM / 10000).toFixed(2)} ha</span>
+                  </div>`
+                      : ""
+                  }
+                  ${
+                    point.metadata.estimatedSexRatio
+                      ? `
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span style="color: #64748b;">Est. Sex Ratio:</span>
+                    <span>${point.metadata.estimatedSexRatio}/1000</span>
+                  </div>`
+                      : ""
+                  }
+                  ${
+                    point.metadata.populationWarning
+                      ? `
+                  <div style="font-size: 9px; color: #b45309; font-style: italic; margin-top: 4px; line-height: 1.2;">
+                    ${point.metadata.populationWarning}
+                  </div>`
+                      : ""
+                  }
+                </div>`
+                : ""
+            }
+            ${
               point.actionUrl
                 ? `<a href="${point.actionUrl}" style="display: block; text-align: center; background: #2563eb; color: #ffffff; text-decoration: none; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 6px;">
                     View in Workspace &rarr;
@@ -181,17 +249,27 @@ export function MapContainer({
           </div>
         `;
 
-        marker.bindPopup(popupHtml, { maxWidth: 300 });
+        mapLayer.bindPopup(popupHtml, { maxWidth: 300 });
 
-        marker.on("click", () => {
+        mapLayer.on("click", () => {
           onSelectPoint(point);
         });
 
-        markersGroup.addLayer(marker);
-        bounds.extend([point.latitude, point.longitude]);
+        markersGroup.addLayer(mapLayer);
+
+        if (isPolygon) {
+          bounds.extend((mapLayer as L.GeoJSON).getBounds());
+        } else {
+          bounds.extend([point.latitude, point.longitude]);
+        }
 
         if (isSelected) {
-          marker.openPopup();
+          if (isPolygon) {
+            // For GeoJSON layers, open popup on the center
+            mapLayer.openPopup((mapLayer as L.GeoJSON).getBounds().getCenter());
+          } else {
+            mapLayer.openPopup();
+          }
         }
       }
 
