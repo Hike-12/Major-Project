@@ -19,7 +19,7 @@ export function AvailabilityToggle(): React.JSX.Element {
 
   if (isLoading) {
     return (
-      <div className="rounded-xl border border-border bg-card p-5 shadow-2xs animate-pulse">
+      <div className="rounded-xl border border-border bg-card p-4 shadow-2xs animate-pulse">
         <div className="h-4 w-32 rounded bg-muted mb-3" />
         <div className="h-9 w-full rounded-lg bg-muted" />
       </div>
@@ -34,7 +34,7 @@ export function AvailabilityToggle(): React.JSX.Element {
     : null;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 shadow-2xs space-y-4">
+    <div className="rounded-xl border border-border bg-card p-4 shadow-2xs space-y-3">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
