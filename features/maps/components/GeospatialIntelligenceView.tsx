@@ -25,6 +25,9 @@ interface GeospatialIntelligenceViewProps {
   contextDescription?: string;
 }
 
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import type { MapEntityType } from "../types/map.types";
+
 export function GeospatialIntelligenceView({
   initialCenterLat,
   initialCenterLng,
@@ -32,6 +35,16 @@ export function GeospatialIntelligenceView({
   contextDescription = "Visualize active donations, verified NGOs, beneficiary need, and relief distribution across regions.",
 }: GeospatialIntelligenceViewProps): React.JSX.Element {
   const [viewMode, setViewMode] = useState<"split" | "map" | "list">("split");
+  const { isPlatformAdmin, isNgoUser } = useAuth();
+  const isPrivileged = isPlatformAdmin || isNgoUser;
+
+  const allowedLayers: MapEntityType[] = React.useMemo(
+    () =>
+      isPrivileged
+        ? ["DONATION", "NGO", "BENEFICIARY", "DISTRIBUTION", "DRIVE", "SLUM"]
+        : ["NGO", "DRIVE", "SLUM"],
+    [isPrivileged],
+  );
 
   const {
     points,
@@ -54,6 +67,7 @@ export function GeospatialIntelligenceView({
   } = useMapData({
     centerLat: initialCenterLat,
     centerLng: initialCenterLng,
+    selectedLayers: allowedLayers,
   });
 
   return (
@@ -113,19 +127,49 @@ export function GeospatialIntelligenceView({
       {/* KPI Stats Ribbon */}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
-            <div className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600">
-              <IconGift size={18} />
-            </div>
-            <div>
-              <div className="text-base font-bold text-foreground leading-tight">
-                {stats.availableDonationsCount}
+          {isPrivileged && (
+            <>
+              <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
+                <div className="p-1.5 rounded-md bg-emerald-500/10 text-emerald-600">
+                  <IconGift size={18} />
+                </div>
+                <div>
+                  <div className="text-base font-bold text-foreground leading-tight">
+                    {stats.availableDonationsCount}
+                  </div>
+                  <div className="text-[10px] uppercase font-semibold text-muted-foreground">
+                    Donations
+                  </div>
+                </div>
               </div>
-              <div className="text-[10px] uppercase font-semibold text-muted-foreground">
-                Donations
+              <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
+                <div className="p-1.5 rounded-md bg-amber-500/10 text-amber-600">
+                  <IconUsers size={18} />
+                </div>
+                <div>
+                  <div className="text-base font-bold text-foreground leading-tight">
+                    {stats.activeBeneficiariesCount}
+                  </div>
+                  <div className="text-[10px] uppercase font-semibold text-muted-foreground">
+                    Beneficiaries
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+              <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
+                <div className="p-1.5 rounded-md bg-purple-500/10 text-purple-600">
+                  <IconTruckDelivery size={18} />
+                </div>
+                <div>
+                  <div className="text-base font-bold text-foreground leading-tight">
+                    {stats.totalDistributionsCount}
+                  </div>
+                  <div className="text-[10px] uppercase font-semibold text-muted-foreground">
+                    Distributions
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
 
           <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
             <div className="p-1.5 rounded-md bg-blue-500/10 text-blue-600">
@@ -137,34 +181,6 @@ export function GeospatialIntelligenceView({
               </div>
               <div className="text-[10px] uppercase font-semibold text-muted-foreground">
                 Verified NGOs
-              </div>
-            </div>
-          </div>
-
-          <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
-            <div className="p-1.5 rounded-md bg-amber-500/10 text-amber-600">
-              <IconUsers size={18} />
-            </div>
-            <div>
-              <div className="text-base font-bold text-foreground leading-tight">
-                {stats.activeBeneficiariesCount}
-              </div>
-              <div className="text-[10px] uppercase font-semibold text-muted-foreground">
-                Beneficiaries
-              </div>
-            </div>
-          </div>
-
-          <div className="p-2.5 rounded-lg border border-border bg-card shadow-2xs flex items-center gap-2.5">
-            <div className="p-1.5 rounded-md bg-purple-500/10 text-purple-600">
-              <IconTruckDelivery size={18} />
-            </div>
-            <div>
-              <div className="text-base font-bold text-foreground leading-tight">
-                {stats.totalDistributionsCount}
-              </div>
-              <div className="text-[10px] uppercase font-semibold text-muted-foreground">
-                Distributions
               </div>
             </div>
           </div>
@@ -213,6 +229,7 @@ export function GeospatialIntelligenceView({
       <MapLegend
         selectedLayers={filters.selectedLayers}
         onToggleLayer={toggleLayer}
+        allowedLayers={allowedLayers}
         counts={{
           donations: stats?.availableDonationsCount,
           ngos: stats?.verifiedNgosCount,

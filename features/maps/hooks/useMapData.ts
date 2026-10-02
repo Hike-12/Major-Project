@@ -141,9 +141,9 @@ export function useMapData(initialFilters?: Partial<MapFilterState>) {
   }, []);
 
   const resetFilters = useCallback(() => {
-    setFilters(DEFAULT_FILTERS);
+    setFilters({ ...DEFAULT_FILTERS, ...initialFilters });
     setSelectedPointId(null);
-  }, []);
+  }, [initialFilters]);
 
   return {
     points,

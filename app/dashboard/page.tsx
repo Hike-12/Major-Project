@@ -91,8 +91,8 @@ export default function DashboardPage(): React.JSX.Element {
         </div>
       </div>
 
-      {/* Availability Toggle — for volunteers and NGO members */}
-      {!isPlatformAdmin && (
+      {/* Availability Toggle — for NGO members only */}
+      {ngo?.role === "NGO_MEMBER" && (
         <div className="space-y-4 mb-2">
           <AvailabilityToggle />
           <MemberAssignmentsView />

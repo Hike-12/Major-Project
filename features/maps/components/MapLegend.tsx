@@ -23,6 +23,7 @@ interface MapLegendProps {
     drives?: number;
     slums?: number;
   };
+  allowedLayers?: MapEntityType[];
 }
 
 const LAYERS: {
@@ -73,6 +74,7 @@ export function MapLegend({
   selectedLayers,
   onToggleLayer,
   counts = {},
+  allowedLayers,
 }: MapLegendProps): React.JSX.Element {
   const getCount = (layer: MapEntityType): number | undefined => {
     switch (layer) {
@@ -91,12 +93,16 @@ export function MapLegend({
     }
   };
 
+  const visibleLayers = allowedLayers
+    ? LAYERS.filter((layer) => allowedLayers.includes(layer.id))
+    : LAYERS;
+
   return (
     <div className="flex flex-wrap items-center gap-1.5 p-2 bg-card/90 backdrop-blur-xs rounded-lg border border-border shadow-2xs">
       <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mr-1">
         Layers:
       </span>
-      {LAYERS.map((layer) => {
+      {visibleLayers.map((layer) => {
         const isActive = selectedLayers.includes(layer.id);
         const Icon = layer.icon;
         const count = getCount(layer.id);

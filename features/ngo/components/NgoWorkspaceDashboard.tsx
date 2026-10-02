@@ -44,11 +44,13 @@ function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Ele
         </p>
       </div>
 
-      {/* Member Availability Toggle & Active Assignments */}
-      <div className="space-y-4">
-        <AvailabilityToggle />
-        <MemberAssignmentsView />
-      </div>
+      {/* Member Availability Toggle & Active Assignments - Only for non-admin members inside the workspace */}
+      {ngo.role === "NGO_MEMBER" && (
+        <div className="space-y-4">
+          <AvailabilityToggle />
+          <MemberAssignmentsView />
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Profile Card */}
