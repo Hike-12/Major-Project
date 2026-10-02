@@ -131,14 +131,11 @@ function MemberRow({ member }: { member: MemberAvailabilityItem }): React.JSX.El
               />
               <div>
                 <p className="font-semibold text-foreground">Active Assignment</p>
+                <p className="text-muted-foreground">{member.activeAssignment.title}</p>
                 <p className="text-muted-foreground">
-                  {member.activeAssignment.driveTitle}
-                </p>
-                <p className="text-muted-foreground">
-                  Event date:{" "}
-                  {new Date(member.activeAssignment.eventDate).toLocaleDateString()}
+                  Date: {new Date(member.activeAssignment.date).toLocaleDateString()}
                   {" · "}
-                  Drive status: {member.activeAssignment.driveStatus}
+                  Status: {member.activeAssignment.status}
                 </p>
               </div>
             </div>
@@ -366,7 +363,7 @@ export function MemberAvailabilityDashboard(): React.JSX.Element {
 
       <p className="text-[11px] text-muted-foreground text-center">
         Availability status is self-reported by each member. Working status is derived
-        from registered drive assignments.
+        from active tasks, collections, and drive assignments.
       </p>
     </div>
   );

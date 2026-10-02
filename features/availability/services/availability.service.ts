@@ -71,12 +71,11 @@ export async function setOwnAvailability(
  */
 function deriveWorkingStatus(
   isOnline: boolean,
-  activeDrive: MemberAvailabilityItem["activeAssignment"] | null,
+  activeAssignment: MemberAvailabilityItem["activeAssignment"] | null,
 ): WorkingStatus {
   if (!isOnline) return "OFFLINE";
-  if (!activeDrive) return "AVAILABLE";
-  // PRESENT means they've checked in — treat as Working
-  if (activeDrive.attendanceStatus === "PRESENT") return "WORKING";
+  if (!activeAssignment) return "AVAILABLE";
+  if (activeAssignment.isWorking) return "WORKING";
   // REGISTERED for an ONGOING or future drive → Assigned
   return "ASSIGNED";
 }
@@ -175,7 +174,7 @@ export async function getNgoMemberAvailability(
   const availabilityMap = new Map((availabilityRows || []).map((r) => [r.user_id, r]));
 
   // 6. Fetch active drive registrations for these users
-  //    "Active" means: drive is PUBLISHED or ONGOING, registration_status = REGISTERED
+  // 6. Fetch active assignments (Drives + General Assignments)
   const { data: driveRegs } = await admin
     .from("drive_registrations")
     .select(
@@ -193,22 +192,57 @@ export async function getNgoMemberAvailability(
     .in("volunteer_id", allUserIds)
     .eq("registration_status", "REGISTERED");
 
-  // Map user_id → most recent active drive registration
-  // Only include PUBLISHED or ONGOING drives with a future/today event date
-  const driveMap = new Map<string, MemberAvailabilityItem["activeAssignment"]>();
+  const { data: generalAssignments } = await admin
+    .from("member_assignments")
+    .select(
+      `
+      id,
+      assigned_to,
+      assignment_type,
+      status,
+      scheduled_date,
+      donations:donation_id ( title ),
+      drives:drive_id ( title )
+    `,
+    )
+    .in("assigned_to", allUserIds)
+    .in("status", ["ASSIGNED", "IN_PROGRESS"]);
+
+  const assignmentMap = new Map<string, MemberAvailabilityItem["activeAssignment"]>();
+
   for (const reg of driveRegs || []) {
     const drive = Array.isArray(reg.drives) ? reg.drives[0] : reg.drives;
     if (!drive) continue;
     if (drive.status !== "PUBLISHED" && drive.status !== "ONGOING") continue;
-    // Only keep future/today drives
     if (drive.event_date < new Date().toISOString().slice(0, 10)) continue;
-    if (!driveMap.has(reg.volunteer_id)) {
-      driveMap.set(reg.volunteer_id, {
-        driveId: drive.id,
-        driveTitle: drive.title,
-        driveStatus: drive.status,
-        eventDate: drive.event_date,
-        attendanceStatus: reg.attendance_status,
+    if (!assignmentMap.has(reg.volunteer_id)) {
+      assignmentMap.set(reg.volunteer_id, {
+        id: drive.id,
+        title: drive.title,
+        status: drive.status,
+        date: drive.event_date,
+        detail: `Attendance: ${reg.attendance_status}`,
+        isWorking: reg.attendance_status === "PRESENT",
+      });
+    }
+  }
+
+  for (const assign of generalAssignments || []) {
+    if (!assignmentMap.has(assign.assigned_to)) {
+      const donation = Array.isArray(assign.donations)
+        ? assign.donations[0]
+        : assign.donations;
+      const drive = Array.isArray(assign.drives) ? assign.drives[0] : assign.drives;
+
+      const title = donation?.title || drive?.title || assign.assignment_type;
+
+      assignmentMap.set(assign.assigned_to, {
+        id: assign.id,
+        title: title,
+        status: assign.status,
+        date: assign.scheduled_date || new Date().toISOString().slice(0, 10),
+        detail: `Type: ${assign.assignment_type}`,
+        isWorking: assign.status === "IN_PROGRESS",
       });
     }
   }
@@ -222,7 +256,7 @@ export async function getNgoMemberAvailability(
     const profile = Array.isArray(m.profiles) ? m.profiles[0] : m.profiles;
     const avail = availabilityMap.get(m.user_id);
     const isOnline = avail?.is_online ?? false;
-    const activeDrive = driveMap.get(m.user_id) ?? null;
+    const activeAssignment = assignmentMap.get(m.user_id) ?? null;
 
     return {
       userId: m.user_id,
@@ -230,8 +264,8 @@ export async function getNgoMemberAvailability(
       email: emailMap.get(m.user_id) || "—",
       role: m.role,
       isOnline,
-      workingStatus: deriveWorkingStatus(isOnline, activeDrive),
-      activeAssignment: activeDrive,
+      workingStatus: deriveWorkingStatus(isOnline, activeAssignment),
+      activeAssignment: activeAssignment,
       skills: [],
       interests: [],
       availabilityUpdatedAt: avail?.updated_at ?? null,
@@ -260,7 +294,7 @@ export async function getNgoMemberAvailability(
       : r.volunteer_applications;
     const avail = availabilityMap.get(vp.user_id);
     const isOnline = avail?.is_online ?? false;
-    const activeDrive = driveMap.get(vp.user_id) ?? null;
+    const activeAssignment = assignmentMap.get(vp.user_id) ?? null;
 
     const item: MemberAvailabilityItem = {
       userId: vp.user_id,
@@ -268,8 +302,8 @@ export async function getNgoMemberAvailability(
       email: vp.email || "—",
       role: "VOLUNTEER",
       isOnline,
-      workingStatus: deriveWorkingStatus(isOnline, activeDrive),
-      activeAssignment: activeDrive,
+      workingStatus: deriveWorkingStatus(isOnline, activeAssignment),
+      activeAssignment: activeAssignment,
       skills: readStringArr(app, "skills"),
       interests: readStringArr(app, "interests"),
       availabilityUpdatedAt: avail?.updated_at ?? null,

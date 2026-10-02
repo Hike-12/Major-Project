@@ -35,11 +35,12 @@ export interface MemberAvailabilityItem {
   workingStatus: WorkingStatus;
   /** Active drive or task, if any. */
   activeAssignment: {
-    driveId: string;
-    driveTitle: string;
-    driveStatus: string;
-    eventDate: string;
-    attendanceStatus: string;
+    id: string;
+    title: string;
+    status: string;
+    date: string;
+    detail: string;
+    isWorking: boolean;
   } | null;
   /** Skills from volunteer application, if available. */
   skills: string[];
