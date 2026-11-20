@@ -1,6 +1,6 @@
 import { handleApiError, ok } from "@/lib/api/response";
 import { requirePlatformAdmin } from "@/features/auth/services/auth.service";
-import { listAllDonations } from "@/features/donations";
+import { listAllDonations } from "@/features/donations/services/donation.service";
 
 export const runtime = "nodejs";
 

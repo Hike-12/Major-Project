@@ -1,6 +1,6 @@
 import { handleApiError, ok } from "@/lib/api/response";
 import { requireVerifiedNgoUser } from "@/features/auth/services/auth.service";
-import { getNearbyDonation } from "@/features/donations";
+import { getNearbyDonation } from "@/features/donations/services/donation.service";
 
 export const runtime = "nodejs";
 

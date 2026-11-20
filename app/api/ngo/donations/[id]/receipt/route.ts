@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
 import { requireVerifiedNgoAdmin } from "@/features/auth/services/auth.service";
-import { confirmDonationReceipt } from "@/features/donations";
+import { confirmDonationReceipt } from "@/features/donations/services/donation-claim.service";
 
 export const runtime = "nodejs";
 

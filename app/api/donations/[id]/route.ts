@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
 import { requireAuth } from "@/features/auth/services/auth.service";
-import { cancelDonation } from "@/features/donations";
+import { cancelDonation } from "@/features/donations/services/donation.service";
 
 export const runtime = "nodejs";
 

@@ -2,7 +2,10 @@ import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
 import { parseBody } from "@/lib/api/validation";
 import { requireAuth } from "@/features/auth/services/auth.service";
-import { createDonation, listOwnDonations } from "@/features/donations";
+import {
+  createDonation,
+  listOwnDonations,
+} from "@/features/donations/services/donation.service";
 import { createDonationSchema } from "@/features/donations/schemas";
 
 export const runtime = "nodejs";

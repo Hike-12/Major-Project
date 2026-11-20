@@ -1,7 +1,7 @@
 import { type NextRequest } from "next/server";
 import { handleApiError, ok } from "@/lib/api/response";
 import { requireVerifiedNgoUser } from "@/features/auth/services/auth.service";
-import { getRankedBeneficiariesForNgo } from "@/features/beneficiaries";
+import { getRankedBeneficiariesForNgo } from "@/features/beneficiaries/services/beneficiary-urgency.service";
 
 export const runtime = "nodejs";
 
