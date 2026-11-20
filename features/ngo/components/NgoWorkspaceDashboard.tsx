@@ -17,7 +17,7 @@ import { NgoMembersView } from "@/features/members/components/NgoMembersView";
 import { BeneficiaryListView } from "@/features/beneficiaries/components/BeneficiaryListView";
 import { NgoVolunteerApplicationsView } from "@/features/volunteers/components/NgoVolunteerApplicationsView";
 import { NgoGroupApplicationsView } from "@/features/volunteers/components/NgoGroupApplicationsView";
-import { NgoAvailableDonationsView } from "@/features/donations/components/NgoAvailableDonationsView";
+import { NgoAvailableDonationsView, UrgentFoodAlertBanner } from "@/features/donations";
 import { NgoDrivesView } from "@/features/drives/components/NgoDrivesView";
 import { GeospatialIntelligenceView } from "@/features/maps";
 import { NgoAnalyticsDashboard } from "@/features/analytics";
@@ -32,6 +32,7 @@ interface NgoOverviewDashboardProps {
 function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Element {
   return (
     <div className="space-y-6">
+      <UrgentFoodAlertBanner isAdmin={ngo.role === "NGO_ADMIN"} />
       <AnomalyAlertBanner ngoId={ngo.id} />
 
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">

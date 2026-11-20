@@ -9,3 +9,4 @@ export * from "./components/NgoClaimModal";
 export * from "./components/NgoReceiptModal";
 export * from "./components/NgoDonationClaimsView";
 export * from "./components/NgoResourcesView";
+export * from "./components/UrgentFoodAlertBanner";
