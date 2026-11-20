@@ -34,20 +34,28 @@ function NgoOverviewDashboard({ ngo }: NgoOverviewDashboardProps): React.JSX.Ele
     <div className="space-y-6">
       <AnomalyAlertBanner ngoId={ngo.id} />
 
-      <div>
-        <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-          Workspace Overview
-        </h2>
-        <p className="text-xs text-muted-foreground mt-1">
-          Monitor your organization profile, active integrations, and platform
-          verification status.
-        </p>
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            Workspace Overview
+          </h2>
+          <p className="text-xs text-muted-foreground mt-1 max-w-lg">
+            Monitor your organization profile, active integrations, and platform
+            verification status.
+          </p>
+        </div>
+
+        {/* Member Availability Toggle - Top right for non-admin members */}
+        {ngo.role === "NGO_MEMBER" && (
+          <div className="w-full lg:w-auto lg:min-w-[340px] shrink-0">
+            <AvailabilityToggle />
+          </div>
+        )}
       </div>
 
-      {/* Member Availability Toggle & Active Assignments - Only for non-admin members inside the workspace */}
+      {/* Active Assignments - Only for non-admin members inside the workspace */}
       {ngo.role === "NGO_MEMBER" && (
         <div className="space-y-4">
-          <AvailabilityToggle />
           <MemberAssignmentsView />
         </div>
       )}

@@ -293,6 +293,8 @@ export function BeneficiaryListView(): React.JSX.Element {
         onClose={() => setIsRegisterOpen(false)}
         onSuccess={(created) => {
           queryClient.invalidateQueries({ queryKey: ["ngo-beneficiaries"] });
+          queryClient.invalidateQueries({ queryKey: ["ngo-active-beneficiaries"] });
+          queryClient.invalidateQueries({ queryKey: ["ngo-beneficiary-count"] });
           setSelectedBeneficiary(created as BeneficiaryItem);
         }}
         onSelectExisting={(existing) => {
@@ -307,6 +309,8 @@ export function BeneficiaryListView(): React.JSX.Element {
         onEdit={(b) => setEditingBeneficiary(b)}
         onStatusChanged={() => {
           queryClient.invalidateQueries({ queryKey: ["ngo-beneficiaries"] });
+          queryClient.invalidateQueries({ queryKey: ["ngo-active-beneficiaries"] });
+          queryClient.invalidateQueries({ queryKey: ["ngo-beneficiary-count"] });
         }}
       />
 
@@ -316,6 +320,8 @@ export function BeneficiaryListView(): React.JSX.Element {
         onClose={() => setEditingBeneficiary(null)}
         onSaved={(updated) => {
           queryClient.invalidateQueries({ queryKey: ["ngo-beneficiaries"] });
+          queryClient.invalidateQueries({ queryKey: ["ngo-active-beneficiaries"] });
+          queryClient.invalidateQueries({ queryKey: ["ngo-beneficiary-count"] });
           setSelectedBeneficiary(updated as BeneficiaryItem);
         }}
       />

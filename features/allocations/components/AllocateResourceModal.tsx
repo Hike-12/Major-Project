@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   IconX,
   IconCheck,
@@ -308,18 +309,25 @@ export function AllocateResourceModal({
 
             {/* Select Beneficiary */}
             <div className="space-y-1.5">
-              <label
-                htmlFor="beneficiary-select"
-                className="text-xs font-semibold text-foreground flex items-center justify-between"
-              >
-                <span className="flex items-center gap-1.5">
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="beneficiary-select"
+                  className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                >
                   <IconUser size={14} className="text-primary" />
                   Recipient Beneficiary
-                </span>
-                <span className="text-[11px] font-normal text-muted-foreground">
-                  Ranked by Urgency ({resource.category})
-                </span>
-              </label>
+                </label>
+                {rankedBeneficiariesQuery.data?.length === 0 &&
+                  !rankedBeneficiariesQuery.isLoading && (
+                    <Link
+                      href="/ngo?tab=beneficiaries"
+                      onClick={onClose}
+                      className="text-[11px] text-primary hover:underline font-medium"
+                    >
+                      + Register Beneficiary
+                    </Link>
+                  )}
+              </div>
               <select
                 id="beneficiary-select"
                 value={beneficiaryId}
@@ -331,8 +339,15 @@ export function AllocateResourceModal({
                 disabled={isSubmitting || rankedBeneficiariesQuery.isLoading}
                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-xs text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50"
               >
-                <option value="">-- Choose recipient (ranked by urgency) --</option>
-                {rankedList.map((b) => (
+                <option value="">
+                  {rankedBeneficiariesQuery.isLoading
+                    ? "-- Loading beneficiaries... --"
+                    : rankedBeneficiariesQuery.data &&
+                        rankedBeneficiariesQuery.data.length > 0
+                      ? "-- Choose active beneficiary --"
+                      : "-- No active beneficiaries registered --"}
+                </option>
+                {rankedBeneficiariesQuery.data?.map((b) => (
                   <option key={b.id} value={b.id}>
                     [#{b.rank} · {b.urgencyScore} pts - {b.urgencyTier.replace("_", " ")}]{" "}
                     {b.fullName} (Family: {b.householdSize}
@@ -340,6 +355,20 @@ export function AllocateResourceModal({
                   </option>
                 ))}
               </select>
+              {rankedBeneficiariesQuery.data?.length === 0 &&
+                !rankedBeneficiariesQuery.isLoading && (
+                  <p className="text-[11px] text-muted-foreground">
+                    No active beneficiaries registered yet.{" "}
+                    <Link
+                      href="/ngo?tab=beneficiaries"
+                      onClick={onClose}
+                      className="text-primary hover:underline font-semibold"
+                    >
+                      Register one in Beneficiaries tab
+                    </Link>{" "}
+                    to allocate this resource.
+                  </p>
+                )}
             </div>
 
             {/* Urgency Factor Breakdown Card for Selected Recipient */}
