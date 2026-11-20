@@ -96,7 +96,9 @@ async function main() {
     if (row.geometry && row.geometry.trim() !== "") {
       try {
         geometry = JSON.parse(row.geometry);
-      } catch (e) {}
+      } catch {
+        // Ignore JSON parse errors for malformed geometry
+      }
     }
 
     const matchStatus = row.geometry_match_status || "UNMATCHED";
@@ -118,7 +120,7 @@ async function main() {
   }
 
   await pool.end();
-  console.log(`Update complete. Processed ${updated} rows.`);
+  console.log(`Update complete. Processed ${updated} rows, skipped ${skipped}.`);
 }
 
 main().catch(console.error);

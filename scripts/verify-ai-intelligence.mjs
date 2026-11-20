@@ -50,7 +50,7 @@ const DonationExtractionOutputSchema = z.object({
 
 // --- Mock Provider Fixture ---
 class MockAiProvider {
-  async generateStructured({ messages, jsonSchema }) {
+  async generateStructured({ jsonSchema }) {
     if (jsonSchema?.name === "donation_extraction") {
       return {
         suggestedTitle: "Fresh Apples",

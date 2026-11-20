@@ -10,10 +10,13 @@ import {
   IconPackage,
   IconUser,
   IconInfoCircle,
+  IconSparkles,
 } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "@/lib/toast";
 import type { AssistanceCheckResult } from "../types/allocation.types";
+import type { RankedBeneficiary } from "@/features/beneficiaries";
+import { BeneficiaryUrgencyCard } from "./BeneficiaryUrgencyCard";
 
 export interface TargetResource {
   id: string;
@@ -22,14 +25,6 @@ export interface TargetResource {
   quantity: number;
   allocated_quantity: number;
   unit: string;
-  status: string;
-}
-
-interface BeneficiaryOption {
-  id: string;
-  full_name: string;
-  phone: string | null;
-  city: string | null;
   status: string;
 }
 
@@ -53,16 +48,60 @@ export function AllocateResourceModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Load active beneficiaries
-  const beneficiariesQuery = useQuery({
-    queryKey: ["ngo-active-beneficiaries"],
-    queryFn: async (): Promise<BeneficiaryOption[]> => {
-      const res = await fetch("/api/ngo/beneficiaries?status=ACTIVE&limit=100");
-      if (!res.ok) throw new Error("Failed to load beneficiaries.");
+  // Load active beneficiaries ranked by urgency for the target resource category
+  const rankedBeneficiariesQuery = useQuery({
+    queryKey: ["ngo-ranked-beneficiaries", resource?.category],
+    queryFn: async (): Promise<RankedBeneficiary[]> => {
+      const cat = resource?.category ? encodeURIComponent(resource.category) : "";
+      const res = await fetch(`/api/ngo/beneficiaries/ranked?category=${cat}`);
+      if (!res.ok) {
+        // Fallback to basic list if ranked query fails
+        const fallbackRes = await fetch("/api/ngo/beneficiaries?status=ACTIVE&limit=100");
+        if (!fallbackRes.ok) throw new Error("Failed to load beneficiaries.");
+        const json = await fallbackRes.json();
+        return (json.data?.beneficiaries || []).map(
+          (
+            b: {
+              id: string;
+              full_name: string;
+              phone?: string | null;
+              city?: string | null;
+              address?: string | null;
+              household_size?: number;
+              date_of_birth?: string | null;
+              status: string;
+            },
+            idx: number,
+          ) => ({
+            id: b.id,
+            fullName: b.full_name,
+            phone: b.phone || null,
+            city: b.city || null,
+            address: b.address || null,
+            householdSize: b.household_size || 1,
+            dateOfBirth: b.date_of_birth || null,
+            primaryAge: null,
+            status: b.status,
+            urgencyScore: 50,
+            urgencyTier: "MODERATE" as const,
+            rank: idx + 1,
+            scoreBreakdown: {
+              recencyScore: 0.5,
+              householdScore: 0.5,
+              ageScore: 0.5,
+              compositeWeightedScore: 0.5,
+              daysSinceLastAssistance: null,
+              lastCategoryReceived: null,
+              lastDistributedAt: null,
+            },
+            factualReasons: ["Standard active beneficiary profile."],
+          }),
+        );
+      }
       const json = await res.json();
       return json.data?.beneficiaries || [];
     },
-    enabled: isOpen,
+    enabled: isOpen && Boolean(resource),
   });
 
   // Assistance check for selected beneficiary
@@ -107,9 +146,9 @@ export function AllocateResourceModal({
   if (!isOpen || !resource) return null;
 
   const remaining = Number(resource.quantity) - Number(resource.allocated_quantity);
-  const selectedBeneficiary = beneficiariesQuery.data?.find(
-    (b) => b.id === beneficiaryId,
-  );
+  const rankedList = rankedBeneficiariesQuery.data || [];
+  const topBeneficiary = rankedList[0];
+  const selectedBeneficiary = rankedList.find((b) => b.id === beneficiaryId);
   const assistanceData = assistanceCheckQuery.data;
   const hasDuplicateWarning = Boolean(assistanceData?.has_recent_assistance);
   const numericQty = typeof quantity === "number" ? quantity : 0;
@@ -235,14 +274,51 @@ export function AllocateResourceModal({
               </div>
             )}
 
+            {/* Top Urgency Recommendation Banner (when no recipient selected yet) */}
+            {topBeneficiary && !beneficiaryId && topBeneficiary.urgencyScore >= 60 && (
+              <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <IconSparkles size={16} className="text-primary shrink-0" />
+                  <div className="truncate">
+                    <span className="font-semibold text-foreground">
+                      Top Recommendation:{" "}
+                    </span>
+                    <span className="text-foreground font-medium">
+                      {topBeneficiary.fullName}
+                    </span>
+                    <span className="text-muted-foreground ml-1.5 text-[11px]">
+                      ({topBeneficiary.urgencyScore} pts ·{" "}
+                      {topBeneficiary.urgencyTier.replace("_", " ")})
+                    </span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBeneficiaryId(topBeneficiary.id);
+                    setOverrideDuplicate(false);
+                    setErrorMessage(null);
+                  }}
+                  className="shrink-0 rounded-md bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shadow-2xs cursor-pointer"
+                >
+                  Select #1 Priority
+                </button>
+              </div>
+            )}
+
             {/* Select Beneficiary */}
             <div className="space-y-1.5">
               <label
                 htmlFor="beneficiary-select"
-                className="text-xs font-semibold text-foreground flex items-center gap-1.5"
+                className="text-xs font-semibold text-foreground flex items-center justify-between"
               >
-                <IconUser size={14} className="text-primary" />
-                Recipient Beneficiary
+                <span className="flex items-center gap-1.5">
+                  <IconUser size={14} className="text-primary" />
+                  Recipient Beneficiary
+                </span>
+                <span className="text-[11px] font-normal text-muted-foreground">
+                  Ranked by Urgency ({resource.category})
+                </span>
               </label>
               <select
                 id="beneficiary-select"
@@ -252,18 +328,27 @@ export function AllocateResourceModal({
                   setOverrideDuplicate(false);
                   setErrorMessage(null);
                 }}
-                disabled={isSubmitting || beneficiariesQuery.isLoading}
+                disabled={isSubmitting || rankedBeneficiariesQuery.isLoading}
                 className="w-full rounded-lg border border-input bg-background px-3 py-2 text-xs text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20 focus:border-primary disabled:opacity-50"
               >
-                <option value="">-- Choose active beneficiary --</option>
-                {beneficiariesQuery.data?.map((b) => (
+                <option value="">-- Choose recipient (ranked by urgency) --</option>
+                {rankedList.map((b) => (
                   <option key={b.id} value={b.id}>
-                    {b.full_name} {b.phone ? `(${b.phone})` : ""}{" "}
-                    {b.city ? `· ${b.city}` : ""}
+                    [#{b.rank} · {b.urgencyScore} pts - {b.urgencyTier.replace("_", " ")}]{" "}
+                    {b.fullName} (Family: {b.householdSize}
+                    {b.city ? ` · ${b.city}` : ""})
                   </option>
                 ))}
               </select>
             </div>
+
+            {/* Urgency Factor Breakdown Card for Selected Recipient */}
+            {selectedBeneficiary && (
+              <BeneficiaryUrgencyCard
+                beneficiary={selectedBeneficiary}
+                category={resource.category}
+              />
+            )}
 
             {/* Duplicate Assistance Warning Banner */}
             {hasDuplicateWarning && (
@@ -344,7 +429,7 @@ export function AllocateResourceModal({
                   <p>
                     Recipient:{" "}
                     <strong className="text-foreground">
-                      {selectedBeneficiary.full_name}
+                      {selectedBeneficiary.fullName}
                     </strong>
                   </p>
                   <p>

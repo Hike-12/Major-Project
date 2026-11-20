@@ -38,7 +38,7 @@ async function setup() {
 
   // 1. Create NGO Admin
   const adminEmail = "assignment.admin@gmail.com";
-  const { data: adminAuth, error: adminErr } = await admin.auth.admin.createUser({
+  const { error: adminErr } = await admin.auth.admin.createUser({
     email: adminEmail,
     password: "password123",
     email_confirm: true,

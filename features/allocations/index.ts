@@ -2,6 +2,7 @@
 export * from "./types/allocation.types";
 export * from "./schemas/allocation.schema";
 export * from "./components/AllocateResourceModal";
+export * from "./components/BeneficiaryUrgencyCard";
 export * from "./components/ResourceDistributionHistoryModal";
 
 // NOTE: allocation.service.ts uses server-only admin client.

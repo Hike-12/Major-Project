@@ -62,7 +62,7 @@ for (const row of rows) {
       const geojson = JSON.parse(row.geometry);
       geometryTypes.add(geojson.type);
       if (!sampleGeometry) sampleGeometry = geojson;
-    } catch (e) {
+    } catch {
       console.error("Invalid geometry JSON in row:", row.cluster_id);
     }
   } else {
