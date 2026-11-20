@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/lib/toast";
 import type {
   BeneficiaryRow,
@@ -61,6 +62,7 @@ export function useRegisterBeneficiary(
   onSuccess: (created: BeneficiaryRow) => void,
   onClose: () => void,
 ): { state: RegisterBeneficiaryState; actions: RegisterBeneficiaryActions } {
+  const queryClient = useQueryClient();
   const [fullName, setFullName] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [gender, setGender] = useState("");
@@ -184,6 +186,9 @@ export function useRegisterBeneficiary(
           return;
         }
         toast.success(`Beneficiary ${fullName.trim()} registered successfully!`);
+        queryClient.invalidateQueries({ queryKey: ["ngo-beneficiaries"] });
+        queryClient.invalidateQueries({ queryKey: ["ngo-active-beneficiaries"] });
+        queryClient.invalidateQueries({ queryKey: ["ngo-beneficiary-count"] });
         resetForm();
         onSuccess(json.data.beneficiary);
         onClose();
@@ -211,6 +216,7 @@ export function useRegisterBeneficiary(
       resetForm,
       onSuccess,
       onClose,
+      queryClient,
     ],
   );
 

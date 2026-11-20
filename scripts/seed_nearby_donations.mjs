@@ -17,7 +17,17 @@ const supabase = createClient(
 
 async function main() {
   console.log("--- Setting coordinates for Hope Relief Network ---");
-  const ngoId = "bf3865b3-9f2e-459b-bd95-ddac012b9305";
+  const { data: ngoData, error: ngoFindErr } = await supabase
+    .from("ngos")
+    .select("id")
+    .eq("name", "Hope Relief Network")
+    .maybeSingle();
+
+  if (ngoFindErr || !ngoData) {
+    console.error("Hope Relief Network not found in ngos table:", ngoFindErr);
+    process.exit(1);
+  }
+  const ngoId = ngoData.id;
   const ngoLat = 19.076;
   const ngoLng = 72.8777;
 

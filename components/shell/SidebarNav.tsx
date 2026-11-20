@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import {
   IconLayoutDashboard,
   IconHeartHandshake,
@@ -37,7 +38,10 @@ interface SidebarNavProps {
   onNavigate?: () => void;
 }
 
-export function getNavItemsForContext(authData: AuthMeData | null): {
+export function getNavItemsForContext(
+  authData: AuthMeData | null,
+  beneficiaryCount?: number | null,
+): {
   sectionTitle: string;
   items: NavItem[];
 } {
@@ -102,6 +106,10 @@ export function getNavItemsForContext(authData: AuthMeData | null): {
         label: "Beneficiaries",
         href: "/ngo?tab=beneficiaries",
         icon: IconUserHeart,
+        badge:
+          typeof beneficiaryCount === "number" && beneficiaryCount > 0
+            ? String(beneficiaryCount)
+            : undefined,
       },
     ];
 
@@ -205,7 +213,23 @@ export function SidebarNav({
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab");
 
-  const { sectionTitle, items } = getNavItemsForContext(authData);
+  const isVerifiedNgo = Boolean(
+    authData?.ngo && authData.ngo.verification_status === "VERIFIED",
+  );
+
+  const { data: beneficiaryCount } = useQuery<number | null>({
+    queryKey: ["ngo-beneficiary-count"],
+    queryFn: async () => {
+      const res = await fetch("/api/ngo/beneficiaries?status=ACTIVE&limit=1");
+      if (!res.ok) return null;
+      const json = await res.json();
+      return typeof json.data?.totalCount === "number" ? json.data.totalCount : null;
+    },
+    enabled: isVerifiedNgo,
+    staleTime: 30000,
+  });
+
+  const { sectionTitle, items } = getNavItemsForContext(authData, beneficiaryCount);
 
   const isItemActive = (item: NavItem): boolean => {
     // 1. Tab query parameter matching
