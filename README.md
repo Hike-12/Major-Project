@@ -1,5 +1,6 @@
 # Modern Multi-Tenant Web Platform — Developer Runbook & Architecture Guide
 
+
 Welcome to the central repository and development environment for the multi-tenant web platform. This document serves as the authoritative developer onboarding guide, architectural reference, and operational runbook.
 
 ---
